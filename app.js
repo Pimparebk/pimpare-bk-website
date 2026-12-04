@@ -1,5 +1,5 @@
 // सार्वजनिक Supabase प्रकल्प माहिती खाली भरा. service_role key कधीही येथे ठेवू नका.
-const SUPABASE_URL = "https://ypcmnqordusuyaoxwzyr.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://ypcmnqordusuyaoxwzyr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_7DnwSOpdU-mf6Ay8Cb0HTg_uB7FkDU5";
 
 let supabaseClient = null;
