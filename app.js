@@ -86,7 +86,9 @@ document.getElementById("notice-form").addEventListener("submit", async (event) 
     return;
   }
   const { error } = await supabaseClient.from("notices").insert({
-    title, content, created_by: authData.user.id
+    title,
+    content,
+    published: true
   });
   if (error) {
     statusEl.textContent = "सूचना जतन झाली नाही. डेटाबेसमधील कॉलम/परवानग्या तपासाव्या लागतील.";
