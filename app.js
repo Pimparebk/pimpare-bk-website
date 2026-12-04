@@ -1,6 +1,6 @@
 // सार्वजनिक Supabase प्रकल्प माहिती खाली भरा. service_role key कधीही येथे ठेवू नका.
-const SUPABASE_URL = "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE";
-const SUPABASE_ANON_KEY = "PASTE_YOUR_SUPABASE_ANON_KEY_HERE";
+const SUPABASE_URL = "https://ypcmnqordusuyaoxwzyr.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_7DnwSOpdU-mf6Ay8Cb0HTg_uB7FkDU5";
 
 let supabaseClient = null;
 const statusEl = document.getElementById("admin-status");
