@@ -119,3 +119,9 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 @media(max-width:640px){.side-panel{width:calc(100vw - 24px);max-height:88vh;border-radius:14px}.panel-content{padding:18px 16px 30px}.panel-top{padding:16px}}
 
 @media(max-width:640px){.side-panel{width:calc(100vw - 28px);max-height:82vh}.panel-content{padding:16px 15px 24px}.panel-top{padding:14px 16px}}
+/* मुख्य बॅनर फोटो पूर्ण दिसण्यासाठी */
+.hero-banner{
+  background-size: contain !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
