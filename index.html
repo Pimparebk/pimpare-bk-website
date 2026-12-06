@@ -3,97 +3,179 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="पिंपरे बुद्रुक ग्रामपंचायत - गावाची माहिती, सूचना आणि उपक्रम">
-  <title>पिंपरे बुद्रुक ग्रामपंचायत</title>
+  <meta name="description" content="पिंपरे बुद्रुक ग्रामपंचायत - गावाची माहिती, सूचना, विकासकामे आणि नागरिक सेवा">
+  <meta name="theme-color" content="#082b55">
+  <title>ग्रामपंचायत पिंपरे बुद्रुक</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="hero">
-    <div class="hero-inner">
-      <div class="logo" aria-hidden="true">ग्रा.<br>पं.</div>
-      <div>
-        <p class="eyebrow">सातारा जिल्हा · महाराष्ट्र</p>
-        <h1>ग्रामपंचायत पिंपरे बुद्रुक</h1>
-        <p class="subtitle">आपले गाव · आपला विकास · आपली ग्रामपंचायत</p>
-      </div>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <span>📍 ता. खंडाळा, जि. सातारा, महाराष्ट्र</span>
+      <span>☎ ग्रामसेवक संपर्क: ९२७०१४३००३</span>
+      <span class="topbar-right">अधिकृत माहिती पोर्टल</span>
     </div>
-    <nav aria-label="मुख्य मेनू">
-      <a href="#home">मुख्यपृष्ठ</a><a href="#about">गावाची माहिती</a>
-      <a href="#notices">सूचना</a><a href="#works">विकासकामे</a>
-      <a href="#contact">संपर्क</a><a href="#admin">Admin</a>
+  </div>
+
+  <header class="site-header" id="home">
+    <div class="brand-wrap">
+      <div class="emblem logo-slot" id="logo-slot" aria-label="ग्रामपंचायत लोगो">ग्रा.<br>पं.</div>
+      <div class="brand-copy">
+        <p class="brand-kicker">महाराष्ट्र • सातारा जिल्हा</p>
+        <h1>ग्रामपंचायत पिंपरे बुद्रुक</h1>
+        <p class="brand-tagline">माझे गाव • माझा अभिमान • माझी जबाबदारी</p>
+      </div>
+      <div class="brand-seal logo-slot" id="seal-slot" aria-label="ग्रामपंचायत चिन्ह"><span>पिंपरे</span><strong>बुद्रुक</strong><small>ग्रामपंचायत</small></div>
+    </div>
+    <nav class="main-nav" aria-label="मुख्य मेनू">
+      <a class="active" href="#home" data-home>⌂ <span>मुख्यपृष्ठ</span></a>
+      <a href="#about" data-panel="about" data-side="left">▦ <span>गावाची माहिती</span></a>
+      <a href="#notices" data-panel="notices" data-side="right">▤ <span>सूचना</span></a>
+      <a href="#works" data-panel="works" data-side="left">⚒ <span>विकासकामे</span></a>
+      <a href="#services" data-panel="services" data-side="right">▣ <span>नागरिक सेवा</span></a>
+      <a href="#contact" data-panel="contact" data-side="right">☎ <span>संपर्क</span></a>
+      <a href="#admin" data-panel="admin" data-side="left">♙ <span>Admin</span></a>
     </nav>
   </header>
 
-  <main id="home">
-    <section class="welcome panel">
-      <div>
-        <span class="tag">आपले सहर्ष स्वागत</span>
-        <h2>पिंपरे बुद्रुक ग्रामपंचायतीच्या अधिकृत माहिती पोर्टलवर आपले स्वागत आहे.</h2>
-        <p>गावातील सूचना, उपक्रम, विकासकामे आणि महत्त्वाची माहिती नागरिकांपर्यंत पोहोचवण्यासाठी हे पोर्टल तयार केले जात आहे.</p>
+  <main class="home-main">
+    <section class="hero-banner">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <span class="hero-label">आपले सहर्ष स्वागत आहे</span>
+        <h2>पिंपरे बुद्रुक<br><em>ग्रामपंचायत</em></h2>
+        <p>गावाचा विकास, नागरिकांचा सहभाग आणि पारदर्शक प्रशासन</p>
+        <button class="hero-button" type="button" data-open-panel="about" data-side="left">गावाची माहिती पहा <span>→</span></button>
       </div>
-      <div class="welcome-art" aria-hidden="true">🌿</div>
+      <div class="hero-side-note"><span class="side-line"></span><span>आपले गाव • आपली ओळख</span></div>
     </section>
 
-    <section id="about" class="section">
-      <div class="section-heading"><p class="eyebrow">आमचे गाव</p><h2>गावाची माहिती</h2></div>
-      <div class="cards">
-        <article class="card"><span class="card-icon">🏡</span><h3>पिंपरे बुद्रुक</h3><p>ता. खंडाळा, जि. सातारा, महाराष्ट्र – ४१५५२१</p></article>
-        <article class="card"><span class="card-icon">👩‍💼</span><h3>ग्रामसेवक</h3><p>मनीषा आनंदराव भोईटे</p><p>संपर्क: ९२७०१४३००३</p></article>
-        <article class="card"><span class="card-icon">📌</span><h3>ग्रामपंचायत</h3><p>गावाच्या विकासासाठी नागरिक आणि ग्रामपंचायत यांचा सहभाग.</p></article>
+    <section class="home-intro">
+      <div class="intro-card">
+        <span class="heading-kicker">आपले गाव • आपली ओळख</span>
+        <h2>ग्रामपंचायत पिंपरे बुद्रुकमध्ये आपले स्वागत आहे</h2>
+        <p>गावातील महत्त्वाची माहिती, ग्रामपंचायतीचे उपक्रम आणि नागरिकांसाठीच्या सेवा एका ठिकाणी उपलब्ध करून देण्याचा आमचा प्रयत्न आहे.</p>
       </div>
-    </section>
-
-    <section id="notices" class="section soft">
-      <div class="section-heading"><p class="eyebrow">ताज्या घडामोडी</p><h2>सूचना व बातम्या</h2></div>
-      <div id="notice-list" class="notice-list"><p class="muted">सूचना लोड होत आहेत...</p></div>
-    </section>
-
-    <section id="works" class="section">
-      <div class="section-heading"><p class="eyebrow">गावाचा विकास</p><h2>विकासकामे व उपक्रम</h2></div>
-      <div class="cards">
-        <article class="card"><span class="card-icon">🚰</span><h3>पाणीपुरवठा</h3><p>पाणीपुरवठा व स्वच्छतेविषयी माहिती येथे प्रसिद्ध केली जाईल.</p></article>
-        <article class="card"><span class="card-icon">🛣️</span><h3>रस्ते व सुविधा</h3><p>गावातील विकासकामांची माहिती आणि प्रगती येथे प्रसिद्ध केली जाईल.</p></article>
-        <article class="card"><span class="card-icon">🌱</span><h3>ग्रामविकास</h3><p>ग्रामसभा, शासकीय योजना आणि लोकसहभागाचे उपक्रम.</p></article>
-      </div>
-    </section>
-
-    <section id="contact" class="section soft">
-      <div class="section-heading"><p class="eyebrow">संपर्क</p><h2>ग्रामपंचायत संपर्क माहिती</h2></div>
-      <div class="contact-card">
-        <p><strong>ग्रामपंचायत:</strong> पिंपरे बुद्रुक</p>
-        <p><strong>तालुका:</strong> खंडाळा</p>
-        <p><strong>जिल्हा:</strong> सातारा, महाराष्ट्र</p>
-        <p><strong>ग्रामसेवक:</strong> मनीषा आनंदराव भोईटे</p>
-        <p><strong>संपर्क क्रमांक:</strong> ९२७०१४३००३</p>
-        <p class="muted small">ही माहिती ग्रामपंचायतीकडून पडताळून अद्ययावत करावी.</p>
-      </div>
-    </section>
-
-    <section id="admin" class="section">
-      <div class="section-heading"><p class="eyebrow">व्यवस्थापन</p><h2>Admin लॉगिन</h2></div>
-      <div class="admin-box">
-        <p class="muted">ही सुविधा जोडण्यासाठी आधी Supabase प्रकल्पाची सार्वजनिक Project URL आणि anon key सेट करणे आवश्यक आहे. गुप्त service-role key येथे कधीही टाकू नका.</p>
-        <form id="login-form">
-          <label>ई-मेल <input id="email" type="email" autocomplete="username" required></label>
-          <label>पासवर्ड <input id="password" type="password" autocomplete="current-password" required></label>
-          <button type="submit">लॉगिन</button>
-        </form>
-        <p id="admin-status" class="small" aria-live="polite"></p>
-        <div id="admin-tools" hidden>
-          <h3>नवीन सूचना प्रसिद्ध करा</h3>
-          <form id="notice-form">
-            <label>सूचनेचे शीर्षक <input id="notice-title" maxlength="160" required></label>
-            <label>माहिती <textarea id="notice-body" rows="4" required></textarea></label>
-            <button type="submit">सूचना जतन करा</button>
-          </form>
-          <button id="logout" class="secondary" type="button">लॉगआउट</button>
-        </div>
+      <div class="home-facts">
+        <button class="fact-card" type="button" data-open-panel="notices" data-side="right"><span>▤</span><strong>महत्त्वाच्या सूचना</strong><small>नवीन अपडेट्स पाहा</small></button>
+        <button class="fact-card" type="button" data-open-panel="works" data-side="left"><span>⚒</span><strong>विकासकामे</strong><small>गावाच्या प्रगतीची माहिती</small></button>
+        <button class="fact-card" type="button" data-open-panel="contact" data-side="right"><span>☎</span><strong>संपर्क माहिती</strong><small>कार्यालयाशी संपर्क साधा</small></button>
       </div>
     </section>
   </main>
 
-  <footer><p>© <span id="year"></span> ग्रामपंचायत पिंपरे बुद्रुक · सर्व हक्क राखीव</p><p class="small">नागरिकांच्या माहितीसाठी तयार केलेले पोर्टल</p></footer>
+  <div class="panel-backdrop" id="panel-backdrop" hidden></div>
+  <aside class="side-panel" id="side-panel" aria-hidden="true" aria-labelledby="panel-title">
+    <div class="panel-top">
+      <div><span class="heading-kicker">ग्रामपंचायत पिंपरे बुद्रुक</span><h2 id="panel-title">विभाग</h2></div>
+      <button class="close-panel" id="close-panel" type="button" aria-label="विभाग बंद करा">×</button>
+    </div>
+    <div class="panel-content" id="panel-content">
+      <section class="panel-section" id="about">
+        <div class="section-heading"><span class="heading-kicker">आमची ओळख</span><h2>गावाची माहिती</h2></div>
+        <p class="about-lead">पिंपरे बुद्रुक हे खंडाळा तालुक्यातील सातारा जिल्ह्यातील गाव आहे. गावाची माहिती, ग्रामपंचायतीचे उपक्रम आणि नागरिकांसाठीच्या सेवा या पोर्टलवर उपलब्ध करून देण्याचा आमचा प्रयत्न आहे.</p>
+        <div class="location-strip"><span>📍</span><div><strong>पिंपरे बुद्रुक</strong><small>ता. खंडाळा, जि. सातारा, महाराष्ट्र – ४१५५२१</small></div></div>
+      </section>
+
+      <section class="panel-section" id="notices">
+        <div class="section-heading"><span class="heading-kicker">नवीनतम अपडेट्स</span><h2>महत्त्वाच्या सूचना</h2></div>
+        <div id="notice-list" class="notice-list"><p class="muted">सूचना लोड होत आहेत...</p></div>
+      </section>
+
+      <section class="panel-section" id="works">
+        <div class="section-heading"><span class="heading-kicker">गावाच्या प्रगतीसाठी</span><h2>विकासकामे व उपक्रम</h2></div>
+        <div class="feature-grid">
+          <article class="feature-card"><div class="feature-art water">◉</div><div><h3>पाणीपुरवठा व स्वच्छता</h3><p>पाणीपुरवठा, स्वच्छता आणि सार्वजनिक आरोग्याशी संबंधित माहिती.</p></div></article>
+          <article class="feature-card"><div class="feature-art roads">⌁</div><div><h3>रस्ते व मूलभूत सुविधा</h3><p>गावातील रस्ते आणि इतर पायाभूत सुविधांच्या विकासाची माहिती.</p></div></article>
+          <article class="feature-card"><div class="feature-art growth">✳</div><div><h3>ग्रामविकास उपक्रम</h3><p>ग्रामसभा, लोकसहभाग आणि ग्रामविकासाच्या उपक्रमांची माहिती.</p></div></article>
+        </div>
+      </section>
+
+      <section class="panel-section" id="services">
+        <div class="section-heading"><span class="heading-kicker">नागरिकांसाठी</span><h2>नागरिक सेवा</h2></div>
+        <div class="service-list">
+          <article class="service-item"><strong>जन्म व मृत्यू नोंदणी</strong><p>नोंदणीसंबंधी माहितीसाठी ग्रामपंचायत कार्यालयाशी संपर्क साधा.</p></article>
+          <article class="service-item"><strong>नमुने व दाखले</strong><p>आवश्यक कागदपत्रे आणि अर्ज प्रक्रियेची माहिती कार्यालयातून मिळवा.</p></article>
+          <article class="service-item"><strong>कर व पाणीपट्टी</strong><p>ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.</p></article>
+        </div>
+      </section>
+
+      <section class="panel-section" id="contact">
+        <div class="section-heading"><span class="heading-kicker">मदत व मार्गदर्शन</span><h2>संपर्क माहिती</h2></div>
+        <p class="contact-name">मनीषा आनंदराव भोईटे</p>
+        <p class="contact-role">ग्रामसेवक</p>
+        <a class="phone-link" href="tel:9270143003">☎ ९२७०१४३००३</a>
+        <p class="contact-note">कार्यालयीन माहितीसाठी संपर्क साधा.</p>
+        <div class="location-strip"><span>📍</span><div><strong>ग्रामपंचायत पिंपरे बुद्रुक</strong><small>ता. खंडाळा, जि. सातारा, महाराष्ट्र</small></div></div>
+      </section>
+
+      <section class="panel-section" id="admin">
+        <div class="section-heading"><span class="heading-kicker">व्यवस्थापन विभाग</span><h2>Admin लॉगिन</h2></div>
+        <div class="admin-box">
+          <p class="muted">प्रशासकांनी येथे लॉगिन करून सूचना प्रसिद्ध कराव्यात. गुप्त service-role key कधीही येथे टाकू नका.</p>
+          <form id="login-form">
+            <label>ई-मेल <input id="email" type="email" autocomplete="username" required></label>
+            <label>पासवर्ड <input id="password" type="password" autocomplete="current-password" required></label>
+            <button type="submit">लॉगिन करा</button>
+          </form>
+          <p id="admin-status" class="small" aria-live="polite"></p>
+          <div id="admin-tools" hidden>
+            <h3>नवीन सूचना प्रसिद्ध करा</h3>
+            <form id="notice-form">
+              <label>सूचनेचे शीर्षक <input id="notice-title" maxlength="160" required></label>
+              <label>माहिती <textarea id="notice-body" rows="4" required></textarea></label>
+              <button type="submit">सूचना जतन करा</button>
+            </form>
+            <hr>
+            <h3>संपूर्ण वेबसाइट संपादित करा</h3>
+            <p class="muted">खालील माहिती बदलल्यावर ती नागरिकांना वेबसाइटवर दिसेल.</p>
+            <form id="site-content-form">
+              <label>मुख्यपृष्ठाचे शीर्षक <input id="edit-site-title" maxlength="120"></label>
+              <label>मुख्यपृष्ठाचा घोषवाक्य <input id="edit-tagline" maxlength="180"></label>
+              <label>मुख्य बॅनरचा मजकूर <textarea id="edit-hero-text" rows="2"></textarea></label>
+              <label>गावाची माहिती <textarea id="edit-about" rows="4"></textarea></label>
+              <label>पत्ता <input id="edit-address"></label>
+              <label>सूचना टॅबचे नाव <input id="edit-tab-notices"></label>
+              <label>गाव माहिती टॅबचे नाव <input id="edit-tab-about"></label>
+              <label>विकासकामे टॅबचे नाव <input id="edit-tab-works"></label>
+              <label>नागरिक सेवा टॅबचे नाव <input id="edit-tab-services"></label>
+              <label>संपर्क टॅबचे नाव <input id="edit-tab-contact"></label>
+              <label>विकासकामे – पाणीपुरवठा शीर्षक <input id="edit-work-water-title"></label>
+              <label>विकासकामे – पाणीपुरवठा माहिती <textarea id="edit-work-water-text" rows="2"></textarea></label>
+              <label>विकासकामे – रस्ते शीर्षक <input id="edit-work-road-title"></label>
+              <label>विकासकामे – रस्ते माहिती <textarea id="edit-work-road-text" rows="2"></textarea></label>
+              <label>विकासकामे – ग्रामविकास शीर्षक <input id="edit-work-village-title"></label>
+              <label>विकासकामे – ग्रामविकास माहिती <textarea id="edit-work-village-text" rows="2"></textarea></label>
+              <label>नागरिक सेवा – जन्म/मृत्यू माहिती <textarea id="edit-service-birth" rows="2"></textarea></label>
+              <label>नागरिक सेवा – दाखले माहिती <textarea id="edit-service-cert" rows="2"></textarea></label>
+              <label>नागरिक सेवा – कर माहिती <textarea id="edit-service-tax" rows="2"></textarea></label>
+              <label>संपर्क व्यक्तीचे नाव <input id="edit-contact-name"></label>
+              <label>पद <input id="edit-contact-role"></label>
+              <label>फोन नंबर <input id="edit-contact-phone"></label>
+              <label>कार्यालयीन संपर्क मजकूर <textarea id="edit-contact-note" rows="2"></textarea></label>
+              <div class="upload-grid">
+                <label>ग्रामपंचायत Logo / फोटो <input id="upload-logo" type="file" accept="image/*"></label>
+                <label>मुख्य बॅनर फोटो <input id="upload-hero" type="file" accept="image/*"></label>
+                <label>गाव माहिती फोटो <input id="upload-about" type="file" accept="image/*"></label>
+                <label>विकासकामे फोटो <input id="upload-works" type="file" accept="image/*"></label>
+              </div>
+              <button type="submit">सर्व बदल जतन करा</button>
+            </form>
+            <p id="content-status" class="small" aria-live="polite"></p>
+            <button id="logout" class="secondary" type="button">लॉगआउट</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="footer-inner"><div><strong>ग्रामपंचायत पिंपरे बुद्रुक</strong><p>ता. खंडाळा, जि. सातारा, महाराष्ट्र</p></div><p>© <span id="year"></span> ग्रामपंचायत पिंपरे बुद्रुक. सर्व हक्क राखीव.</p></div>
+  </footer>
 </body>
 </html>

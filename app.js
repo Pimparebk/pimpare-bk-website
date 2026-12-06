@@ -1,107 +1,216 @@
-// सार्वजनिक Supabase प्रकल्प माहिती खाली भरा. service_role key कधीही येथे ठेवू नका.
+// सार्वजनिक Supabase URL आणि anon/publishable key येथे भरा. service_role key कधीही वापरू नका.
 const SUPABASE_URL = "https://ypcmnqordusuyaoxwzyr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_7DnwSOpdU-mf6Ay8Cb0HTg_uB7FkDU5";
+const STORAGE_BUCKET = "village photos";
 
 let supabaseClient = null;
-const statusEl = document.getElementById("admin-status");
-const noticeList = document.getElementById("notice-list");
-document.getElementById("year").textContent = new Date().getFullYear();
+let isAdmin = false;
+let siteContent = {};
+const $ = id => document.getElementById(id);
+const statusEl = $("admin-status"), noticeList = $("notice-list");
+const panel = $("side-panel"), backdrop = $("panel-backdrop");
+const panelTitle = $("panel-title"), closePanelButton = $("close-panel");
+const panelSections = [...document.querySelectorAll(".panel-section")];
+$("year").textContent = new Date().getFullYear();
 
-function configured() {
-  return SUPABASE_URL.startsWith("https://") &&
-    !SUPABASE_URL.includes("PASTE_") &&
-    !SUPABASE_ANON_KEY.includes("PASTE_") &&
-    typeof window.supabase !== "undefined";
-}
-if (configured()) {
-  supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  loadNotices();
-} else {
-  noticeList.innerHTML = '<p class="muted">सूचना लवकरच येथे प्रसिद्ध होतील.</p>';
-  statusEl.textContent = "Admin सुविधा सुरू करण्यासाठी Supabase Project URL आणि anon key सेट करणे बाकी आहे.";
-}
-
-async function loadNotices() {
-  if (!supabaseClient) return;
-  const { data, error } = await supabaseClient.from("notices")
-    .select("id,title,content,created_at")
-    .order("created_at", { ascending: false }).limit(20);
-  if (error) {
-    noticeList.innerHTML = '<p class="muted">सूचना सध्या उपलब्ध नाहीत. कृपया नंतर प्रयत्न करा.</p>';
-    console.error("Notice load error:", error.message);
-    return;
-  }
-  if (!data || data.length === 0) {
-    noticeList.innerHTML = '<p class="muted">सध्या नवीन सूचना नाहीत.</p>';
-    return;
-  }
-  noticeList.replaceChildren();
-  for (const item of data) {
-    const article = document.createElement("article");
-    article.className = "notice";
-    const title = document.createElement("h3");
-    title.textContent = item.title || "सूचना";
-    const body = document.createElement("p");
-    body.textContent = item.content || "";
-    const date = document.createElement("div");
-    date.className = "notice-date";
-    date.textContent = item.created_at ? new Date(item.created_at).toLocaleDateString("mr-IN") : "";
-    article.append(title, body, date);
-    noticeList.append(article);
-  }
-}
-
-document.getElementById("login-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!supabaseClient) {
-    statusEl.textContent = "Supabase सेटिंग पूर्ण झाल्यावर लॉगिन सुरू होईल.";
-    return;
-  }
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-  if (error) {
-    statusEl.textContent = "लॉगिन झाले नाही. ई-मेल आणि पासवर्ड तपासा.";
-    return;
-  }
-  const { data: profile, error: profileError } = await supabaseClient
-    .from("profiles").select("role").eq("id", data.user.id).single();
-  if (profileError || profile?.role !== "admin") {
-    await supabaseClient.auth.signOut();
-    statusEl.textContent = "या खात्याला Admin परवानगी नाही.";
-    return;
-  }
-  statusEl.textContent = "Admin लॉगिन यशस्वी.";
-  document.getElementById("admin-tools").hidden = false;
-});
-
-document.getElementById("notice-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  if (!supabaseClient) return;
-  const title = document.getElementById("notice-title").value.trim();
-  const content = document.getElementById("notice-body").value.trim();
-  const { data: authData } = await supabaseClient.auth.getUser();
-  if (!authData.user) {
-    statusEl.textContent = "कृपया पुन्हा Admin लॉगिन करा.";
-    return;
-  }
-  const { error } = await supabaseClient.from("notices").insert({
-    title,
-    content,
-    published: true
+const defaults = {
+  siteTitle:"ग्रामपंचायत पिंपरे बुद्रुक",
+  tagline:"माझे गाव • माझा अभिमान • माझी जबाबदारी",
+  heroText:"गावाचा विकास, नागरिकांचा सहभाग आणि पारदर्शक प्रशासन",
+  about:"पिंपरे बुद्रुक हे खंडाळा तालुक्यातील सातारा जिल्ह्यातील गाव आहे. गावाची माहिती, ग्रामपंचायतीचे उपक्रम आणि नागरिकांसाठीच्या सेवा या पोर्टलवर उपलब्ध करून देण्याचा आमचा प्रयत्न आहे.",
+  address:"ता. खंडाळा, जि. सातारा, महाराष्ट्र – ४१५५२१",
+  tabAbout:"गावाची माहिती", tabNotices:"सूचना", tabWorks:"विकासकामे",
+  tabServices:"नागरिक सेवा", tabContact:"संपर्क",
+  waterTitle:"पाणीपुरवठा व स्वच्छता", waterText:"पाणीपुरवठा, स्वच्छता आणि सार्वजनिक आरोग्याशी संबंधित माहिती.",
+  roadTitle:"रस्ते व मूलभूत सुविधा", roadText:"गावातील रस्ते आणि इतर पायाभूत सुविधांच्या विकासाची माहिती.",
+  villageTitle:"ग्रामविकास उपक्रम", villageText:"ग्रामसभा, लोकसहभाग आणि ग्रामविकासाच्या उपक्रमांची माहिती.",
+  birthText:"नोंदणीसंबंधी माहितीसाठी ग्रामपंचायत कार्यालयाशी संपर्क साधा.",
+  certText:"आवश्यक कागदपत्रे आणि अर्ज प्रक्रियेची माहिती कार्यालयातून मिळवा.",
+  taxText:"ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.",
+  contactName:"मनीषा आनंदराव भोईटे", contactRole:"ग्रामसेवक",
+  contactPhone:"९२७०१४३००३", contactNote:"कार्यालयीन माहितीसाठी संपर्क साधा.",
+  logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:""
+};
+const fields = {
+ "edit-site-title":"siteTitle","edit-tagline":"tagline","edit-hero-text":"heroText",
+ "edit-about":"about","edit-address":"address","edit-tab-about":"tabAbout",
+ "edit-tab-notices":"tabNotices","edit-tab-works":"tabWorks","edit-tab-services":"tabServices",
+ "edit-tab-contact":"tabContact","edit-work-water-title":"waterTitle",
+ "edit-work-water-text":"waterText","edit-work-road-title":"roadTitle",
+ "edit-work-road-text":"roadText","edit-work-village-title":"villageTitle",
+ "edit-work-village-text":"villageText","edit-service-birth":"birthText",
+ "edit-service-cert":"certText","edit-service-tax":"taxText",
+ "edit-contact-name":"contactName","edit-contact-role":"contactRole",
+ "edit-contact-phone":"contactPhone","edit-contact-note":"contactNote"
+};
+const titles = {about:"गावाची माहिती",notices:"महत्त्वाच्या सूचना",works:"विकासकामे व उपक्रम",services:"नागरिक सेवा",contact:"संपर्क माहिती",admin:"Admin लॉगिन"};
+function openPanel(id, side="right") {
+  const target = $(id);
+  if (!target || !target.classList.contains("panel-section") || !panel || !backdrop) return;
+  panelSections.forEach(section => section.classList.toggle("active", section.id === id));
+  panelTitle.textContent = titles[id] || "विभाग";
+  panel.classList.remove("from-left", "from-right", "open");
+  panel.classList.add("from-center");
+  backdrop.hidden = false;
+  panel.setAttribute("aria-hidden", "false");
+  document.body.classList.add("panel-open");
+  requestAnimationFrame(() => {
+    backdrop.classList.add("visible");
+    panel.classList.add("open");
+    closePanelButton?.focus();
   });
-  if (error) {
-    statusEl.textContent = "सूचना जतन झाली नाही. डेटाबेसमधील कॉलम/परवानग्या तपासाव्या लागतील.";
-    console.error("Notice insert error:", error.message);
+  document.querySelectorAll(".main-nav [data-panel]").forEach(link => {
+    link.classList.toggle("active", link.dataset.panel === id);
+  });
+  document.querySelector("[data-home]")?.classList.remove("active");
+  history.replaceState(null, "", `#${id}`);
+}
+function closePanel() {
+  if (!panel || !backdrop) return;
+  panel.classList.remove("open");
+  panel.setAttribute("aria-hidden", "true");
+  backdrop.classList.remove("visible");
+  document.body.classList.remove("panel-open");
+  document.querySelectorAll(".main-nav a").forEach(link => link.classList.remove("active"));
+  document.querySelector("[data-home]")?.classList.add("active");
+  window.setTimeout(() => { backdrop.hidden = true; }, 350);
+  history.replaceState(null, "", "#home");
+}
+
+/* मेनू आणि मुख्यपृष्ठातील कार्ड्ससाठी एकच विश्वासार्ह क्लिक हँडलर */
+document.addEventListener("click", event => {
+  const navLink = event.target.closest(".main-nav [data-panel]");
+  if (navLink) {
+    event.preventDefault();
+    event.stopPropagation();
+    openPanel(navLink.dataset.panel, "center");
     return;
   }
-  document.getElementById("notice-form").reset();
-  statusEl.textContent = "सूचना जतन झाली.";
-  loadNotices();
+  const homeLink = event.target.closest(".main-nav [data-home]");
+  if (homeLink) {
+    event.preventDefault();
+    closePanel();
+    return;
+  }
+  const openButton = event.target.closest("[data-open-panel]");
+  if (openButton) {
+    event.preventDefault();
+    openPanel(openButton.dataset.openPanel, "center");
+  }
+});
+closePanelButton?.addEventListener("click", closePanel);
+backdrop?.addEventListener("click", closePanel);
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && panel?.classList.contains("open")) closePanel();
 });
 
-document.getElementById("logout").addEventListener("click", async () => {
-  if (supabaseClient) await supabaseClient.auth.signOut();
-  document.getElementById("admin-tools").hidden = true;
-  statusEl.textContent = "लॉगआउट झाले.";
+function configured(){return SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&!SUPABASE_ANON_KEY.includes("PASTE_")&&window.supabase;}
+if(configured()){
+ supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+ loadSiteContent();loadNotices();
+}else{
+ noticeList.innerHTML='<p class="muted">सूचना लवकरच येथे प्रसिद्ध होतील.</p>';
+ statusEl.textContent="Supabase Project URL आणि anon key सेट केल्यावर Admin सुविधा सुरू होईल.";
+ applyContent(defaults);
+}
+function applyContent(c){
+ siteContent={...defaults,...(c||{})};
+ const text=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.textContent=value;};
+ text(".brand-copy h1",siteContent.siteTitle);text(".brand-tagline",siteContent.tagline);
+ text(".hero-content h2",siteContent.siteTitle.replace("ग्रामपंचायत","").trim());
+ text(".hero-content p",siteContent.heroText);text(".about-lead",siteContent.about);
+ text("#about .location-strip small",siteContent.address);
+ text("#works .feature-card:nth-child(1) h3",siteContent.waterTitle);text("#works .feature-card:nth-child(1) p",siteContent.waterText);
+ text("#works .feature-card:nth-child(2) h3",siteContent.roadTitle);text("#works .feature-card:nth-child(2) p",siteContent.roadText);
+ text("#works .feature-card:nth-child(3) h3",siteContent.villageTitle);text("#works .feature-card:nth-child(3) p",siteContent.villageText);
+ text("#services .service-item:nth-child(1) p",siteContent.birthText);text("#services .service-item:nth-child(2) p",siteContent.certText);
+ text("#services .service-item:nth-child(3) p",siteContent.taxText);
+ text(".contact-name",siteContent.contactName);text(".contact-role",siteContent.contactRole);
+ text(".contact-note",siteContent.contactNote);
+ const phone=document.querySelector(".phone-link");if(phone){phone.textContent="☎ "+siteContent.contactPhone;phone.href="tel:"+siteContent.contactPhone.replace(/\D/g,"");}
+ const nav={"about":siteContent.tabAbout,"notices":siteContent.tabNotices,"works":siteContent.tabWorks,"services":siteContent.tabServices,"contact":siteContent.tabContact};
+ Object.entries(nav).forEach(([k,v])=>{const span=document.querySelector(`[data-panel="${k}"] span`);if(span)span.textContent=v;});
+ if(siteContent.logoUrl){$("logo-slot").innerHTML=`<img src="${siteContent.logoUrl}" alt="ग्रामपंचायत लोगो">`; $("seal-slot").innerHTML=`<img src="${siteContent.logoUrl}" alt="ग्रामपंचायत लोगो">`;}
+ if(siteContent.heroUrl)document.querySelector(".hero-banner").style.backgroundImage=`linear-gradient(90deg,rgba(5,27,53,.85),rgba(5,27,53,.25)),url("${siteContent.heroUrl}")`;
+ if(siteContent.aboutUrl){let im=$("about-photo");if(!im){im=document.createElement("img");im.id="about-photo";im.className="content-photo";$("about").append(im);}im.src=siteContent.aboutUrl;im.alt="गावाची माहिती";}
+ if(siteContent.worksUrl){let im=$("works-photo");if(!im){im=document.createElement("img");im.id="works-photo";im.className="content-photo";$("works").append(im);}im.src=siteContent.worksUrl;im.alt="विकासकामे";}
+}
+async function loadSiteContent(){
+ const {data,error}=await supabaseClient.from("website_content").select("content").eq("id","main").maybeSingle();
+ if(error){console.warn("website_content table:",error.message);applyContent(defaults);return;}
+ applyContent(data?.content||defaults);
+}
+function fillEditor(){
+ Object.entries(fields).forEach(([id,key])=>{if($(id))$(id).value=siteContent[key]??"";});
+}
+async function saveSiteContent(event){
+ event.preventDefault();if(!isAdmin)return;
+ const next={...siteContent};
+ Object.entries(fields).forEach(([id,key])=>{next[key]=$(id).value.trim();});
+ for(const [input,key] of [["upload-logo","logoUrl"],["upload-hero","heroUrl"],["upload-about","aboutUrl"],["upload-works","worksUrl"]]){
+   const file=$(input).files[0];if(file){const url=await uploadImage(file,key);if(url)next[key]=url;else return;}
+ }
+ const {error}=await supabaseClient.from("website_content").upsert({id:"main",content:next,updated_at:new Date().toISOString()});
+ if(error){$("content-status").textContent="बदल जतन झाले नाहीत. SQL सेटअप तपासा: "+error.message;return;}
+ siteContent=next;applyContent(next);$("content-status").textContent="वेबसाइटमधील सर्व बदल यशस्वीरीत्या जतन झाले.";
+ $("site-content-form").querySelectorAll('input[type="file"]').forEach(x=>x.value="");
+}
+async function uploadImage(file,key){
+ if(!file.type.startsWith("image/")){$("content-status").textContent="कृपया image फाईल निवडा.";return null;}
+ if(file.size>5*1024*1024){$("content-status").textContent="फोटो ५ MB पेक्षा लहान असावा.";return null;}
+ const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
+ const path=`${key}/${Date.now()}-${safe}`;
+ const {error}=await supabaseClient.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:true,contentType:file.type});
+ if(error){$("content-status").textContent="फोटो अपलोड झाला नाही. village photos bucket व Storage Policies तपासा.";console.error(error);return null;}
+ return supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
+}
+async function loadNotices(){
+ if(!supabaseClient)return;
+ const {data,error}=await supabaseClient.from("notices").select("id,title,content,created_at").order("created_at",{ascending:false}).limit(50);
+ if(error){noticeList.innerHTML='<p class="muted">सूचना सध्या उपलब्ध नाहीत.</p>';console.error(error.message);return;}
+ noticeList.replaceChildren();
+ if(!data?.length){noticeList.innerHTML='<p class="muted">सध्या नवीन सूचना नाहीत.</p>';return;}
+ for(const item of data){
+  const article=document.createElement("article");article.className="notice";
+  const h=document.createElement("h3");h.textContent=item.title||"सूचना";
+  const p=document.createElement("p");p.textContent=item.content||"";
+  const date=document.createElement("div");date.className="notice-date";date.textContent=item.created_at?new Date(item.created_at).toLocaleDateString("mr-IN"):"";
+  article.append(h,p,date);
+  if(isAdmin){const actions=document.createElement("div");actions.className="notice-actions";
+   const edit=document.createElement("button");edit.type="button";edit.textContent="संपादित करा";edit.addEventListener("click",()=>editNotice(item));
+   const del=document.createElement("button");del.type="button";del.className="secondary";del.textContent="हटवा";del.addEventListener("click",()=>deleteNotice(item.id));
+   actions.append(edit,del);article.append(actions);}
+  noticeList.append(article);
+ }
+}
+async function editNotice(item){
+ const title=prompt("सूचनेचे शीर्षक बदला:",item.title);if(title===null)return;
+ const content=prompt("सूचनेची माहिती बदला:",item.content||"");if(content===null)return;
+ const {error}=await supabaseClient.from("notices").update({title:title.trim(),content:content.trim()}).eq("id",item.id);
+ if(error){statusEl.textContent="सूचना बदलता आली नाही: "+error.message;return;}statusEl.textContent="सूचना अपडेट झाली.";loadNotices();
+}
+async function deleteNotice(id){
+ if(!confirm("ही सूचना कायमची हटवायची आहे का?"))return;
+ const {error}=await supabaseClient.from("notices").delete().eq("id",id);
+ if(error){statusEl.textContent="सूचना हटवता आली नाही: "+error.message;return;}statusEl.textContent="सूचना हटवली.";loadNotices();
+}
+$("login-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!supabaseClient){statusEl.textContent="आधी Supabase सेटिंग पूर्ण करा.";return;}
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+ if(error){statusEl.textContent="लॉगिन झाले नाही. ई-मेल आणि पासवर्ड तपासा.";return;}
+ const {data:profile,error:pe}=await supabaseClient.from("profiles").select("role").eq("id",data.user.id).single();
+ if(pe||profile?.role!=="admin"){await supabaseClient.auth.signOut();statusEl.textContent="या खात्याला Admin परवानगी नाही.";return;}
+ isAdmin=true;statusEl.textContent="एकमेव Admin लॉगिन यशस्वी.";
+ $("admin-tools").hidden=false;fillEditor();loadNotices();
+});
+$("notice-form").addEventListener("submit",async e=>{
+ e.preventDefault();if(!isAdmin)return;
+ const {data:{user}}=await supabaseClient.auth.getUser();
+ const {error}=await supabaseClient.from("notices").insert({title:$("notice-title").value.trim(),content:$("notice-body").value.trim()});
+ if(error){statusEl.textContent="सूचना जतन झाली नाही: "+error.message;return;}
+ $("notice-form").reset();statusEl.textContent="सूचना जतन झाली.";loadNotices();
+});
+$("site-content-form").addEventListener("submit",saveSiteContent);
+$("logout").addEventListener("click",async()=>{
+ if(supabaseClient)await supabaseClient.auth.signOut();isAdmin=false;$("admin-tools").hidden=true;statusEl.textContent="लॉगआउट झाले.";loadNotices();
 });
