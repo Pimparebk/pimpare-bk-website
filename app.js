@@ -131,7 +131,7 @@ function applyContent(c){
  const nav={"about":siteContent.tabAbout,"notices":siteContent.tabNotices,"works":siteContent.tabWorks,"services":siteContent.tabServices,"contact":siteContent.tabContact};
  Object.entries(nav).forEach(([k,v])=>{const span=document.querySelector(`[data-panel="${k}"] span`);if(span)span.textContent=v;});
  if(siteContent.logoUrl){$("logo-slot").innerHTML=`<img src="${siteContent.logoUrl}" alt="ग्रामपंचायत लोगो">`; $("seal-slot").innerHTML=`<img src="${siteContent.logoUrl}" alt="ग्रामपंचायत लोगो">`;}
- if(siteContent.heroUrl)document.querySelector(".hero-banner").style.backgroundImage=`linear-gradient(90deg,rgba(5,27,53,.85),rgba(5,27,53,.25)),url("${siteContent.heroUrl}")`;
+ if(siteContent.heroUrl)document.querySelector(".hero-banner").style.backgroundImage=`url("${siteContent.heroUrl}")`;
  if(siteContent.aboutUrl){let im=$("about-photo");if(!im){im=document.createElement("img");im.id="about-photo";im.className="content-photo";$("about").append(im);}im.src=siteContent.aboutUrl;im.alt="गावाची माहिती";}
  if(siteContent.worksUrl){let im=$("works-photo");if(!im){im=document.createElement("img");im.id="works-photo";im.className="content-photo";$("works").append(im);}im.src=siteContent.worksUrl;im.alt="विकासकामे";}
 }
