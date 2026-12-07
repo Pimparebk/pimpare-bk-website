@@ -201,6 +201,13 @@ function renderVillageStatistics(){
   });
   card.append(list);grid.append(card);
   const angle=(-90+index*60)*Math.PI/180,radius=35;
+  const sector=document.createElement("span");sector.className="statistics-wheel-sector";
+  const start=angle-Math.PI/6,end=angle+Math.PI/6;
+  const point=(a)=>({x:50+50*Math.cos(a),y:50+50*Math.sin(a)});
+  const p1=point(start),p2=point(end);
+  sector.style.clipPath=`polygon(50% 50%, ${p1.x}% ${p1.y}%, ${p2.x}% ${p2.y}%)`;
+  sector.style.setProperty("--sector-delay",`${index*130}ms`);
+  sector.setAttribute("aria-hidden","true");wheel.append(sector);
   const wheelButton=document.createElement("button");wheelButton.type="button";wheelButton.className="statistics-wheel-item";wheelButton.textContent=group.title;
   wheelButton.style.left=(50+Math.cos(angle)*radius)+"%";wheelButton.style.top=(50+Math.sin(angle)*radius)+"%";
   wheelButton.setAttribute("aria-label",group.title+" विभागाची सविस्तर माहिती पहा");
@@ -212,9 +219,18 @@ function showVillageDetails(groupId){
  grid.hidden=false;if(button){button.setAttribute("aria-expanded","true");button.querySelector("span").textContent="सविस्तर माहिती लपवा";}
  requestAnimationFrame(()=>{const target=groupId?$("stats-"+groupId):grid;target?.scrollIntoView({behavior:"smooth",block:"start"});});
 }
-$("show-village-details")?.addEventListener("click",()=>{
- const grid=$("village-stats-grid"),button=$("show-village-details");if(!grid||!button)return;
- if(grid.hidden){showVillageDetails();}else{grid.hidden=true;button.setAttribute("aria-expanded","false");button.querySelector("span").textContent="सविस्तर गावाची माहिती पहा";}
+/* तपशील बटणासाठी delegated handler: DOM पुन्हा render झाले तरी क्लिक कार्यरत राहतो. */
+document.addEventListener("click",event=>{
+ const button=event.target.closest("#show-village-details");
+ if(!button)return;
+ const grid=$("village-stats-grid");if(!grid)return;
+ if(grid.hidden){
+  showVillageDetails();
+ }else{
+  grid.hidden=true;
+  button.setAttribute("aria-expanded","false");
+  const label=button.querySelector("span");if(label)label.textContent="सविस्तर गावाची माहिती पहा";
+ }
 });
 function renderVillageStatsEditor(){
  const editor=$("village-stats-editor");if(!editor)return;
