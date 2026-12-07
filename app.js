@@ -183,10 +183,10 @@ function fillEditor(){
  renderVillageStatsEditor();
 }
 function renderVillageStatistics(){
- const grid=$("village-stats-grid");if(!grid)return;
- grid.replaceChildren();
- villageStatGroups.forEach(group=>{
-  const card=document.createElement("section");card.className="village-stat-card";
+ const grid=$("village-stats-grid"),wheel=$("statistics-wheel");if(!grid||!wheel)return;
+ grid.replaceChildren();wheel.querySelectorAll(".statistics-wheel-item").forEach(item=>item.remove());
+ villageStatGroups.forEach((group,index)=>{
+  const card=document.createElement("section");card.className="village-stat-card";card.id="stats-"+group.id;
   const head=document.createElement("div");head.className="village-stat-card-header";
   const icon=document.createElement("span");icon.className="village-stat-icon";icon.textContent=group.icon;
   const heading=document.createElement("div");const title=document.createElement("h3");title.textContent=group.title;heading.append(title);
@@ -200,8 +200,22 @@ function renderVillageStatistics(){
    row.append(label,value);list.append(row);
   });
   card.append(list);grid.append(card);
+  const angle=(-90+index*60)*Math.PI/180,radius=35;
+  const wheelButton=document.createElement("button");wheelButton.type="button";wheelButton.className="statistics-wheel-item";wheelButton.textContent=group.title;
+  wheelButton.style.left=(50+Math.cos(angle)*radius)+"%";wheelButton.style.top=(50+Math.sin(angle)*radius)+"%";
+  wheelButton.setAttribute("aria-label",group.title+" विभागाची सविस्तर माहिती पहा");
+  wheelButton.addEventListener("click",()=>showVillageDetails(group.id));wheel.append(wheelButton);
  });
 }
+function showVillageDetails(groupId){
+ const grid=$("village-stats-grid"),button=$("show-village-details");if(!grid)return;
+ grid.hidden=false;if(button){button.setAttribute("aria-expanded","true");button.querySelector("span").textContent="सविस्तर माहिती लपवा";}
+ requestAnimationFrame(()=>{const target=groupId?$("stats-"+groupId):grid;target?.scrollIntoView({behavior:"smooth",block:"start"});});
+}
+$("show-village-details")?.addEventListener("click",()=>{
+ const grid=$("village-stats-grid"),button=$("show-village-details");if(!grid||!button)return;
+ if(grid.hidden){showVillageDetails();}else{grid.hidden=true;button.setAttribute("aria-expanded","false");button.querySelector("span").textContent="सविस्तर गावाची माहिती पहा";}
+});
 function renderVillageStatsEditor(){
  const editor=$("village-stats-editor");if(!editor)return;
  editor.replaceChildren();
