@@ -191,8 +191,9 @@ function renderVillageStatistics(){
   if(!digits||!/^[-+]?\d+(\.\d+)?$/.test(digits))return null;
   const number=Number(digits);return Number.isFinite(number)?number:null;
  };
- const total=villageStatGroups.flatMap(group=>group.items).filter(item=>item.type!=="name")
+ const groupTotal=group=>group.items.filter(item=>item.type!=="name")
   .reduce((sum,item)=>sum+(toNumber(siteContent.villageStats?.[item.id])??0),0);
+ const total=villageStatGroups.reduce((sum,group)=>sum+groupTotal(group),0);
  const center=wheel.querySelector(".statistics-wheel-center");
  if(center){
   center.replaceChildren();
@@ -222,6 +223,11 @@ function renderVillageStatistics(){
   sector.style.clipPath=`polygon(50% 50%, ${p1.x}% ${p1.y}%, ${p2.x}% ${p2.y}%)`;
   sector.style.setProperty("--sector-delay",`${index*130}ms`);
   sector.setAttribute("aria-hidden","true");wheel.append(sector);
+  const count=document.createElement("span");count.className="statistics-wheel-value";
+  count.textContent=groupTotal(group).toLocaleString("mr-IN");
+  count.style.left=(50+Math.cos(angle)*35)+"%";
+  count.style.top=(50+Math.sin(angle)*35)+"%";
+  count.setAttribute("aria-hidden","true");wheel.append(count);
  });
 }
 function showVillageDetails(groupId){
