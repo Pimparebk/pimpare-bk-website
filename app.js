@@ -107,7 +107,7 @@ document.addEventListener("keydown", event => {
 function configured(){return SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&!SUPABASE_ANON_KEY.includes("PASTE_")&&window.supabase;}
 if(configured()){
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- loadSiteContent();loadNotices();
+ loadSiteContent();loadNotices();renderHomeWorks();
 }else{
  noticeList.innerHTML='<p class="muted">सूचना लवकरच येथे प्रसिद्ध होतील.</p>';
  statusEl.textContent="Supabase Project URL आणि anon key सेट केल्यावर Admin सुविधा सुरू होईल.";
@@ -127,7 +127,9 @@ function applyContent(c){
  text("#services .service-item:nth-child(3) p",siteContent.taxText);
  text(".contact-name",siteContent.contactName);text(".contact-role",siteContent.contactRole);
  text(".contact-note",siteContent.contactNote);
- const phone=document.querySelector(".phone-link");if(phone){phone.textContent="☎ "+siteContent.contactPhone;phone.href="tel:"+siteContent.contactPhone.replace(/\D/g,"");}
+ const phone=document.querySelector(".phone-link");if(phone){const firstPhone=String(siteContent.contactPhone||"").split(/[\\n,;]+/).map(x=>x.trim()).filter(Boolean)[0]||"";phone.textContent="☎ "+firstPhone;phone.href="tel:"+firstPhone.replace(/\\D/g,"");}
+ renderHomeContact();
+ renderHomeWorks();
  const nav={"about":siteContent.tabAbout,"notices":siteContent.tabNotices,"works":siteContent.tabWorks,"services":siteContent.tabServices,"contact":siteContent.tabContact};
  Object.entries(nav).forEach(([k,v])=>{const span=document.querySelector(`[data-panel="${k}"] span`);if(span)span.textContent=v;});
  if(siteContent.logoUrl){$("logo-slot").innerHTML=`<img src="${siteContent.logoUrl}" alt="ग्रामपंचायत लोगो">`;}
@@ -181,10 +183,33 @@ async function uploadImage(file,key){
  if(error){$("content-status").textContent="फोटो अपलोड झाला नाही. village photos bucket व Storage Policies तपासा.";console.error(error);return null;}
  return supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;
 }
+function renderHomeContact(){
+ const list=$("home-contact-list");if(!list)return;
+ list.replaceChildren();
+ const phones=String(siteContent.contactPhone||"").split(/[\\n,;]+/).map(x=>x.trim()).filter(Boolean);
+ const entries=[];
+ if(siteContent.contactName)entries.push(["व्यक्ती",siteContent.contactName]);
+ if(siteContent.contactRole)entries.push(["पद",siteContent.contactRole]);
+ phones.forEach((number,i)=>entries.push([phones.length>1?"संपर्क क्रमांक "+(i+1):"फोन नंबर",number]));
+ entries.push(["ई-मेल","grap.pimparebk1952@gmail.com"]);
+ entries.push(["पत्ता",siteContent.address||defaults.address]);
+ if(siteContent.contactNote)entries.push(["माहिती",siteContent.contactNote]);
+ entries.forEach(([label,value])=>{const row=document.createElement("div");row.className="home-contact-entry";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;row.append(strong,span);list.append(row);});
+ if(entries.length>1){[...list.children].forEach(node=>list.append(node.cloneNode(true)));list.classList.add("is-animated");list.style.setProperty("--feed-duration",Math.max(12,entries.length*3)+"s");}
+}
+async function renderHomeWorks(){
+ const list=$("home-works-list");if(!list||!supabaseClient)return;
+ const {data,error}=await supabaseClient.from("development_works").select("title,description,status,created_at").eq("published",true).order("created_at",{ascending:false}).limit(30);
+ list.replaceChildren();
+ if(error||!data?.length){const p=document.createElement("p");p.className="home-feed-empty";p.textContent=error?"विकासकामांची माहिती सध्या उपलब्ध नाही.":"सध्या प्रकाशित विकासकामे नाहीत.";list.append(p);return;}
+ const addItems=items=>items.forEach(item=>{const row=document.createElement("article");row.className="home-work-entry";const title=document.createElement("strong");title.textContent=item.title||"विकासकाम";const desc=document.createElement("p");desc.textContent=item.description||"";const status=document.createElement("small");status.textContent=item.status||"माहिती उपलब्ध";row.append(title,desc,status);list.append(row);});
+ addItems(data);addItems(data.map(item=>({...item})));
+ list.classList.add("is-animated");list.style.setProperty("--feed-duration",Math.max(14,data.length*4)+"s");
+}
 async function loadNotices(){
  if(!supabaseClient)return;
  const {data,error}=await supabaseClient.from("notices").select("id,title,content,created_at").order("created_at",{ascending:false}).limit(50);
- if(error){noticeList.innerHTML='<p class="muted">सूचना सध्या उपलब्ध नाहीत.</p>';const home=$( "home-notice-list");if(home)home.innerHTML='<p class="home-notice-empty">सूचना सध्या उपलब्ध नाहीत.</p>';console.error(error.message);return;}
+ if(error){noticeList.innerHTML='<p class="muted">सूचना सध्या उपलब्ध नाहीत.</p>';const home=$("home-notice-list");if(home)home.innerHTML='<p class="home-notice-empty">सूचना सध्या उपलब्ध नाहीत.</p>';console.error(error.message);return;}
  noticeList.replaceChildren();
  const homeNoticeList=$("home-notice-list");
  if(homeNoticeList)homeNoticeList.replaceChildren();
