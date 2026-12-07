@@ -66,12 +66,25 @@
     </section>
 
     <section class="village-statistics" id="village-statistics" aria-labelledby="village-statistics-title">
-      <div class="statistics-heading">
-        <span class="heading-kicker">आपल्या गावाची माहिती आकड्यांत</span>
-        <h2 id="village-statistics-title">गावाची सांख्यिकी व मूलभूत माहिती</h2>
-        <p>पिंपरे बुद्रुकमधील सुविधा, लोकसंख्या आणि उपलब्ध साधनसंपत्तीची माहिती.</p>
+      <div class="statistics-overview">
+        <div class="statistics-copy">
+          <div class="statistics-heading">
+            <span class="heading-kicker">आपल्या गावाची माहिती आकड्यांत</span>
+            <h2 id="village-statistics-title">गावाची सांख्यिकी व मूलभूत माहिती</h2>
+            <p>पिंपरे बुद्रुकमधील सुविधा, लोकसंख्या आणि उपलब्ध साधनसंपत्तीची माहिती.</p>
+          </div>
+          <button class="statistics-details-button" id="show-village-details" type="button" aria-expanded="false" aria-controls="village-stats-grid">
+            <span>सविस्तर गावाची माहिती पहा</span>
+            <small>सर्व आकडेवारी आणि तपशील पाहण्यासाठी</small>
+          </button>
+        </div>
+        <div class="statistics-wheel-wrap">
+          <div class="statistics-wheel" id="statistics-wheel" role="group" aria-label="गावाच्या माहितीचे विभाग">
+            <div class="statistics-wheel-center"><strong>पिंपरे</strong><span>बुद्रुक</span></div>
+          </div>
+        </div>
       </div>
-      <div id="village-stats-grid" class="village-stats-grid" aria-live="polite">
+      <div id="village-stats-grid" class="village-stats-grid" aria-live="polite" hidden>
         <p class="statistics-loading">गावाची माहिती लोड होत आहे...</p>
       </div>
     </section>
