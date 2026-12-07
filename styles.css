@@ -252,5 +252,5 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .village-stats-grid[hidden]{display:none!important}
 .village-stats-grid:not([hidden]){margin-top:25px;animation:fade-up .35s ease both}
 .village-stat-card{scroll-margin-top:18px}
-@media(max-width:760px){.statistics-overview{grid-template-columns:1fr;gap:22px;min-height:0}.statistics-copy .statistics-heading{text-align:center;margin-bottom:14px}.statistics-copy{text-align:center}.statistics-details-button{align-items:center}.statistics-chart-wrap{padding:10px 6px 2px}.statistics-chart svg{min-width:560px}.statistics-chart{overflow-x:auto;overflow-y:hidden}}
+@media(max-width:760px){.statistics-overview{grid-template-columns:1fr;gap:22px;min-height:0}.statistics-copy .statistics-heading{text-align:center;margin-bottom:14px}.statistics-copy{text-align:center}.statistics-details-button{align-items:center}.statistics-chart-wrap{padding:10px 6px 2px}.statistics-chart svg{min-width:660px}.statistics-chart{overflow-x:auto;overflow-y:hidden}}
 
