@@ -127,7 +127,7 @@ function applyContent(c){
  text("#services .service-item:nth-child(3) p",siteContent.taxText);
  text(".contact-name",siteContent.contactName);text(".contact-role",siteContent.contactRole);
  text(".contact-note",siteContent.contactNote);
- const phone=document.querySelector(".phone-link");if(phone){const firstPhone=String(siteContent.contactPhone||"").split(/[\\n,;]+/).map(x=>x.trim()).filter(Boolean)[0]||"";phone.textContent="☎ "+firstPhone;phone.href="tel:"+firstPhone.replace(/\\D/g,"");}
+ const phone=document.querySelector(".phone-link");if(phone){const firstPhone=String(siteContent.contactPhone||"").split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)[0]||"";phone.textContent="☎ "+firstPhone;phone.href="tel:"+firstPhone.replace(/\\D/g,"");}
  renderHomeContact();
  renderHomeWorks();
  const nav={"about":siteContent.tabAbout,"notices":siteContent.tabNotices,"works":siteContent.tabWorks,"services":siteContent.tabServices,"contact":siteContent.tabContact};
@@ -186,7 +186,7 @@ async function uploadImage(file,key){
 function renderHomeContact(){
  const list=$("home-contact-list");if(!list)return;
  list.replaceChildren();
- const phones=String(siteContent.contactPhone||"").split(/[\\n,;]+/).map(x=>x.trim()).filter(Boolean);
+ const phones=String(siteContent.contactPhone||"").split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);
  const entries=[];
  if(siteContent.contactName)entries.push(["व्यक्ती",siteContent.contactName]);
  if(siteContent.contactRole)entries.push(["पद",siteContent.contactRole]);
