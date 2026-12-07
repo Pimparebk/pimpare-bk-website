@@ -13,6 +13,26 @@ const panelTitle = $("panel-title"), closePanelButton = $("close-panel");
 const panelSections = [...document.querySelectorAll(".panel-section")];
 $("year").textContent = new Date().getFullYear();
 
+const villageStatGroups = [
+  {id:"basic",title:"मूलभूत माहिती",icon:"⌂",note:"लोकसंख्या, स्त्रिया, पुरुष व कुटुंबे – जनगणना २०११",items:[
+    {id:"schoolsColleges",label:"शाळा व महाविद्यालये"},{id:"wards",label:"वार्डांची संख्या"},{id:"population",label:"एकूण लोकसंख्या"},{id:"wells",label:"विहिरी"},{id:"drinkingTanks",label:"पिण्याच्या पाण्याच्या टाक्या"},{id:"families",label:"कुटुंबांची संख्या (घरे)"},{id:"men",label:"पुरुष संख्या"},{id:"women",label:"स्त्रिया संख्या"}
+  ]},
+  {id:"education",title:"शिक्षण",icon:"▤",items:[
+    {id:"anganwadis",label:"अंगणवाड्या"},{id:"primarySchools",label:"प्राथमिक शाळा"},{id:"secondarySchools",label:"माध्यमिक शाळा"},{id:"higherSecondarySchools",label:"उच्च माध्यमिक शाळा"},{id:"teachers",label:"शिक्षक संख्या"},{id:"students",label:"विद्यार्थी संख्या"},{id:"libraries",label:"ग्रंथालये"}
+  ]},
+  {id:"health",title:"आरोग्य",icon:"✚",items:[
+    {id:"healthCentres",label:"प्राथमिक आरोग्य केंद्र / उपकेंद्र"},{id:"clinics",label:"दवाखाने"},{id:"medicalShops",label:"मेडिकल दुकाने"},{id:"ashaWorkers",label:"आशा वर्कर"},{id:"anganwadiWorkers",label:"अंगणवाडी सेविका"},{id:"veterinaryClinics",label:"पशुवैद्यकीय दवाखाने"}
+  ]},
+  {id:"water",title:"पाणी व स्वच्छता",icon:"◉",items:[
+    {id:"borewellsPumps",label:"बोअरवेल / हातपंप"},{id:"tapConnections",label:"नळ जोडण्या"},{id:"waterTanks",label:"पाण्याच्या टाक्या"},{id:"waterBodies",label:"तलाव / नद्या / बंधारे"},{id:"publicToilets",label:"सार्वजनिक शौचालये"},{id:"drains",label:"गटारे"}
+  ]},
+  {id:"administration",title:"प्रशासन व सुविधा",icon:"▦",items:[
+    {id:"mobileNetworks",label:"मोबाईल नेटवर्क सुविधा"},{id:"publicHalls",label:"सार्वजनिक सभागृह"},{id:"cremationGrounds",label:"स्मशानभूमी"},{id:"gpMembers",label:"ग्रामपंचायत सदस्य संख्या"},{id:"sarpanch",label:"सरपंच यांचे नाव",type:"name"},{id:"deputySarpanch",label:"उपसरपंच यांचे नाव",type:"name"},{id:"gramsevak",label:"ग्रामसेवक यांचे नाव",type:"name"},{id:"selfHelpGroups",label:"बचत गट"},{id:"cooperativeSocieties",label:"सहकारी संस्था"},{id:"dairies",label:"दूध डेअरी"},{id:"rationShops",label:"रेशन दुकाने"}
+  ]},
+  {id:"culture",title:"धार्मिक व सांस्कृतिक",icon:"✿",items:[
+    {id:"temples",label:"मंदिरे"},{id:"mosques",label:"मस्जिद"},{id:"otherWorshipPlaces",label:"इतर प्रार्थनास्थळे"},{id:"yatrasFestivals",label:"यात्रा / उत्सव"},{id:"historicPlaces",label:"ऐतिहासिक किंवा प्रसिद्ध ठिकाणे"}
+  ]}
+];
 const defaults = {
   siteTitle:"ग्रामपंचायत पिंपरे बुद्रुक",
   tagline:"माझे गाव • माझा अभिमान • माझी जबाबदारी",
@@ -29,7 +49,7 @@ const defaults = {
   taxText:"ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.",
   contactName:"मनीषा आनंदराव भोईटे", contactRole:"ग्रामसेवक",
   contactPhone:"९२७०१४३००३", contactNote:"कार्यालयीन माहितीसाठी संपर्क साधा.",
-  logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:"", slideshowUrls:[]
+  villageStats:{}, logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:"", slideshowUrls:[]
 };
 const fields = {
  "edit-site-title":"siteTitle","edit-tagline":"tagline","edit-hero-text":"heroText",
@@ -159,11 +179,48 @@ async function loadSiteContent(){
 }
 function fillEditor(){
  Object.entries(fields).forEach(([id,key])=>{if($(id))$(id).value=siteContent[key]??"";});
+ renderVillageStatsEditor();
+}
+function renderVillageStatistics(){
+ const grid=$("village-stats-grid");if(!grid)return;
+ grid.replaceChildren();
+ villageStatGroups.forEach(group=>{
+  const card=document.createElement("section");card.className="village-stat-card";
+  const head=document.createElement("div");head.className="village-stat-card-header";
+  const icon=document.createElement("span");icon.className="village-stat-icon";icon.textContent=group.icon;
+  const heading=document.createElement("div");const title=document.createElement("h3");title.textContent=group.title;heading.append(title);
+  if(group.note){const note=document.createElement("p");note.textContent=group.note;heading.append(note);}
+  head.append(icon,heading);card.append(head);
+  const list=document.createElement("div");list.className="village-stat-list";
+  group.items.forEach(item=>{
+   const row=document.createElement("div");row.className="village-stat-item"+(item.type==="name"?" is-name":"");
+   const label=document.createElement("span");label.textContent=item.label;
+   const value=document.createElement("strong");value.textContent=String(siteContent.villageStats?.[item.id]||"—");
+   row.append(label,value);list.append(row);
+  });
+  card.append(list);grid.append(card);
+ });
+}
+function renderVillageStatsEditor(){
+ const editor=$("village-stats-editor");if(!editor)return;
+ editor.replaceChildren();
+ villageStatGroups.forEach(group=>{
+  const section=document.createElement("section");section.className="village-stats-edit-group";
+  const heading=document.createElement("h4");heading.textContent=group.title;section.append(heading);
+  const fieldsWrap=document.createElement("div");fieldsWrap.className="village-stats-edit-fields";
+  group.items.forEach(item=>{
+   const label=document.createElement("label");label.textContent=item.label;
+   const input=document.createElement("input");input.type="text";input.id="village-stat-"+item.id;input.value=siteContent.villageStats?.[item.id]||"";input.placeholder=item.type==="name"?"नाव लिहा":"संख्या लिहा";input.autocomplete="off";
+   label.append(input);fieldsWrap.append(label);
+  });
+  section.append(fieldsWrap);editor.append(section);
+ });
 }
 async function saveSiteContent(event){
  event.preventDefault();if(!isAdmin)return;
- const next={...siteContent};
+ const next={...siteContent,villageStats:{...(siteContent.villageStats||{})}};
  Object.entries(fields).forEach(([id,key])=>{next[key]=$(id).value.trim();});
+ villageStatGroups.forEach(group=>group.items.forEach(item=>{const input=$("village-stat-"+item.id);if(input)next.villageStats[item.id]=input.value.trim();}));
  for(const [input,key] of [["upload-logo","logoUrl"],["upload-hero","heroUrl"],["upload-about","aboutUrl"],["upload-works","worksUrl"]]){
    const file=$(input).files[0];if(file){const url=await uploadImage(file,key);if(url)next[key]=url;else return;}
  }
