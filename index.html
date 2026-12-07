@@ -60,8 +60,8 @@
           <div class="home-notice-heading"><span>▤</span><div><strong>महत्त्वाच्या सूचना</strong><small>ग्रामपंचायतीकडून प्रसिद्ध होणाऱ्या नवीन सूचना</small></div><span class="live-label">ताज्या सूचना</span></div>
           <div class="home-notice-window" aria-live="polite"><div id="home-notice-list" class="home-notice-track"><p class="home-notice-empty">सध्या नवीन सूचना नाहीत.</p></div></div>
         </section>
-        <button class="fact-card" type="button" data-open-panel="works" data-side="left"><span>⚒</span><strong>विकासकामे</strong><small>गावाच्या प्रगतीची माहिती</small></button>
-        <button class="fact-card" type="button" data-open-panel="contact" data-side="right"><span>☎</span><strong>संपर्क माहिती</strong><small>कार्यालयाशी संपर्क साधा</small></button>
+        <section class="fact-card works-home-card" aria-label="विकासकामे"><div class="home-card-heading"><span class="home-card-icon">⚒</span><div><strong>विकासकामे</strong><small>गावाच्या प्रगतीची माहिती</small></div></div><div class="home-feed-window"><div id="home-works-list" class="home-feed-track"><p class="home-feed-empty">विकासकामांची माहिती लवकरच येथे दिसेल.</p></div></div><button class="home-card-link" type="button" data-open-panel="works">सर्व विकासकामे पहा →</button></section>
+        <section class="fact-card contact-home-card" aria-label="संपर्क माहिती"><div class="home-card-heading"><span class="home-card-icon">☎</span><div><strong>संपर्क माहिती</strong><small>ग्रामपंचायत कार्यालयाशी संपर्क</small></div></div><div class="home-feed-window"><div id="home-contact-list" class="home-feed-track contact-feed-track"><p class="home-feed-empty">संपर्क माहिती लोड होत आहे...</p></div></div><button class="home-card-link" type="button" data-open-panel="contact">संपर्क विभाग पहा →</button></section>
       </div>
     </section>
   </main>
@@ -153,7 +153,7 @@
               <label>नागरिक सेवा – कर माहिती <textarea id="edit-service-tax" rows="2"></textarea></label>
               <label>संपर्क व्यक्तीचे नाव <input id="edit-contact-name"></label>
               <label>पद <input id="edit-contact-role"></label>
-              <label>फोन नंबर <input id="edit-contact-phone"></label>
+              <label>फोन नंबर (एकापेक्षा अधिक नंबर असल्यास प्रत्येक नंबर नवीन ओळीत लिहा) <textarea id="edit-contact-phone" rows="3"></textarea></label>
               <label>कार्यालयीन संपर्क मजकूर <textarea id="edit-contact-note" rows="2"></textarea></label>
               <div class="upload-grid">
                 <label>ग्रामपंचायत Logo / फोटो <input id="upload-logo" type="file" accept="image/*"></label>
