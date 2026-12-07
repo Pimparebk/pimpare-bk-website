@@ -157,5 +157,6 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .home-notice-item time{display:block;color:#8796a8;font-size:.8rem;margin-top:3px}
 .home-notice-empty{margin:20px 4px;color:var(--muted);text-align:center;font-weight:600}
 @keyframes notice-rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(max-width:1050px){.home-intro{grid-template-columns:1fr!important}}
 @media(max-width:700px){.home-facts{grid-template-columns:1fr}.home-notice-box{min-height:250px}.home-notice-heading{padding:15px}.home-notice-heading strong{font-size:1.15rem}.home-notice-window{height:175px;padding:10px 12px}.live-label{font-size:.72rem;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.home-notice-track.is-animated{animation:none}}
