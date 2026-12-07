@@ -195,17 +195,15 @@ async function loadNotices(){
  }
  const makeHomeItem=item=>{
   const article=document.createElement("article");article.className="home-notice-item";
-  const h=document.createElement("strong");h.textContent=item.title||"सूचना";
   const p=document.createElement("p");p.textContent=item.content||"";
-  const date=document.createElement("time");date.textContent=item.created_at?new Date(item.created_at).toLocaleDateString("mr-IN"):"";
-  article.append(h,p,date);return article;
+  article.append(p);return article;
  };
  const homeItems=data.map(makeHomeItem);
  if(homeNoticeList){
   homeItems.forEach(item=>homeNoticeList.append(item));
   homeItems.forEach(item=>homeNoticeList.append(item.cloneNode(true)));
   homeNoticeList.classList.add("is-animated");
-  homeNoticeList.style.setProperty("--notice-duration",Math.max(14,homeItems.length*5)+"s");
+  homeNoticeList.style.setProperty("--notice-duration",Math.max(7,homeItems.length*2.5)+"s");
  }
  for(const item of data){
   const article=document.createElement("article");article.className="notice";
