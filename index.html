@@ -56,7 +56,10 @@
 
     <section class="home-intro">
       <div class="home-facts">
-        <button class="fact-card" type="button" data-open-panel="notices" data-side="right"><span>▤</span><strong>महत्त्वाच्या सूचना</strong><small>नवीन अपडेट्स पाहा</small></button>
+        <section class="home-notice-box" aria-label="महत्त्वाच्या सूचना">
+          <div class="home-notice-heading"><span>▤</span><div><strong>महत्त्वाच्या सूचना</strong><small>ग्रामपंचायतीकडून प्रसिद्ध होणाऱ्या नवीन सूचना</small></div><span class="live-label">ताज्या सूचना</span></div>
+          <div class="home-notice-window" aria-live="polite"><div id="home-notice-list" class="home-notice-track"><p class="home-notice-empty">सध्या नवीन सूचना नाहीत.</p></div></div>
+        </section>
         <button class="fact-card" type="button" data-open-panel="works" data-side="left"><span>⚒</span><strong>विकासकामे</strong><small>गावाच्या प्रगतीची माहिती</small></button>
         <button class="fact-card" type="button" data-open-panel="contact" data-side="right"><span>☎</span><strong>संपर्क माहिती</strong><small>कार्यालयाशी संपर्क साधा</small></button>
       </div>
