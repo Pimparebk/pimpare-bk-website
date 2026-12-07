@@ -29,7 +29,7 @@ const defaults = {
   taxText:"ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.",
   contactName:"मनीषा आनंदराव भोईटे", contactRole:"ग्रामसेवक",
   contactPhone:"९२७०१४३००३", contactNote:"कार्यालयीन माहितीसाठी संपर्क साधा.",
-  logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:""
+  logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:"", slideshowUrls:[]
 };
 const fields = {
  "edit-site-title":"siteTitle","edit-tagline":"tagline","edit-hero-text":"heroText",
@@ -131,9 +131,24 @@ function applyContent(c){
  const nav={"about":siteContent.tabAbout,"notices":siteContent.tabNotices,"works":siteContent.tabWorks,"services":siteContent.tabServices,"contact":siteContent.tabContact};
  Object.entries(nav).forEach(([k,v])=>{const span=document.querySelector(`[data-panel="${k}"] span`);if(span)span.textContent=v;});
  if(siteContent.logoUrl){$("logo-slot").innerHTML=`<img src="${siteContent.logoUrl}" alt="ग्रामपंचायत लोगो">`;}
- if(siteContent.heroUrl)document.querySelector(".hero-banner").style.backgroundImage=`url("${siteContent.heroUrl}")`;
+ renderSlideshow(siteContent.slideshowUrls||[]);
  if(siteContent.aboutUrl){let im=$("about-photo");if(!im){im=document.createElement("img");im.id="about-photo";im.className="content-photo";$("about").append(im);}im.src=siteContent.aboutUrl;im.alt="गावाची माहिती";}
  if(siteContent.worksUrl){let im=$("works-photo");if(!im){im=document.createElement("img");im.id="works-photo";im.className="content-photo";$("works").append(im);}im.src=siteContent.worksUrl;im.alt="विकासकामे";}
+}
+let slideshowIndex=0, slideshowTimer=null;
+function renderSlideshow(urls){
+ const wrap=$("photo-slideshow"), img=$("slideshow-image"), empty=wrap?.querySelector(".slideshow-empty"), dots=$("slide-dots");
+ if(!wrap||!img||!dots)return;
+ const slides=Array.isArray(urls)?urls.filter(Boolean):[];
+ wrap.classList.toggle("has-slides",slides.length>0);dots.replaceChildren();
+ if(slideshowTimer){clearInterval(slideshowTimer);slideshowTimer=null;}
+ if(!slides.length){img.hidden=true;if(empty)empty.hidden=false;return;}
+ if(empty)empty.hidden=true;
+ slideshowIndex=Math.min(slideshowIndex,slides.length-1);
+ const show=(index)=>{slideshowIndex=(index+slides.length)%slides.length;img.src=slides[slideshowIndex];img.hidden=false;[...dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===slideshowIndex));};
+ slides.forEach((_,i)=>{const dot=document.createElement("button");dot.type="button";dot.className="slide-dot";dot.setAttribute("aria-label","फोटो "+(i+1));dot.addEventListener("click",()=>show(i));dots.append(dot);});
+ $("slide-prev").onclick=()=>show(slideshowIndex-1);$("slide-next").onclick=()=>show(slideshowIndex+1);show(slideshowIndex);
+ if(slides.length>1)slideshowTimer=setInterval(()=>show(slideshowIndex+1),5000);
 }
 async function loadSiteContent(){
  const {data,error}=await supabaseClient.from("website_content").select("content").eq("id","main").maybeSingle();
@@ -150,6 +165,8 @@ async function saveSiteContent(event){
  for(const [input,key] of [["upload-logo","logoUrl"],["upload-hero","heroUrl"],["upload-about","aboutUrl"],["upload-works","worksUrl"]]){
    const file=$(input).files[0];if(file){const url=await uploadImage(file,key);if(url)next[key]=url;else return;}
  }
+ const slideFiles=[...($("upload-slideshow")?.files||[])];
+ if(slideFiles.length){const uploaded=[];for(const file of slideFiles){const url=await uploadImage(file,"slideshow");if(!url)return;uploaded.push(url);}next.slideshowUrls=[...(next.slideshowUrls||[]),...uploaded];}
  const {error}=await supabaseClient.from("website_content").upsert({id:"main",content:next,updated_at:new Date().toISOString()});
  if(error){$("content-status").textContent="बदल जतन झाले नाहीत. SQL सेटअप तपासा: "+error.message;return;}
  siteContent=next;applyContent(next);$("content-status").textContent="वेबसाइटमधील सर्व बदल यशस्वीरीत्या जतन झाले.";
