@@ -203,11 +203,9 @@ async function loadNotices(){
  const homeItems=data.map(makeHomeItem);
  if(homeNoticeList){
   homeItems.forEach(item=>homeNoticeList.append(item));
-  if(homeItems.length>1){
-   homeItems.forEach(item=>homeNoticeList.append(item.cloneNode(true)));
-   homeNoticeList.classList.add("is-animated");
-   homeNoticeList.style.setProperty("--notice-duration",Math.max(18,homeItems.length*7)+"s");
-  }else homeNoticeList.classList.remove("is-animated");
+  homeItems.forEach(item=>homeNoticeList.append(item.cloneNode(true)));
+  homeNoticeList.classList.add("is-animated");
+  homeNoticeList.style.setProperty("--notice-duration",Math.max(18,homeItems.length*7)+"s");
  }
  for(const item of data){
   const article=document.createElement("article");article.className="notice";
