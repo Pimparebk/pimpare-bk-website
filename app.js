@@ -184,7 +184,22 @@ function fillEditor(){
 }
 function renderVillageStatistics(){
  const grid=$("village-stats-grid"),wheel=$("statistics-wheel");if(!grid||!wheel)return;
- grid.replaceChildren();wheel.querySelectorAll(".statistics-wheel-item").forEach(item=>item.remove());
+ grid.replaceChildren();
+ wheel.querySelectorAll(".statistics-wheel-item,.statistics-wheel-sector").forEach(item=>item.remove());
+ const toNumber=value=>{
+  const digits=String(value??"").trim().replace(/[०-९]/g,d=>String("०१२३४५६७८९".indexOf(d))).replace(/[٬,]/g,"").replace(/\s/g,"");
+  if(!digits||!/^[-+]?\d+(\.\d+)?$/.test(digits))return null;
+  const number=Number(digits);return Number.isFinite(number)?number:null;
+ };
+ const total=villageStatGroups.flatMap(group=>group.items).filter(item=>item.type!=="name")
+  .reduce((sum,item)=>sum+(toNumber(siteContent.villageStats?.[item.id])??0),0);
+ const center=wheel.querySelector(".statistics-wheel-center");
+ if(center){
+  center.replaceChildren();
+  const label=document.createElement("strong");label.textContent="TOTAL";
+  const value=document.createElement("span");value.textContent=total.toLocaleString("mr-IN");
+  center.append(label,value);
+ }
  villageStatGroups.forEach((group,index)=>{
   const card=document.createElement("section");card.className="village-stat-card";card.id="stats-"+group.id;
   const head=document.createElement("div");head.className="village-stat-card-header";
@@ -200,18 +215,13 @@ function renderVillageStatistics(){
    row.append(label,value);list.append(row);
   });
   card.append(list);grid.append(card);
-  const angle=(-90+index*60)*Math.PI/180,radius=35;
+  const angle=(-90+index*60)*Math.PI/180;
   const sector=document.createElement("span");sector.className="statistics-wheel-sector";
-  const start=angle-Math.PI/6,end=angle+Math.PI/6;
-  const point=(a)=>({x:50+50*Math.cos(a),y:50+50*Math.sin(a)});
-  const p1=point(start),p2=point(end);
+  const point=a=>({x:50+50*Math.cos(a),y:50+50*Math.sin(a)});
+  const p1=point(angle-Math.PI/6),p2=point(angle+Math.PI/6);
   sector.style.clipPath=`polygon(50% 50%, ${p1.x}% ${p1.y}%, ${p2.x}% ${p2.y}%)`;
   sector.style.setProperty("--sector-delay",`${index*130}ms`);
   sector.setAttribute("aria-hidden","true");wheel.append(sector);
-  const wheelButton=document.createElement("button");wheelButton.type="button";wheelButton.className="statistics-wheel-item";wheelButton.textContent=group.title;
-  wheelButton.style.left=(50+Math.cos(angle)*radius)+"%";wheelButton.style.top=(50+Math.sin(angle)*radius)+"%";
-  wheelButton.setAttribute("aria-label",group.title+" विभागाची सविस्तर माहिती पहा");
-  wheelButton.addEventListener("click",()=>showVillageDetails(group.id));wheel.append(wheelButton);
  });
 }
 function showVillageDetails(groupId){
