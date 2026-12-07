@@ -184,9 +184,31 @@ async function uploadImage(file,key){
 async function loadNotices(){
  if(!supabaseClient)return;
  const {data,error}=await supabaseClient.from("notices").select("id,title,content,created_at").order("created_at",{ascending:false}).limit(50);
- if(error){noticeList.innerHTML='<p class="muted">सूचना सध्या उपलब्ध नाहीत.</p>';console.error(error.message);return;}
+ if(error){noticeList.innerHTML='<p class="muted">सूचना सध्या उपलब्ध नाहीत.</p>';const home=$( "home-notice-list");if(home)home.innerHTML='<p class="home-notice-empty">सूचना सध्या उपलब्ध नाहीत.</p>';console.error(error.message);return;}
  noticeList.replaceChildren();
- if(!data?.length){noticeList.innerHTML='<p class="muted">सध्या नवीन सूचना नाहीत.</p>';return;}
+ const homeNoticeList=$("home-notice-list");
+ if(homeNoticeList)homeNoticeList.replaceChildren();
+ if(!data?.length){
+  noticeList.innerHTML='<p class="muted">सध्या नवीन सूचना नाहीत.</p>';
+  if(homeNoticeList)homeNoticeList.innerHTML='<p class="home-notice-empty">सध्या नवीन सूचना नाहीत.</p>';
+  return;
+ }
+ const makeHomeItem=item=>{
+  const article=document.createElement("article");article.className="home-notice-item";
+  const h=document.createElement("strong");h.textContent=item.title||"सूचना";
+  const p=document.createElement("p");p.textContent=item.content||"";
+  const date=document.createElement("time");date.textContent=item.created_at?new Date(item.created_at).toLocaleDateString("mr-IN"):"";
+  article.append(h,p,date);return article;
+ };
+ const homeItems=data.map(makeHomeItem);
+ if(homeNoticeList){
+  homeItems.forEach(item=>homeNoticeList.append(item));
+  if(homeItems.length>1){
+   homeItems.forEach(item=>homeNoticeList.append(item.cloneNode(true)));
+   homeNoticeList.classList.add("is-animated");
+   homeNoticeList.style.setProperty("--notice-duration",Math.max(18,homeItems.length*7)+"s");
+  }else homeNoticeList.classList.remove("is-animated");
+ }
  for(const item of data){
   const article=document.createElement("article");article.className="notice";
   const h=document.createElement("h3");h.textContent=item.title||"सूचना";
