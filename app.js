@@ -135,6 +135,7 @@ if(configured()){
 }
 function applyContent(c){
  siteContent={...defaults,...(c||{})};
+ renderVillageStatistics();
  const text=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.textContent=value;};
  text(".brand-copy h1",siteContent.siteTitle);text(".brand-tagline",siteContent.tagline);
  text(".hero-content h2",siteContent.siteTitle.replace("ग्रामपंचायत","").trim());
