@@ -137,3 +137,25 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .slide-dots{position:absolute;bottom:14px;left:0;right:0;display:flex;justify-content:center;gap:8px}
 .slide-dot{width:9px;height:9px;padding:0;border-radius:50%;background:#ffffff99;border:1px solid #fff;min-width:9px}.slide-dot.active{background:#f28b18;transform:scale(1.25)}
 @media(max-width:700px){.photo-slideshow-section{padding:14px;margin-top:20px}.photo-slideshow{height:250px}.slide-control{width:36px;height:36px}}
+
+/* मुख्यपृष्ठावरील मोठा सूचना फलक */
+.home-facts{grid-template-columns:1fr 1fr;align-items:stretch}
+.home-notice-box{grid-column:1/-1;background:#fff;border:1px solid #d7e4f2;border-radius:17px;box-shadow:var(--shadow);overflow:hidden;min-height:270px}
+.home-notice-heading{display:flex;align-items:center;gap:14px;padding:18px 22px;background:linear-gradient(105deg,#082b55,#1559a4);color:#fff}
+.home-notice-heading>span:first-child{width:48px;height:48px;display:grid;place-items:center;border-radius:13px;background:#ffffff20;font-size:1.6rem}
+.home-notice-heading strong,.home-notice-heading small{display:block}
+.home-notice-heading strong{font-size:1.35rem}
+.home-notice-heading small{color:#d9e8f8;font-size:.9rem}
+.live-label{margin-left:auto;background:#f28b18;color:#fff;padding:6px 12px;border-radius:30px;font-size:.82rem;font-weight:700;white-space:nowrap}
+.home-notice-window{height:190px;overflow:hidden;position:relative;padding:12px 20px}
+.home-notice-track{display:flex;flex-direction:column;gap:10px}
+.home-notice-track.is-animated{animation:notice-rise var(--notice-duration,24s) linear infinite}
+.home-notice-track:hover{animation-play-state:paused}
+.home-notice-item{padding:11px 15px;border-left:4px solid var(--orange);border-radius:8px;background:#f3f7fc}
+.home-notice-item strong{display:block;color:var(--navy);font-size:1.05rem}
+.home-notice-item p{margin:2px 0;color:#526981;white-space:pre-wrap}
+.home-notice-item time{display:block;color:#8796a8;font-size:.8rem;margin-top:3px}
+.home-notice-empty{margin:20px 4px;color:var(--muted);text-align:center;font-weight:600}
+@keyframes notice-rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+@media(max-width:700px){.home-facts{grid-template-columns:1fr}.home-notice-box{min-height:250px}.home-notice-heading{padding:15px}.home-notice-heading strong{font-size:1.15rem}.home-notice-window{height:175px;padding:10px 12px}.live-label{font-size:.72rem;padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){.home-notice-track.is-animated{animation:none}}
