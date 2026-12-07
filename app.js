@@ -198,9 +198,9 @@ function renderVillageStatistics(){
  const step=Math.max(1,Math.ceil((maxValue/4)/magnitude)*magnitude);
  const axisMax=step*4;
  const svgNS="http://www.w3.org/2000/svg";
- const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 780 470");svg.setAttribute("role","presentation");svg.setAttribute("focusable","false");
+ const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 780 390");svg.setAttribute("role","presentation");svg.setAttribute("focusable","false");
  const make=(tag,attrs={},text="")=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,String(value)));if(text)el.textContent=text;return el;};
- const left=76,right=24,top=28,base=310,plotHeight=260,plotWidth=780-left-right;
+ const left=76,right=24,top=28,base=292,plotHeight=240,plotWidth=780-left-right;
  for(let tick=0;tick<=4;tick++){
   const y=base-(tick/4)*plotHeight;
   svg.append(make("line",{x1:left,y1:y,x2:780-right,y2:y,stroke:tick===0?"#718096":"#e5ebf2","stroke-width":tick===0?2:1}));
@@ -213,7 +213,11 @@ function renderVillageStatistics(){
   const x=left+slot*index+(slot-barWidth)/2,y=base-height,centerX=x+barWidth/2;
   svg.append(make("rect",{x,y,width:barWidth,height:Math.max(0,height),rx:2,fill:colors[index%colors.length]}));
   svg.append(make("text",{x:centerX,y:Math.max(top-4,y-9),"text-anchor":"middle",fill:"#172b45","font-size":15,"font-weight":800},value.toLocaleString("mr-IN")));
-  svg.append(make("text",{x:centerX,y:448,transform:"rotate(-90 "+centerX+" 448)","text-anchor":"end",fill:"#34445a","font-size":14,"font-weight":600},group.title));
+  const label=make("text",{x:centerX,y:base+25,"text-anchor":"middle",fill:"#34445a","font-size":14,"font-weight":700});
+  const words=group.title.split(/\s+/);
+  const lines=words.length>2?[words.slice(0,2).join(" "),words.slice(2).join(" ")]:words;
+  lines.forEach((line,lineIndex)=>label.append(make("tspan",{x:centerX,dy:lineIndex===0?0:18},line)));
+  svg.append(label);
  });
  chart.append(svg);
  villageStatGroups.forEach(group=>{
