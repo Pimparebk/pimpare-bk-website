@@ -183,9 +183,8 @@ function fillEditor(){
  renderVillageStatsEditor();
 }
 function renderVillageStatistics(){
- const grid=$("village-stats-grid"),wheel=$("statistics-wheel");if(!grid||!wheel)return;
- grid.replaceChildren();
- wheel.querySelectorAll(".statistics-wheel-item,.statistics-wheel-sector").forEach(item=>item.remove());
+ const grid=$("village-stats-grid"),chart=$("statistics-chart");if(!grid||!chart)return;
+ grid.replaceChildren();chart.replaceChildren();
  const toNumber=value=>{
   const digits=String(value??"").trim().replace(/[०-९]/g,d=>String("०१२३४५६७८९".indexOf(d))).replace(/[٬,]/g,"").replace(/\s/g,"");
   if(!digits||!/^[-+]?\d+(\.\d+)?$/.test(digits))return null;
@@ -193,15 +192,31 @@ function renderVillageStatistics(){
  };
  const groupTotal=group=>group.items.filter(item=>item.type!=="name")
   .reduce((sum,item)=>sum+(toNumber(siteContent.villageStats?.[item.id])??0),0);
- const total=villageStatGroups.reduce((sum,group)=>sum+groupTotal(group),0);
- const center=wheel.querySelector(".statistics-wheel-center");
- if(center){
-  center.replaceChildren();
-  const label=document.createElement("strong");label.textContent="TOTAL";
-  const value=document.createElement("span");value.textContent=total.toLocaleString("mr-IN");
-  center.append(label,value);
+ const values=villageStatGroups.map(group=>groupTotal(group));
+ const maxValue=Math.max(0,...values);
+ const magnitude=Math.pow(10,Math.floor(Math.log10(Math.max(1,maxValue)))-1);
+ const step=Math.max(1,Math.ceil((maxValue/4)/magnitude)*magnitude);
+ const axisMax=step*4;
+ const svgNS="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 780 470");svg.setAttribute("role","presentation");svg.setAttribute("focusable","false");
+ const make=(tag,attrs={},text="")=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,String(value)));if(text)el.textContent=text;return el;};
+ const left=76,right=24,top=28,base=310,plotHeight=260,plotWidth=780-left-right;
+ for(let tick=0;tick<=4;tick++){
+  const y=base-(tick/4)*plotHeight;
+  svg.append(make("line",{x1:left,y1:y,x2:780-right,y2:y,stroke:tick===0?"#718096":"#e5ebf2","stroke-width":tick===0?2:1}));
+  svg.append(make("text",{x:left-12,y:y+5,"text-anchor":"end",fill:"#526174","font-size":14},(step*tick).toLocaleString("mr-IN")));
  }
+ const colors=["#ef4444","#fb923c","#fbbf24","#22c55e","#84cc16","#14b8a6"];
+ const slot=plotWidth/villageStatGroups.length,barWidth=Math.min(58,slot*.54);
  villageStatGroups.forEach((group,index)=>{
+  const value=values[index],height=(value/axisMax)*plotHeight;
+  const x=left+slot*index+(slot-barWidth)/2,y=base-height,centerX=x+barWidth/2;
+  svg.append(make("rect",{x,y,width:barWidth,height:Math.max(0,height),rx:2,fill:colors[index%colors.length]}));
+  svg.append(make("text",{x:centerX,y:Math.max(top-4,y-9),"text-anchor":"middle",fill:"#172b45","font-size":15,"font-weight":800},value.toLocaleString("mr-IN")));
+  svg.append(make("text",{x:centerX,y:448,transform:"rotate(-90 "+centerX+" 448)","text-anchor":"end",fill:"#34445a","font-size":14,"font-weight":600},group.title));
+ });
+ chart.append(svg);
+ villageStatGroups.forEach(group=>{
   const card=document.createElement("section");card.className="village-stat-card";card.id="stats-"+group.id;
   const head=document.createElement("div");head.className="village-stat-card-header";
   const icon=document.createElement("span");icon.className="village-stat-icon";icon.textContent=group.icon;
@@ -216,18 +231,6 @@ function renderVillageStatistics(){
    row.append(label,value);list.append(row);
   });
   card.append(list);grid.append(card);
-  const angle=(-90+index*60)*Math.PI/180;
-  const sector=document.createElement("span");sector.className="statistics-wheel-sector";
-  const point=a=>({x:50+50*Math.cos(a),y:50+50*Math.sin(a)});
-  const p1=point(angle-Math.PI/6),p2=point(angle+Math.PI/6);
-  sector.style.clipPath=`polygon(50% 50%, ${p1.x}% ${p1.y}%, ${p2.x}% ${p2.y}%)`;
-  sector.style.setProperty("--sector-delay",`${index*130}ms`);
-  sector.setAttribute("aria-hidden","true");wheel.append(sector);
-  const count=document.createElement("span");count.className="statistics-wheel-value";
-  count.textContent=groupTotal(group).toLocaleString("mr-IN");
-  count.style.left=(50+Math.cos(angle)*35)+"%";
-  count.style.top=(50+Math.sin(angle)*35)+"%";
-  count.setAttribute("aria-hidden","true");wheel.append(count);
  });
 }
 function showVillageDetails(groupId){
