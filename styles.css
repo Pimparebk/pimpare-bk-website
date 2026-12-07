@@ -233,3 +233,25 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .village-stats-edit-fields input{width:100%;min-width:0;padding:9px 10px;border:1px solid #d6e0ec;border-radius:8px;background:#fff;color:var(--ink)}
 @media(max-width:760px){.village-statistics{padding:18px 13px;margin-top:25px;border-radius:17px}.village-stats-grid{grid-template-columns:1fr;gap:13px}.village-stat-card{padding:15px}.village-stats-editor{grid-template-columns:1fr}.village-stat-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:420px){.village-stat-list{grid-template-columns:1fr}.village-stat-item.is-name{grid-column:auto}}
+
+
+/* गावाची आकडेवारी: शीर्षक, गोलाकार विभाग आणि सविस्तर माहिती */
+.statistics-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);align-items:center;gap:clamp(18px,4vw,48px);min-height:320px}
+.statistics-copy{min-width:0}
+.statistics-copy .statistics-heading{text-align:left;max-width:620px;margin:0 0 20px}
+.statistics-details-button{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;padding:9px 14px;border:1px solid #c9d9eb;border-radius:11px;background:#fff;color:#104779;box-shadow:0 5px 15px rgba(10,43,85,.08);cursor:pointer;text-align:left;transition:transform .2s,box-shadow .2s,border-color .2s}
+.statistics-details-button:hover{transform:translateY(-2px);border-color:#7da7d2;box-shadow:0 8px 19px rgba(10,43,85,.13)}
+.statistics-details-button span{font-size:.88rem;font-weight:800}
+.statistics-details-button small{font-size:.68rem;color:#718198}
+.statistics-wheel-wrap{display:grid;place-items:center;min-width:0}
+.statistics-wheel{position:relative;width:min(100%,360px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 29%,transparent 30%),conic-gradient(#8278bd 0deg 60deg,#f28b36 60deg 120deg,#23a477 120deg 180deg,#2588a0 180deg 240deg,#d1a23d 240deg 300deg,#7b8998 300deg 360deg);border:7px solid #fff;box-shadow:0 12px 32px rgba(16,45,82,.18),inset 0 0 0 1px rgba(255,255,255,.8)}
+.statistics-wheel:before{content:"";position:absolute;inset:29%;border-radius:50%;background:#38a85f;border:5px solid #fff;box-shadow:0 3px 12px rgba(0,0,0,.13)}
+.statistics-wheel-center{position:absolute;z-index:2;inset:37%;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;color:#fff;text-align:center;line-height:1.3;pointer-events:none}
+.statistics-wheel-center strong{font-size:1.05rem}.statistics-wheel-center span{font-size:.78rem}
+.statistics-wheel-item{position:absolute;z-index:3;left:50%;top:50%;width:92px;min-height:43px;padding:5px 6px;display:flex;align-items:center;justify-content:center;transform:translate(-50%,-50%);border:1px solid rgba(255,255,255,.9);border-radius:9px;background:rgba(255,255,255,.92);color:#183b5e;font-family:inherit;font-size:.68rem;font-weight:800;line-height:1.2;text-align:center;box-shadow:0 2px 8px rgba(12,39,70,.12);cursor:pointer}
+.statistics-wheel-item:hover,.statistics-wheel-item:focus-visible{background:#fff;outline:2px solid #1559a4;outline-offset:2px;z-index:4}
+.village-stats-grid[hidden]{display:none!important}
+.village-stats-grid:not([hidden]){margin-top:25px;animation:fade-up .35s ease both}
+.village-stat-card{scroll-margin-top:18px}
+@media(max-width:760px){.statistics-overview{grid-template-columns:1fr;gap:22px;min-height:0}.statistics-copy .statistics-heading{text-align:center;margin-bottom:14px}.statistics-copy{text-align:center}.statistics-details-button{align-items:center}.statistics-wheel{width:min(100%,330px)}.statistics-wheel-item{width:82px;min-height:40px;font-size:.62rem}}
+@media(max-width:380px){.statistics-wheel{width:290px}.statistics-wheel-item{width:76px;font-size:.58rem}}
