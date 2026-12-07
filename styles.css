@@ -196,3 +196,40 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .contact-home-card .home-card-link{color:#6650a5}
 @media(max-width:700px){.home-facts>.fact-card{min-height:245px}.home-feed-window{height:132px}}
 @media(prefers-reduced-motion:reduce){.home-feed-track.is-animated{animation:none}}
+
+
+/* गावाची सांख्यिकी – सहा विभागांचे आकडेवारी कार्ड्स */
+.village-statistics{margin:34px 0 10px;padding:clamp(20px,3vw,34px);border:1px solid #dce6f2;border-radius:24px;background:linear-gradient(145deg,#fff 0%,#f7faff 58%,#f1f7f4 100%);box-shadow:0 16px 42px rgba(10,43,85,.07)}
+.statistics-heading{text-align:center;max-width:760px;margin:0 auto 25px}
+.statistics-heading h2{margin:5px 0 7px;color:var(--navy);font-size:clamp(1.45rem,3vw,2.15rem);font-weight:800}
+.statistics-heading p{margin:0;color:var(--muted)}
+.village-stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:stretch}
+.village-stat-card{min-width:0;padding:19px;border:1px solid #e1e9f2;border-radius:18px;background:#fff;box-shadow:0 7px 22px rgba(13,59,112,.055);transition:transform .2s,box-shadow .2s}
+.village-stat-card:hover{transform:translateY(-3px);box-shadow:0 13px 28px rgba(13,59,112,.10)}
+.village-stat-card-header{display:flex;align-items:center;gap:12px;margin-bottom:13px;padding-bottom:12px;border-bottom:1px solid #e9eef5}
+.village-stat-icon{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;background:#eaf2fb;color:#1559a4;font-size:1.35rem}
+.village-stat-card:nth-child(2) .village-stat-icon{background:#e8f5ed;color:#24734e}
+.village-stat-card:nth-child(3) .village-stat-icon{background:#fff2e4;color:#a85d14}
+.village-stat-card:nth-child(4) .village-stat-icon{background:#e7f5f5;color:#18777b}
+.village-stat-card:nth-child(5) .village-stat-icon{background:#f0ebfb;color:#7053a6}
+.village-stat-card:nth-child(6) .village-stat-icon{background:#fff0f0;color:#a84c56}
+.village-stat-card-header h3{margin:0;color:var(--navy);font-size:1.12rem;font-weight:800}
+.village-stat-card-header p{margin:1px 0 0;color:#718198;font-size:.76rem}
+.village-stat-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.village-stat-item{display:flex;align-items:center;justify-content:space-between;gap:9px;min-height:48px;padding:8px 10px;border-radius:10px;background:#f5f8fc}
+.village-stat-item span{min-width:0;color:#43566f;font-size:.84rem;line-height:1.35}
+.village-stat-item strong{flex:0 0 auto;color:#0d477f;font-size:1rem;font-weight:800;text-align:right;overflow-wrap:anywhere}
+.village-stat-item.is-name{grid-column:1/-1;background:#f8f6fc}
+.village-stat-item.is-name strong{color:#69519b;font-size:.88rem}
+.statistics-loading{grid-column:1/-1;text-align:center;color:var(--muted)}
+.admin-stats-editor{margin:22px 0;padding:17px;border:1px solid #dce6f2;border-radius:14px;background:#f7faff}
+.admin-stats-editor h3{margin:0 0 5px;color:var(--navy)}
+.admin-stats-editor>p{margin:0 0 14px;font-size:.84rem}
+.village-stats-editor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.village-stats-edit-group{min-width:0;padding:13px;border:1px solid #e1e9f2;border-radius:12px;background:#fff}
+.village-stats-edit-group h4{margin:0 0 10px;color:#174c7f}
+.village-stats-edit-fields{display:grid;gap:9px}
+.village-stats-edit-fields label{display:grid;gap:4px;color:#41556d;font-size:.83rem;font-weight:600}
+.village-stats-edit-fields input{width:100%;min-width:0;padding:9px 10px;border:1px solid #d6e0ec;border-radius:8px;background:#fff;color:var(--ink)}
+@media(max-width:760px){.village-statistics{padding:18px 13px;margin-top:25px;border-radius:17px}.village-stats-grid{grid-template-columns:1fr;gap:13px}.village-stat-card{padding:15px}.village-stats-editor{grid-template-columns:1fr}.village-stat-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.village-stat-list{grid-template-columns:1fr}.village-stat-item.is-name{grid-column:auto}}
