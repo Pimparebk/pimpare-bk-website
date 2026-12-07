@@ -63,7 +63,7 @@ const fields = {
  "edit-contact-name":"contactName","edit-contact-role":"contactRole",
  "edit-contact-phone":"contactPhone","edit-contact-note":"contactNote"
 };
-const titles = {about:"गावाची माहिती",notices:"महत्त्वाच्या सूचना",works:"विकासकामे व उपक्रम",services:"नागरिक सेवा",contact:"संपर्क माहिती",admin:"Admin लॉगिन"};
+const titles = {about:"गावाची माहिती", "village-statistics-panel":"गावाची सांख्यिकी व मूलभूत माहिती",notices:"महत्त्वाच्या सूचना",works:"विकासकामे व उपक्रम",services:"नागरिक सेवा",contact:"संपर्क माहिती",admin:"Admin लॉगिन"};
 function openPanel(id, side="right") {
   const target = $(id);
   if (!target || !target.classList.contains("panel-section") || !panel || !backdrop) return;
@@ -97,12 +97,30 @@ function closePanel() {
   history.replaceState(null, "", "#home");
 }
 
-/* मेनू आणि मुख्यपृष्ठातील कार्ड्ससाठी एकच विश्वासार्ह क्लिक हँडलर */
+/* मेनू, गाव माहिती ड्रॉपडाऊन आणि मुख्यपृष्ठातील कार्ड्ससाठी क्लिक हँडलर */
 document.addEventListener("click", event => {
+  const dropdownToggle = event.target.closest(".nav-dropdown-toggle");
+  if (dropdownToggle) {
+    event.preventDefault();
+    const dropdown = dropdownToggle.closest(".nav-dropdown");
+    const menu = dropdown?.querySelector(".nav-dropdown-menu");
+    const willOpen = dropdownToggle.getAttribute("aria-expanded") !== "true";
+    dropdownToggle.setAttribute("aria-expanded", String(willOpen));
+    if (menu) menu.hidden = !willOpen;
+    dropdown?.classList.toggle("is-open", willOpen);
+    return;
+  }
   const navLink = event.target.closest(".main-nav [data-panel]");
   if (navLink) {
     event.preventDefault();
     event.stopPropagation();
+    document.querySelectorAll(".nav-dropdown-menu").forEach(menu => menu.hidden = true);
+    document.querySelectorAll(".nav-dropdown-toggle").forEach(toggle => toggle.setAttribute("aria-expanded","false"));
+    document.querySelectorAll(".nav-dropdown").forEach(dropdown => dropdown.classList.remove("is-open"));
+    if (navLink.dataset.panel === "village-statistics-panel") {
+      const grid = $("village-stats-grid");
+      if (grid) grid.hidden = false;
+    }
     openPanel(navLink.dataset.panel, "center");
     return;
   }
@@ -116,6 +134,11 @@ document.addEventListener("click", event => {
   if (openButton) {
     event.preventDefault();
     openPanel(openButton.dataset.openPanel, "center");
+  }
+  if (!event.target.closest(".nav-dropdown")) {
+    document.querySelectorAll(".nav-dropdown-menu").forEach(menu => menu.hidden = true);
+    document.querySelectorAll(".nav-dropdown-toggle").forEach(toggle => toggle.setAttribute("aria-expanded","false"));
+    document.querySelectorAll(".nav-dropdown").forEach(dropdown => dropdown.classList.remove("is-open"));
   }
 });
 closePanelButton?.addEventListener("click", closePanel);
@@ -238,22 +261,17 @@ function renderVillageStatistics(){
  });
 }
 function showVillageDetails(groupId){
- const grid=$("village-stats-grid"),button=$("show-village-details");if(!grid)return;
- grid.hidden=false;if(button){button.setAttribute("aria-expanded","true");button.querySelector("span").textContent="सविस्तर माहिती लपवा";}
+ const grid=$("village-stats-grid");if(!grid)return;
+ grid.hidden=false;
+ openPanel("village-statistics-panel","center");
  requestAnimationFrame(()=>{const target=groupId?$("stats-"+groupId):grid;target?.scrollIntoView({behavior:"smooth",block:"start"});});
 }
-/* तपशील बटणासाठी delegated handler: DOM पुन्हा render झाले तरी क्लिक कार्यरत राहतो. */
+/* चार्टखालील बटण नेहमी त्याच सांख्यिकी पॅनेलला उघडते. */
 document.addEventListener("click",event=>{
  const button=event.target.closest("#show-village-details");
  if(!button)return;
- const grid=$("village-stats-grid");if(!grid)return;
- if(grid.hidden){
-  showVillageDetails();
- }else{
-  grid.hidden=true;
-  button.setAttribute("aria-expanded","false");
-  const label=button.querySelector("span");if(label)label.textContent="सविस्तर गावाची माहिती पहा";
- }
+ event.preventDefault();
+ showVillageDetails();
 });
 function renderVillageStatsEditor(){
  const editor=$("village-stats-editor");if(!editor)return;
