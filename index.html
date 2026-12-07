@@ -64,6 +64,17 @@
         <section class="fact-card contact-home-card" aria-label="संपर्क माहिती"><div class="home-card-heading"><span class="home-card-icon">☎</span><div><strong>संपर्क माहिती</strong><small>ग्रामपंचायत कार्यालयाशी संपर्क</small></div></div><div class="home-feed-window"><div id="home-contact-list" class="home-feed-track contact-feed-track"><p class="home-feed-empty">संपर्क माहिती लोड होत आहे...</p></div></div><button class="home-card-link" type="button" data-open-panel="contact">संपर्क विभाग पहा →</button></section>
       </div>
     </section>
+
+    <section class="village-statistics" id="village-statistics" aria-labelledby="village-statistics-title">
+      <div class="statistics-heading">
+        <span class="heading-kicker">आपल्या गावाची माहिती आकड्यांत</span>
+        <h2 id="village-statistics-title">गावाची सांख्यिकी व मूलभूत माहिती</h2>
+        <p>पिंपरे बुद्रुकमधील सुविधा, लोकसंख्या आणि उपलब्ध साधनसंपत्तीची माहिती.</p>
+      </div>
+      <div id="village-stats-grid" class="village-stats-grid" aria-live="polite">
+        <p class="statistics-loading">गावाची माहिती लोड होत आहे...</p>
+      </div>
+    </section>
   </main>
 
   <div class="panel-backdrop" id="panel-backdrop" hidden></div>
@@ -155,7 +166,12 @@
               <label>पद <input id="edit-contact-role"></label>
               <label>फोन नंबर (एकापेक्षा अधिक नंबर असल्यास प्रत्येक नंबर नवीन ओळीत लिहा) <textarea id="edit-contact-phone" rows="3"></textarea></label>
               <label>कार्यालयीन संपर्क मजकूर <textarea id="edit-contact-note" rows="2"></textarea></label>
-              <div class="upload-grid">
+              <section class="admin-stats-editor">
+              <h3>गावाची सांख्यिकी संपादित करा</h3>
+              <p class="muted">खालील प्रत्येक मुद्द्यासमोर संख्या भरा. सरपंच, उपसरपंच व ग्रामसेवक यांच्यासाठी नाव लिहा. लोकसंख्या, पुरुष, स्त्रिया व कुटुंबांची संख्या जनगणना २०११ प्रमाणे भरा.</p>
+              <div id="village-stats-editor" class="village-stats-editor"></div>
+            </section>
+            <div class="upload-grid">
                 <label>ग्रामपंचायत Logo / फोटो <input id="upload-logo" type="file" accept="image/*"></label>
                 <label>मुख्य बॅनर फोटो <input id="upload-hero" type="file" accept="image/*"></label>
                 <label>मुख्यपृष्ठ स्लाइड शो फोटो (एकापेक्षा जास्त निवडा) <input id="upload-slideshow" type="file" accept="image/*" multiple></label>
