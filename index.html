@@ -33,7 +33,13 @@
     </div>
     <nav class="main-nav" aria-label="मुख्य मेनू">
       <a class="active" href="#home" data-home>⌂ <span>मुख्यपृष्ठ</span></a>
-      <a href="#about" data-panel="about" data-side="left">▦ <span>गावाची माहिती</span></a>
+      <div class="nav-dropdown" id="village-info-dropdown">
+        <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="village-info-menu">▦ <span>गावाची माहिती</span><span class="dropdown-caret" aria-hidden="true">⌄</span></button>
+        <div class="nav-dropdown-menu" id="village-info-menu" hidden>
+          <a href="#about" data-panel="about">गावाची ओळख</a>
+          <a href="#village-statistics-panel" data-panel="village-statistics-panel">गावाची सांख्यिकी व मूलभूत माहिती</a>
+        </div>
+      </div>
       <a href="#notices" data-panel="notices" data-side="right">▤ <span>सूचना</span></a>
       <a href="#works" data-panel="works" data-side="left">⚒ <span>विकासकामे</span></a>
       <a href="#services" data-panel="services" data-side="right">▣ <span>नागरिक सेवा</span></a>
@@ -82,9 +88,6 @@
           <div class="statistics-chart" id="statistics-chart" role="img" aria-label="सहा विभागांची स्वतंत्र आकडेवारी दर्शवणारा स्तंभ आलेख"></div>
         </div>
       </div>
-      <div id="village-stats-grid" class="village-stats-grid" aria-live="polite" hidden>
-        <p class="statistics-loading">गावाची माहिती लोड होत आहे...</p>
-      </div>
     </section>
   </main>
 
@@ -95,6 +98,12 @@
       <button class="close-panel" id="close-panel" type="button" aria-label="विभाग बंद करा">×</button>
     </div>
     <div class="panel-content" id="panel-content">
+      <section class="panel-section" id="village-statistics-panel">
+        <div class="section-heading"><span class="heading-kicker">आपल्या गावाची माहिती आकड्यांत</span><h2>गावाची सांख्यिकी व मूलभूत माहिती</h2></div>
+        <div id="village-stats-grid" class="village-stats-grid" aria-live="polite" hidden>
+          <p class="statistics-loading">गावाची माहिती लोड होत आहे...</p>
+        </div>
+      </section>
       <section class="panel-section" id="about">
         <div class="section-heading"><span class="heading-kicker">आमची ओळख</span><h2>गावाची माहिती</h2></div>
         <p class="about-lead">पिंपरे बुद्रुक हे खंडाळा तालुक्यातील सातारा जिल्ह्यातील गाव आहे. गावाची माहिती, ग्रामपंचायतीचे उपक्रम आणि नागरिकांसाठीच्या सेवा या पोर्टलवर उपलब्ध करून देण्याचा आमचा प्रयत्न आहे.</p>
