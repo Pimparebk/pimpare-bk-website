@@ -205,7 +205,7 @@ async function loadNotices(){
   homeItems.forEach(item=>homeNoticeList.append(item));
   homeItems.forEach(item=>homeNoticeList.append(item.cloneNode(true)));
   homeNoticeList.classList.add("is-animated");
-  homeNoticeList.style.setProperty("--notice-duration",Math.max(18,homeItems.length*7)+"s");
+  homeNoticeList.style.setProperty("--notice-duration",Math.max(14,homeItems.length*5)+"s");
  }
  for(const item of data){
   const article=document.createElement("article");article.className="notice";
