@@ -134,12 +134,17 @@
       </section>
 
       <section class="panel-section" id="contact">
-        <div class="section-heading"><span class="heading-kicker">मदत व मार्गदर्शन</span><h2>संपर्क माहिती</h2></div>
-        <p class="contact-name">मनीषा आनंदराव भोईटे</p>
-        <p class="contact-role">ग्रामसेवक</p>
-        <a class="phone-link" href="tel:9270143003">☎ ९२७०१४३००३</a>
-        <p class="contact-note">कार्यालयीन माहितीसाठी संपर्क साधा.</p>
-        <div class="location-strip"><span>📍</span><div><strong>ग्रामपंचायत पिंपरे बुद्रुक</strong><small>ता. खंडाळा, जि. सातारा, महाराष्ट्र</small></div></div>
+        <div class="section-heading"><span class="heading-kicker">ग्रामपंचायत पिंपरे बुद्रुक</span><h2>संपर्क</h2></div>
+        <div class="contact-subtabs" role="tablist" aria-label="संपर्क उपविभाग">
+          <button class="contact-subtab active" id="contact-tab-body" type="button" role="tab" aria-selected="true" aria-controls="contact-body">ग्रामपंचायत बॉडी</button>
+          <button class="contact-subtab" id="contact-tab-staff" type="button" role="tab" aria-selected="false" aria-controls="contact-staff">पदाधिकारी व कर्मचारी</button>
+        </div>
+        <div class="contact-subpanel active" id="contact-body" role="tabpanel" aria-labelledby="contact-tab-body">
+          <div id="contact-body-list" class="contact-directory-list"></div>
+        </div>
+        <div class="contact-subpanel" id="contact-staff" role="tabpanel" aria-labelledby="contact-tab-staff" hidden>
+          <div id="contact-staff-list" class="contact-directory-list"></div>
+        </div>
       </section>
 
       <section class="panel-section" id="admin">
@@ -186,6 +191,12 @@
               <label>पद <input id="edit-contact-role"></label>
               <label>फोन नंबर (एकापेक्षा अधिक नंबर असल्यास प्रत्येक नंबर नवीन ओळीत लिहा) <textarea id="edit-contact-phone" rows="3"></textarea></label>
               <label>कार्यालयीन संपर्क मजकूर <textarea id="edit-contact-note" rows="2"></textarea></label>
+              <section class="admin-contact-editor">
+                <h3>संपर्क – ग्रामपंचायत बॉडी</h3>
+                <div id="contact-body-editor" class="contact-editor-grid"></div>
+                <h3>संपर्क – पदाधिकारी व कर्मचारी</h3>
+                <div id="contact-staff-editor" class="contact-editor-grid"></div>
+              </section>
               <section class="admin-stats-editor">
               <h3>गावाची सांख्यिकी संपादित करा</h3>
               <p class="muted">खालील प्रत्येक मुद्द्यासमोर संख्या भरा. सरपंच, उपसरपंच व ग्रामसेवक यांच्यासाठी नाव लिहा. लोकसंख्या, पुरुष, स्त्रिया व कुटुंबांची संख्या जनगणना २०११ प्रमाणे भरा.</p>
