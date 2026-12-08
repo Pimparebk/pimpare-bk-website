@@ -33,6 +33,24 @@ const villageStatGroups = [
     {id:"temples",label:"मंदिरे"},{id:"mosques",label:"मस्जिद"},{id:"otherWorshipPlaces",label:"इतर प्रार्थनास्थळे"},{id:"yatrasFestivals",label:"यात्रा / उत्सव"},{id:"historicPlaces",label:"ऐतिहासिक किंवा प्रसिद्ध ठिकाणे"}
   ]}
 ];
+const contactRoster = {
+  body:[
+    {id:"sarpanch",label:"सरपंच"},
+    {id:"deputySarpanch",label:"उपसरपंच"},
+    ...Array.from({length:9},(_,i)=>({id:"member"+(i+1),label:"सदस्य "+(i+1)})),
+    {id:"administrator",label:"प्रशासक",optional:true}
+  ],
+  staff:[
+    {id:"gramsevak",label:"ग्रामसेवक"},
+    {id:"peon1",label:"शिपाई १"},
+    {id:"peon2",label:"शिपाई २"},
+    {id:"waterWorker1",label:"पाणी सोडणारे कामगार १"},
+    {id:"waterWorker2",label:"पाणी सोडणारे कामगार २"},
+    {id:"waterWorker3",label:"पाणी सोडणारे कामगार ३"},
+    {id:"centerOperator",label:"केंद्र चालक"},
+    {id:"employmentServant",label:"रोजगार सेवक"}
+  ]
+};
 const defaults = {
   siteTitle:"ग्रामपंचायत पिंपरे बुद्रुक",
   tagline:"माझे गाव • माझा अभिमान • माझी जबाबदारी",
@@ -49,6 +67,7 @@ const defaults = {
   taxText:"ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.",
   contactName:"मनीषा आनंदराव भोईटे", contactRole:"ग्रामसेवक",
   contactPhone:"९२७०१४३००३", contactNote:"कार्यालयीन माहितीसाठी संपर्क साधा.",
+  contactDirectory:{body:{},staff:{}},
   villageStats:{}, logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:"", slideshowUrls:[]
 };
 const fields = {
@@ -171,6 +190,7 @@ function applyContent(c){
  text("#services .service-item:nth-child(3) p",siteContent.taxText);
  text(".contact-name",siteContent.contactName);text(".contact-role",siteContent.contactRole);
  text(".contact-note",siteContent.contactNote);
+ renderContactDirectory();
  const phone=document.querySelector(".phone-link");if(phone){const firstPhone=String(siteContent.contactPhone||"").split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)[0]||"";phone.textContent="☎ "+firstPhone;phone.href="tel:"+firstPhone.replace(/\\D/g,"");}
  renderHomeContact();
  renderHomeWorks();
@@ -204,6 +224,7 @@ async function loadSiteContent(){
 function fillEditor(){
  Object.entries(fields).forEach(([id,key])=>{if($(id))$(id).value=siteContent[key]??"";});
  renderVillageStatsEditor();
+ renderContactDirectoryEditor();
 }
 function renderVillageStatistics(){
  const grid=$("village-stats-grid"),chart=$("statistics-chart");if(!grid||!chart)return;
@@ -288,10 +309,59 @@ function renderVillageStatsEditor(){
   section.append(fieldsWrap);editor.append(section);
  });
 }
+function renderContactDirectory(){
+ const directory=siteContent.contactDirectory||{};
+ const renderGroup=(group,targetId)=>{
+  const target=$(targetId);if(!target)return;target.replaceChildren();
+  const entries=contactRoster[group].filter(person=>{
+   const item=directory[group]?.[person.id]||{};return String(item.name||"").trim()||String(item.phone||"").trim();
+  });
+  if(!entries.length){const empty=document.createElement("p");empty.className="contact-directory-empty";empty.textContent="माहिती लवकरच येथे उपलब्ध होईल.";target.append(empty);return;}
+  entries.forEach(person=>{
+   const item=directory[group]?.[person.id]||{};
+   const card=document.createElement("article");card.className="contact-person-card";
+   const role=document.createElement("span");role.className="contact-person-role";role.textContent=person.label;
+   const name=document.createElement("h3");name.textContent=item.name||"नाव उपलब्ध नाही";
+   card.append(role,name);
+   if(item.phone){const link=document.createElement("a");link.className="contact-person-phone";link.href="tel:"+String(item.phone).replace(/[^0-9+]/g,"");link.textContent="☎ "+item.phone;card.append(link);}
+   target.append(card);
+  });
+ };
+ renderGroup("body","contact-body-list");renderGroup("staff","contact-staff-list");
+}
+function renderContactDirectoryEditor(){
+ const directory=siteContent.contactDirectory||{};
+ const renderGroup=(group,targetId)=>{
+  const target=$(targetId);if(!target)return;target.replaceChildren();
+  contactRoster[group].forEach(person=>{
+   const current=directory[group]?.[person.id]||{};
+   const wrap=document.createElement("div");wrap.className="contact-editor-person";
+   const heading=document.createElement("strong");heading.textContent=person.label+(person.optional?" (असल्यास)":"");
+   const nameLabel=document.createElement("label");nameLabel.textContent="नाव";
+   const name=document.createElement("input");name.type="text";name.id="contact-"+group+"-"+person.id+"-name";name.value=current.name||"";name.autocomplete="off";name.placeholder="नाव भरा";nameLabel.append(name);
+   const phoneLabel=document.createElement("label");phoneLabel.textContent="मोबाईल नंबर";
+   const phone=document.createElement("input");phone.type="tel";phone.id="contact-"+group+"-"+person.id+"-phone";phone.value=current.phone||"";phone.autocomplete="off";phone.placeholder="मोबाईल नंबर भरा";phoneLabel.append(phone);
+   wrap.append(heading,nameLabel,phoneLabel);target.append(wrap);
+  });
+ };
+ renderGroup("body","contact-body-editor");renderGroup("staff","contact-staff-editor");
+}
+document.addEventListener("click",event=>{
+ const tab=event.target.closest(".contact-subtab");if(!tab||!tab.closest("#contact"))return;
+ const isBody=tab.id==="contact-tab-body";
+ document.querySelectorAll("#contact .contact-subtab").forEach(button=>{const selected=button===tab;button.classList.toggle("active",selected);button.setAttribute("aria-selected",String(selected));});
+ $("contact-body").hidden=!isBody;$("contact-staff").hidden=isBody;
+ $("contact-body").classList.toggle("active",isBody);$("contact-staff").classList.toggle("active",!isBody);
+});
 async function saveSiteContent(event){
  event.preventDefault();if(!isAdmin)return;
  const next={...siteContent,villageStats:{...(siteContent.villageStats||{})}};
  Object.entries(fields).forEach(([id,key])=>{next[key]=$(id).value.trim();});
+ next.contactDirectory={body:{...(siteContent.contactDirectory?.body||{})},staff:{...(siteContent.contactDirectory?.staff||{})}};
+ Object.entries(contactRoster).forEach(([group,people])=>people.forEach(person=>{
+  const name=$("contact-"+group+"-"+person.id+"-name"),phone=$("contact-"+group+"-"+person.id+"-phone");
+  next.contactDirectory[group][person.id]={name:name?.value.trim()||"",phone:phone?.value.trim()||""};
+ }));
  villageStatGroups.forEach(group=>group.items.forEach(item=>{const input=$("village-stat-"+item.id);if(input)next.villageStats[item.id]=input.value.trim();}));
  for(const [input,key] of [["upload-logo","logoUrl"],["upload-hero","heroUrl"],["upload-about","aboutUrl"],["upload-works","worksUrl"]]){
    const file=$(input).files[0];if(file){const url=await uploadImage(file,key);if(url)next[key]=url;else return;}
