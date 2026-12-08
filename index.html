@@ -111,9 +111,12 @@
         </div>
       </section>
       <section class="panel-section" id="about">
-        <div class="section-heading"><span class="heading-kicker">आमची ओळख</span><h2>गावाची माहिती</h2></div>
-        <p class="about-lead">पिंपरे बुद्रुक हे खंडाळा तालुक्यातील सातारा जिल्ह्यातील गाव आहे. गावाची माहिती, ग्रामपंचायतीचे उपक्रम आणि नागरिकांसाठीच्या सेवा या पोर्टलवर उपलब्ध करून देण्याचा आमचा प्रयत्न आहे.</p>
-        <div class="location-strip"><span>📍</span><div><strong>पिंपरे बुद्रुक</strong><small>ता. खंडाळा, जि. सातारा, महाराष्ट्र – ४१५५२१</small></div></div>
+        <div class="section-heading"><span class="heading-kicker">आमची ओळख</span><h2>गावाची ओळख</h2></div>
+        <p class="about-lead">पिंपरे बुद्रुक गावाची सविस्तर माहिती.</p>
+        <div class="village-identity-block">
+          <h3>मूलभूत माहिती</h3>
+          <div id="village-identity-list" class="village-identity-list" aria-live="polite"></div>
+        </div>
       </section>
 
       <section class="panel-section" id="notices">
@@ -173,6 +176,19 @@
               <label>मुख्यपृष्ठाचा घोषवाक्य <input id="edit-tagline" maxlength="180"></label>
               <label>मुख्य बॅनरचा मजकूर <textarea id="edit-hero-text" rows="2"></textarea></label>
               <label>गावाची माहिती <textarea id="edit-about" rows="4"></textarea></label>
+              <section class="admin-identity-editor">
+                <h3>गावाची ओळख – मूलभूत माहिती</h3>
+                <div class="identity-editor-grid">
+                  <label>१. गावाचे अधिकृत नाव आणि ग्रामपंचायतीचे पूर्ण नाव <textarea id="identity-name" rows="2"></textarea></label>
+                  <label>२. तालुका, जिल्हा आणि पिनकोड <input id="identity-location"></label>
+                  <label>३. एकूण क्षेत्रफळ (हेक्टर) <input id="identity-area"></label>
+                  <label>४. तालुका आणि जिल्हा मुख्यालयापासूनचे अंतर (किमी) <textarea id="identity-distances" rows="2"></textarea></label>
+                  <label>५. जवळचे रेल्वे स्थानक आणि बस स्थानक व अंतर <textarea id="identity-transport" rows="2"></textarea></label>
+                  <label>६. गावाच्या चारही दिशांना लगतची गावे <textarea id="identity-neighbors" rows="3"></textarea></label>
+                  <label>७. वॉर्डांची संख्या <input id="identity-wards"></label>
+                  <label>८. वाड्या-वस्त्यांची नावे <textarea id="identity-hamlets" rows="3"></textarea></label>
+                </div>
+              </section>
               <label>पत्ता <input id="edit-address"></label>
               <label>सूचना टॅबचे नाव <input id="edit-tab-notices"></label>
               <label>गाव माहिती टॅबचे नाव <input id="edit-tab-about"></label>
