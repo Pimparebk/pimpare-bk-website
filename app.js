@@ -68,6 +68,7 @@ const defaults = {
   contactName:"मनीषा आनंदराव भोईटे", contactRole:"ग्रामसेवक",
   contactPhone:"९२७०१४३००३", contactNote:"कार्यालयीन माहितीसाठी संपर्क साधा.",
   contactDirectory:{body:{},staff:{}},
+  villageIdentity:{name:"",location:"",area:"",distances:"",transport:"",neighbors:"",wards:"",hamlets:""},
   villageStats:{}, logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:"", slideshowUrls:[]
 };
 const fields = {
@@ -183,6 +184,7 @@ function applyContent(c){
  text(".hero-content h2",siteContent.siteTitle.replace("ग्रामपंचायत","").trim());
  text(".hero-content p",siteContent.heroText);text(".about-lead",siteContent.about);
  text("#about .location-strip small",siteContent.address);
+ renderVillageIdentity();
  text("#works .feature-card:nth-child(1) h3",siteContent.waterTitle);text("#works .feature-card:nth-child(1) p",siteContent.waterText);
  text("#works .feature-card:nth-child(2) h3",siteContent.roadTitle);text("#works .feature-card:nth-child(2) p",siteContent.roadText);
  text("#works .feature-card:nth-child(3) h3",siteContent.villageTitle);text("#works .feature-card:nth-child(3) p",siteContent.villageText);
@@ -224,7 +226,39 @@ async function loadSiteContent(){
 function fillEditor(){
  Object.entries(fields).forEach(([id,key])=>{if($(id))$(id).value=siteContent[key]??"";});
  renderVillageStatsEditor();
+ fillVillageIdentityEditor();
  renderContactDirectoryEditor();
+}
+function villageIdentityFields(){
+ return [
+  ["name","गावाचे अधिकृत नाव आणि ग्रामपंचायतीचे पूर्ण नाव"],
+  ["location","तालुका, जिल्हा आणि पिनकोड"],
+  ["area","एकूण क्षेत्रफळ (हेक्टर)"],
+  ["distances","तालुका आणि जिल्हा मुख्यालयापासूनचे अंतर (किमी)"],
+  ["transport","जवळचे रेल्वे स्थानक आणि बस स्थानक व अंतर"],
+  ["neighbors","गावाच्या चारही दिशांना लगतची गावे"],
+  ["wards","वॉर्डांची संख्या"],
+  ["hamlets","वाड्या-वस्त्यांची नावे"]
+ ];
+}
+function renderVillageIdentity(){
+ const target=$("village-identity-list");if(!target)return;
+ target.replaceChildren();
+ const info=siteContent.villageIdentity||{};
+ villageIdentityFields().forEach(([key,label],index)=>{
+  const card=document.createElement("article");card.className="village-identity-item";
+  const number=document.createElement("span");number.className="village-identity-number";number.textContent=String(index+1).padStart(2,"0");
+  const body=document.createElement("div");body.className="village-identity-copy";
+  const heading=document.createElement("h4");heading.textContent=label;
+  const value=document.createElement("p");value.textContent=String(info[key]||"माहिती लवकरच उपलब्ध होईल.");
+  body.append(heading,value);card.append(number,body);target.append(card);
+ });
+}
+function fillVillageIdentityEditor(){
+ const info=siteContent.villageIdentity||{};
+ for(const [key] of villageIdentityFields()){
+  const input=$("identity-"+key);if(input)input.value=info[key]||"";
+ }
 }
 function renderVillageStatistics(){
  const grid=$("village-stats-grid"),chart=$("statistics-chart");if(!grid||!chart)return;
@@ -349,6 +383,10 @@ function renderContactDirectoryEditor(){
 async function saveSiteContent(event){
  event.preventDefault();if(!isAdmin)return;
  const next={...siteContent,villageStats:{...(siteContent.villageStats||{})}};
+ next.villageIdentity={...(siteContent.villageIdentity||{})};
+ for(const [input,key] of [["identity-name","name"],["identity-location","location"],["identity-area","area"],["identity-distances","distances"],["identity-transport","transport"],["identity-neighbors","neighbors"],["identity-wards","wards"],["identity-hamlets","hamlets"]]){
+  next.villageIdentity[key]=$(input)?.value.trim()||"";
+ }
  Object.entries(fields).forEach(([id,key])=>{next[key]=$(id).value.trim();});
  next.contactDirectory={body:{...(siteContent.contactDirectory?.body||{})},staff:{...(siteContent.contactDirectory?.staff||{})}};
  Object.entries(contactRoster).forEach(([group,people])=>people.forEach(person=>{
