@@ -43,7 +43,13 @@
       <a href="#notices" data-panel="notices" data-side="right">▤ <span>सूचना</span></a>
       <a href="#works" data-panel="works" data-side="left">⚒ <span>विकासकामे</span></a>
       <a href="#services" data-panel="services" data-side="right">▣ <span>नागरिक सेवा</span></a>
-      <a href="#contact" data-panel="contact" data-side="right">☎ <span>संपर्क</span></a>
+      <div class="nav-dropdown" id="contact-dropdown">
+        <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="contact-menu">☎ <span>संपर्क</span><span class="dropdown-caret" aria-hidden="true">⌄</span></button>
+        <div class="nav-dropdown-menu" id="contact-menu" hidden>
+          <a href="#contact-body" data-panel="contact-body">ग्रामपंचायत बॉडी</a>
+          <a href="#contact-staff" data-panel="contact-staff">पदाधिकारी व कर्मचारी</a>
+        </div>
+      </div>
       <a href="#admin" data-panel="admin" data-side="left">♙ <span>Admin</span></a>
     </nav>
   </header>
@@ -133,18 +139,13 @@
         </div>
       </section>
 
-      <section class="panel-section" id="contact">
-        <div class="section-heading"><span class="heading-kicker">ग्रामपंचायत पिंपरे बुद्रुक</span><h2>संपर्क</h2></div>
-        <div class="contact-subtabs" role="tablist" aria-label="संपर्क उपविभाग">
-          <button class="contact-subtab active" id="contact-tab-body" type="button" role="tab" aria-selected="true" aria-controls="contact-body">ग्रामपंचायत बॉडी</button>
-          <button class="contact-subtab" id="contact-tab-staff" type="button" role="tab" aria-selected="false" aria-controls="contact-staff">पदाधिकारी व कर्मचारी</button>
-        </div>
-        <div class="contact-subpanel active" id="contact-body" role="tabpanel" aria-labelledby="contact-tab-body">
-          <div id="contact-body-list" class="contact-directory-list"></div>
-        </div>
-        <div class="contact-subpanel" id="contact-staff" role="tabpanel" aria-labelledby="contact-tab-staff" hidden>
-          <div id="contact-staff-list" class="contact-directory-list"></div>
-        </div>
+      <section class="panel-section" id="contact-body">
+        <div class="section-heading"><span class="heading-kicker">संपर्क</span><h2>ग्रामपंचायत बॉडी</h2></div>
+        <div id="contact-body-list" class="contact-directory-list"></div>
+      </section>
+      <section class="panel-section" id="contact-staff">
+        <div class="section-heading"><span class="heading-kicker">संपर्क</span><h2>पदाधिकारी व कर्मचारी</h2></div>
+        <div id="contact-staff-list" class="contact-directory-list"></div>
       </section>
 
       <section class="panel-section" id="admin">
