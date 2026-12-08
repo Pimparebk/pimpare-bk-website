@@ -82,7 +82,7 @@ const fields = {
  "edit-contact-name":"contactName","edit-contact-role":"contactRole",
  "edit-contact-phone":"contactPhone","edit-contact-note":"contactNote"
 };
-const titles = {about:"गावाची माहिती", "village-statistics-panel":"गावाची सांख्यिकी व मूलभूत माहिती",notices:"महत्त्वाच्या सूचना",works:"विकासकामे व उपक्रम",services:"नागरिक सेवा",contact:"संपर्क माहिती",admin:"Admin लॉगिन"};
+const titles = {about:"गावाची ओळख", "village-statistics-panel":"गावाची सांख्यिकी व मूलभूत माहिती",notices:"महत्त्वाच्या सूचना",works:"विकासकामे व उपक्रम",services:"नागरिक सेवा","contact-body":"ग्रामपंचायत बॉडी","contact-staff":"पदाधिकारी व कर्मचारी",admin:"Admin लॉगिन"};
 function openPanel(id, side="right") {
   const target = $(id);
   if (!target || !target.classList.contains("panel-section") || !panel || !backdrop) return;
@@ -346,13 +346,6 @@ function renderContactDirectoryEditor(){
  };
  renderGroup("body","contact-body-editor");renderGroup("staff","contact-staff-editor");
 }
-document.addEventListener("click",event=>{
- const tab=event.target.closest(".contact-subtab");if(!tab||!tab.closest("#contact"))return;
- const isBody=tab.id==="contact-tab-body";
- document.querySelectorAll("#contact .contact-subtab").forEach(button=>{const selected=button===tab;button.classList.toggle("active",selected);button.setAttribute("aria-selected",String(selected));});
- $("contact-body").hidden=!isBody;$("contact-staff").hidden=isBody;
- $("contact-body").classList.toggle("active",isBody);$("contact-staff").classList.toggle("active",!isBody);
-});
 async function saveSiteContent(event){
  event.preventDefault();if(!isAdmin)return;
  const next={...siteContent,villageStats:{...(siteContent.villageStats||{})}};
