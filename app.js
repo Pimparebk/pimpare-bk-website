@@ -69,6 +69,7 @@ const defaults = {
   contactPhone:"९२७०१४३००३", contactNote:"कार्यालयीन माहितीसाठी संपर्क साधा.",
   contactDirectory:{body:{},staff:{}},
   villageIdentity:{name:"",location:"",area:"",distances:"",transport:"",neighbors:"",wards:"",hamlets:""},
+  historyCulture:{temples:"",fairs:"",places:"",inscriptions:"",oldPhotos:[]},
   villageStats:{}, logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:"", slideshowUrls:[]
 };
 const fields = {
@@ -185,6 +186,7 @@ function applyContent(c){
  text(".hero-content p",siteContent.heroText);text(".about-lead",siteContent.about);
  text("#about .location-strip small",siteContent.address);
  renderVillageIdentity();
+ renderHistoryCulture();
  text("#works .feature-card:nth-child(1) h3",siteContent.waterTitle);text("#works .feature-card:nth-child(1) p",siteContent.waterText);
  text("#works .feature-card:nth-child(2) h3",siteContent.roadTitle);text("#works .feature-card:nth-child(2) p",siteContent.roadText);
  text("#works .feature-card:nth-child(3) h3",siteContent.villageTitle);text("#works .feature-card:nth-child(3) p",siteContent.villageText);
@@ -227,6 +229,7 @@ function fillEditor(){
  Object.entries(fields).forEach(([id,key])=>{if($(id))$(id).value=siteContent[key]??"";});
  renderVillageStatsEditor();
  fillVillageIdentityEditor();
+ fillHistoryCultureEditor();
  renderContactDirectoryEditor();
 }
 function villageIdentityFields(){
@@ -258,6 +261,28 @@ function fillVillageIdentityEditor(){
  const info=siteContent.villageIdentity||{};
  for(const [key] of villageIdentityFields()){
   const input=$("identity-"+key);if(input)input.value=info[key]||"";
+ }
+}
+function renderHistoryCulture(){
+ const info=siteContent.historyCulture||{};
+ const setText=(id,value)=>{
+  const target=$(id);if(!target)return;target.textContent=String(value||"माहिती लवकरच उपलब्ध होईल.");
+ };
+ setText("history-temples",info.temples);
+ setText("history-fairs",info.fairs);
+ setText("history-places",info.places);
+ setText("history-inscriptions",info.inscriptions);
+ const gallery=$("history-old-photos");if(!gallery)return;gallery.replaceChildren();
+ const photos=Array.isArray(info.oldPhotos)?info.oldPhotos.filter(Boolean):[];
+ if(!photos.length){const empty=document.createElement("p");empty.className="history-empty";empty.textContent="जुने फोटो लवकरच येथे उपलब्ध होतील.";gallery.append(empty);return;}
+ photos.forEach((url,index)=>{
+  const image=document.createElement("img");image.src=url;image.alt="गावाचा जुना फोटो "+(index+1);image.loading="lazy";gallery.append(image);
+ });
+}
+function fillHistoryCultureEditor(){
+ const info=siteContent.historyCulture||{};
+ for(const [id,key] of [["history-edit-temples","temples"],["history-edit-fairs","fairs"],["history-edit-places","places"],["history-edit-inscriptions","inscriptions"]]){
+  const input=$(id);if(input)input.value=info[key]||"";
  }
 }
 function renderVillageStatistics(){
@@ -384,6 +409,10 @@ async function saveSiteContent(event){
  event.preventDefault();if(!isAdmin)return;
  const next={...siteContent,villageStats:{...(siteContent.villageStats||{})}};
  next.villageIdentity={...(siteContent.villageIdentity||{})};
+ next.historyCulture={...(siteContent.historyCulture||{}),oldPhotos:[...(siteContent.historyCulture?.oldPhotos||[])]};
+ for(const [input,key] of [["history-edit-temples","temples"],["history-edit-fairs","fairs"],["history-edit-places","places"],["history-edit-inscriptions","inscriptions"]]){
+  next.historyCulture[key]=$(input)?.value.trim()||"";
+ }
  for(const [input,key] of [["identity-name","name"],["identity-location","location"],["identity-area","area"],["identity-distances","distances"],["identity-transport","transport"],["identity-neighbors","neighbors"],["identity-wards","wards"],["identity-hamlets","hamlets"]]){
   next.villageIdentity[key]=$(input)?.value.trim()||"";
  }
@@ -396,6 +425,10 @@ async function saveSiteContent(event){
  villageStatGroups.forEach(group=>group.items.forEach(item=>{const input=$("village-stat-"+item.id);if(input)next.villageStats[item.id]=input.value.trim();}));
  for(const [input,key] of [["upload-logo","logoUrl"],["upload-hero","heroUrl"],["upload-about","aboutUrl"],["upload-works","worksUrl"]]){
    const file=$(input).files[0];if(file){const url=await uploadImage(file,key);if(url)next[key]=url;else return;}
+ }
+ const historyPhotoFiles=[...($("history-upload-photos")?.files||[])];
+ if(historyPhotoFiles.length){
+  for(const file of historyPhotoFiles){const url=await uploadImage(file,"history-old-photos");if(!url)return;next.historyCulture.oldPhotos.push(url);}
  }
  const slideFiles=[...($("upload-slideshow")?.files||[])];
  if(slideFiles.length){const uploaded=[];for(const file of slideFiles){const url=await uploadImage(file,"slideshow");if(!url)return;uploaded.push(url);}next.slideshowUrls=[...(next.slideshowUrls||[]),...uploaded];}
