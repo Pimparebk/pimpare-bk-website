@@ -122,6 +122,13 @@
 
       <section class="panel-section" id="history-culture">
         <div class="section-heading"><span class="heading-kicker">गावाची माहिती</span><h2>इतिहास व संस्कृती</h2></div>
+        <div class="history-culture-list">
+          <article class="history-culture-card"><span class="history-culture-number">०१</span><div><h3>ग्रामदैवत आणि मंदिरांची नावे</h3><div id="history-temples" class="history-culture-text"></div></div></article>
+          <article class="history-culture-card"><span class="history-culture-number">०२</span><div><h3>यात्रा / जत्रा</h3><div id="history-fairs" class="history-culture-text"></div></div></article>
+          <article class="history-culture-card"><span class="history-culture-number">०३</span><div><h3>प्रेक्षणीय किंवा ऐतिहासिक स्थळे</h3><div id="history-places" class="history-culture-text"></div></div></article>
+          <article class="history-culture-card"><span class="history-culture-number">०४</span><div><h3>जुने फोटो</h3><div id="history-old-photos" class="history-old-photos"></div></div></article>
+          <article class="history-culture-card"><span class="history-culture-number">०५</span><div><h3>शिलालेख किंवा ऐतिहासिक वस्तू</h3><div id="history-inscriptions" class="history-culture-text"></div></div></article>
+        </div>
       </section>
 
       <section class="panel-section" id="notices">
@@ -218,6 +225,15 @@
                 <div id="contact-body-editor" class="contact-editor-grid"></div>
                 <h3>संपर्क – पदाधिकारी व कर्मचारी</h3>
                 <div id="contact-staff-editor" class="contact-editor-grid"></div>
+              </section>
+              <section class="admin-history-editor">
+                <h3>इतिहास व संस्कृती – माहिती संपादित करा</h3>
+                <label>ग्रामदैवत आणि मंदिरांची नावे <textarea id="history-edit-temples" rows="3"></textarea></label>
+                <label>यात्रा / जत्रा <textarea id="history-edit-fairs" rows="3"></textarea></label>
+                <label>प्रेक्षणीय किंवा ऐतिहासिक स्थळे <textarea id="history-edit-places" rows="3"></textarea></label>
+                <label>शिलालेख किंवा ऐतिहासिक वस्तू <textarea id="history-edit-inscriptions" rows="3"></textarea></label>
+                <label>जुने फोटो (एकापेक्षा जास्त फोटो निवडू शकता) <input id="history-upload-photos" type="file" accept="image/*" multiple></label>
+                <p class="muted">जतन केल्यावर निवडलेले जुने फोटो या विभागात दिसतील.</p>
               </section>
               <section class="admin-stats-editor">
               <h3>गावाची सांख्यिकी संपादित करा</h3>
