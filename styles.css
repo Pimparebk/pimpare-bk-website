@@ -292,3 +292,21 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .contact-editor-person label{display:block;margin:8px 0;font-size:.84rem}
 .contact-editor-person input{padding:9px 10px}
 @media(max-width:600px){.contact-directory-list,.contact-editor-grid{grid-template-columns:1fr}}
+
+
+/* गावाची ओळख – मूलभूत माहिती */
+.village-identity-block{margin-top:24px;padding:clamp(16px,2.5vw,26px);border:1px solid #dce6f2;border-radius:18px;background:linear-gradient(145deg,#fff,#f7faff);box-shadow:0 8px 24px rgba(10,43,85,.06)}
+.village-identity-block>h3{margin:0 0 17px;color:var(--navy);font-size:1.25rem}
+.village-identity-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.village-identity-item{display:flex;align-items:flex-start;gap:12px;min-width:0;padding:15px;border:1px solid #e4ebf3;border-radius:13px;background:#fff}
+.village-identity-number{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:10px;background:#eaf2fb;color:#1559a4;font-weight:800;font-size:.82rem}
+.village-identity-copy{min-width:0}
+.village-identity-copy h4{margin:1px 0 6px;color:#183b61;font-size:.94rem;line-height:1.45}
+.village-identity-copy p{margin:0;color:#53677f;font-size:.9rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.admin-identity-editor{margin:22px 0;padding:17px;border:1px solid #dce6f2;border-radius:14px;background:#f7faff}
+.admin-identity-editor h3{margin:0 0 13px;color:#123e68}
+.identity-editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.identity-editor-grid label{display:grid;gap:6px;min-width:0;color:#41556d;font-size:.84rem;font-weight:600}
+.identity-editor-grid input,.identity-editor-grid textarea{box-sizing:border-box;width:100%;min-width:0;padding:10px;border:1px solid #d6e0ec;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.identity-editor-grid textarea{resize:vertical}
+@media(max-width:650px){.village-identity-list,.identity-editor-grid{grid-template-columns:1fr}.village-identity-block{padding:15px}}
