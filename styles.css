@@ -274,13 +274,10 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 }
 
 
-/* संपर्क विभाग – दोन उपटॅब आणि व्यक्तींची माहिती */
-.contact-subtabs{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:6px;background:#edf3fa;border:1px solid #dce6f2;border-radius:13px}
-.contact-subtab{flex:1 1 180px;padding:11px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:#244663;font-weight:700;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
-.contact-subtab:hover{background:#fff}
-.contact-subtab.active{background:#0d3b70;color:#fff;box-shadow:0 5px 14px #082b5524}
-.contact-subpanel[hidden]{display:none!important}
-.contact-subpanel.active{animation:fade-up .28s ease both}
+
+/* संपर्क उपमेनूचे गावाची माहितीप्रमाणेच dropdown स्वरूप */
+#contact-dropdown .nav-dropdown-menu{min-width:250px}
+#contact-dropdown .nav-dropdown-menu a{white-space:normal}
 .contact-directory-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .contact-person-card{min-width:0;padding:16px;border:1px solid #dce6f2;border-radius:13px;background:linear-gradient(145deg,#fff,#f7faff);box-shadow:0 6px 18px #092b5009}
 .contact-person-role{display:block;margin-bottom:5px;color:#a45c0c;font-size:.82rem;font-weight:700}
@@ -294,4 +291,4 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .contact-editor-person>strong{display:block;color:#174c7f;margin-bottom:8px}
 .contact-editor-person label{display:block;margin:8px 0;font-size:.84rem}
 .contact-editor-person input{padding:9px 10px}
-@media(max-width:600px){.contact-directory-list,.contact-editor-grid{grid-template-columns:1fr}.contact-subtabs{gap:6px}.contact-subtab{flex-basis:100%;padding:10px}}
+@media(max-width:600px){.contact-directory-list,.contact-editor-grid{grid-template-columns:1fr}}
