@@ -310,3 +310,19 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .identity-editor-grid input,.identity-editor-grid textarea{box-sizing:border-box;width:100%;min-width:0;padding:10px;border:1px solid #d6e0ec;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
 .identity-editor-grid textarea{resize:vertical}
 @media(max-width:650px){.village-identity-list,.identity-editor-grid{grid-template-columns:1fr}.village-identity-block{padding:15px}}
+
+
+/* इतिहास व संस्कृती विभाग */
+.history-culture-list{display:grid;gap:15px;margin-top:24px}
+.history-culture-card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:15px;align-items:start;padding:20px;border:1px solid #dce6f2;border-radius:16px;background:linear-gradient(145deg,#fff,#f7faff);box-shadow:0 7px 22px rgba(10,43,85,.055)}
+.history-culture-number{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#eaf2fb;color:#1559a4;font-weight:800}
+.history-culture-card h3{margin:3px 0 10px;color:#123e68;font-size:1.08rem}
+.history-culture-text{color:#53677f;line-height:1.7;white-space:pre-line;overflow-wrap:anywhere}
+.history-empty{margin:0;color:#718198}
+.history-old-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.history-old-photos img{width:100%;height:190px;object-fit:cover;border-radius:11px;border:1px solid #e1e9f2}
+.admin-history-editor{margin:22px 0;padding:17px;border:1px solid #dce6f2;border-radius:14px;background:#f7faff}
+.admin-history-editor h3{margin:0 0 13px;color:#123e68}
+.admin-history-editor>label{display:grid;gap:6px;margin:12px 0;color:#41556d;font-size:.86rem;font-weight:600}
+.admin-history-editor textarea,.admin-history-editor input{box-sizing:border-box;width:100%;padding:10px;border:1px solid #d6e0ec;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+@media(max-width:650px){.history-culture-card{grid-template-columns:38px minmax(0,1fr);gap:10px;padding:14px}.history-culture-number{width:36px;height:36px}.history-old-photos{grid-template-columns:repeat(2,minmax(0,1fr))}.history-old-photos img{height:145px}}
