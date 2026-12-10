@@ -293,36 +293,52 @@ function renderVillageStatistics(){
   if(!digits||!/^[-+]?\d+(\.\d+)?$/.test(digits))return null;
   const number=Number(digits);return Number.isFinite(number)?number:null;
  };
- const groupTotal=group=>group.items.filter(item=>item.type!=="name")
-  .reduce((sum,item)=>sum+(toNumber(siteContent.villageStats?.[item.id])??0),0);
- const values=villageStatGroups.map(group=>groupTotal(group));
- const maxValue=Math.max(0,...values);
- const magnitude=Math.pow(10,Math.floor(Math.log10(Math.max(1,maxValue)))-1);
- const step=Math.max(1,Math.ceil((maxValue/4)/magnitude)*magnitude);
- const axisMax=step*4;
+ /* Demo 2 मधील गोलाकार डोनट चार्ट; वास्तविक गावाची उपलब्ध आकडेवारीच वापरली जाते. */
+ const totalInput=toNumber(siteContent.villageStats?.population);
+ const men=toNumber(siteContent.villageStats?.men);
+ const women=toNumber(siteContent.villageStats?.women);
+ const knownSum=(men??0)+(women??0);
+ const total=totalInput??(knownSum||0);
+ const remainder=Math.max(0,total-knownSum);
+ const denominator=Math.max(total,knownSum,1);
+ const segments=[
+  {label:"पुरुष",value:men??0,color:"#082b55"},
+  {label:"स्त्रिया",value:women??0,color:"#f28c28"},
+  {label:"इतर / नोंद बाकी",value:remainder,color:"#4f8fd6"}
+ ].filter(item=>item.value>0);
+ const card=document.createElement("div");card.className="statistics-donut-card rise";
+ const head=document.createElement("div");head.className="statistics-donut-heading";
+ const heading=document.createElement("strong");heading.textContent="लोकसंख्या विभागणी";
+ const badge=document.createElement("span");badge.textContent="गावाची आकडेवारी";
+ head.append(heading,badge);
+ const body=document.createElement("div");body.className="statistics-donut-body";
+ const visual=document.createElement("div");visual.className="statistics-donut-visual";
  const svgNS="http://www.w3.org/2000/svg";
- const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 780 390");svg.setAttribute("role","presentation");svg.setAttribute("focusable","false");
- const make=(tag,attrs={},text="")=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,String(value)));if(text)el.textContent=text;return el;};
- const left=76,right=24,top=28,base=292,plotHeight=240,plotWidth=780-left-right;
- for(let tick=0;tick<=4;tick++){
-  const y=base-(tick/4)*plotHeight;
-  svg.append(make("line",{x1:left,y1:y,x2:780-right,y2:y,stroke:tick===0?"#718096":"#e5ebf2","stroke-width":tick===0?2:1}));
-  svg.append(make("text",{x:left-12,y:y+5,"text-anchor":"end",fill:"#526174","font-size":14},(step*tick).toLocaleString("mr-IN")));
- }
- const colors=["#082b55","#f28c28","#4f8fd6","#c46a0a","#1559a4","#7fa8d8"];
- const slot=plotWidth/villageStatGroups.length,barWidth=Math.min(58,slot*.54);
- villageStatGroups.forEach((group,index)=>{
-  const value=values[index],height=(value/axisMax)*plotHeight;
-  const x=left+slot*index+(slot-barWidth)/2,y=base-height,centerX=x+barWidth/2;
-  svg.append(make("rect",{x,y,width:barWidth,height:Math.max(0,height),rx:2,fill:colors[index%colors.length]}));
-  svg.append(make("text",{x:centerX,y:Math.max(top-4,y-9),"text-anchor":"middle",fill:"#172b45","font-size":15,"font-weight":800},value.toLocaleString("mr-IN")));
-  const label=make("text",{x:centerX,y:base+25,"text-anchor":"middle",fill:"#34445a","font-size":14,"font-weight":700});
-  const words=group.title.split(/\s+/);
-  const lines=words.length>2?[words.slice(0,2).join(" "),words.slice(2).join(" ")]:words;
-  lines.forEach((line,lineIndex)=>label.append(make("tspan",{x:centerX,dy:lineIndex===0?0:18},line)));
-  svg.append(label);
+ const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 180 180");svg.setAttribute("role","img");svg.setAttribute("aria-label","लोकसंख्या विभागणीचा अ‍ॅनिमेटेड डोनट चार्ट");
+ const make=(tag,attrs)=>{const el=document.createElementNS(svgNS,tag);Object.entries(attrs).forEach(([key,value])=>el.setAttribute(key,String(value)));return el;};
+ const base=make("circle",{cx:90,cy:90,r:60,fill:"none",stroke:"#e3ecf8","stroke-width":22});
+ svg.append(base);
+ let offset=0;
+ segments.forEach(segment=>{
+  const percent=segment.value/denominator*100;
+  const circle=make("circle",{class:"seg",cx:90,cy:90,r:60,fill:"none",stroke:segment.color,"stroke-width":22,"pathLength":100,"stroke-dasharray":percent+" "+(100-percent),"stroke-dashoffset":-offset});
+  svg.append(circle);offset+=percent;
  });
- chart.append(svg);
+ visual.append(svg);
+ const center=document.createElement("div");center.className="statistics-donut-center";
+ const centerLabel=document.createElement("span");centerLabel.textContent="एकूण लोकसंख्या";
+ const centerValue=document.createElement("strong");centerValue.textContent=total.toLocaleString("mr-IN");
+ center.append(centerLabel,centerValue);visual.append(center);
+ const legend=document.createElement("div");legend.className="statistics-donut-legend";
+ segments.forEach(segment=>{
+  const row=document.createElement("div");row.className="statistics-donut-legend-row";
+  const swatch=document.createElement("span");swatch.className="statistics-donut-swatch";swatch.style.background=segment.color;
+  const label=document.createElement("span");label.className="statistics-donut-label";label.textContent=segment.label;
+  const value=document.createElement("strong");value.textContent=segment.value.toLocaleString("mr-IN")+" ("+Math.round(segment.value/denominator*100)+"%)";
+  row.append(swatch,label,value);legend.append(row);
+ });
+ if(!segments.length){const empty=document.createElement("p");empty.className="statistics-donut-empty";empty.textContent="लोकसंख्येची आकडेवारी Admin विभागातून भरल्यानंतर येथे दिसेल.";legend.append(empty);}
+ body.append(visual,legend);card.append(head,body);chart.append(card);
  villageStatGroups.forEach(group=>{
   const card=document.createElement("section");card.className="village-stat-card";card.id="stats-"+group.id;
   const head=document.createElement("div");head.className="village-stat-card-header";
