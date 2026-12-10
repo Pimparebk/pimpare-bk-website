@@ -299,7 +299,7 @@ function renderVillageStatistics(){
  const women=toNumber(siteContent.villageStats?.women);
  const knownSum=(men??0)+(women??0);
  const total=totalInput??(knownSum||0);
- const remainder=Math.max(0,total-knownSum);
+ const remainder=(men!==null||women!==null)?Math.max(0,total-knownSum):0;
  const denominator=Math.max(total,knownSum,1);
  const segments=[
   {label:"पुरुष",value:men??0,color:"#082b55"},
