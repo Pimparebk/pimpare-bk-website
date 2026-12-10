@@ -505,6 +505,139 @@ async function loadPublishedWorks(){
  });
 }
 
+
+let editingDevelopmentWorkId=null;
+function resetDevelopmentWorkForm(){
+ const form=$("development-work-form");if(!form)return;
+ form.reset();$("development-work-id").value="";editingDevelopmentWorkId=null;
+ $("development-work-published").checked=true;
+ $("development-work-submit").textContent="विकासकाम जतन करा";
+ $("development-work-status-message").textContent="";
+}
+async function loadAdminDevelopmentWorks(){
+ const list=$("admin-development-works-list");if(!list||!isAdmin)return;
+ const {data,error}=await supabaseClient.from("development_works")
+  .select("id,title,description,amount,status,image_path,published,created_at")
+  .order("created_at",{ascending:false}).limit(100);
+ list.replaceChildren();
+ if(error){list.textContent="विकासकामे लोड झाली नाहीत: "+error.message;return;}
+ if(!data?.length){list.textContent="अद्याप विकासकामांची नोंद नाही.";return;}
+ data.forEach(item=>{
+  const card=document.createElement("article");card.className="admin-record-card";
+  const title=document.createElement("h4");title.textContent=item.title||"विकासकाम";
+  const meta=document.createElement("p");meta.className="muted";
+  meta.textContent=(item.status||"स्थिती नाही")+" • "+(item.published?"प्रसिद्ध":"प्रसिद्ध नाही");
+  const desc=document.createElement("p");desc.textContent=item.description||"";
+  const actions=document.createElement("div");actions.className="admin-record-actions";
+  const edit=document.createElement("button");edit.type="button";edit.textContent="संपादित करा";
+  edit.addEventListener("click",()=>{
+   editingDevelopmentWorkId=item.id;$("development-work-id").value=item.id;
+   $("development-work-title").value=item.title||"";
+   $("development-work-description").value=item.description||"";
+   $("development-work-amount").value=item.amount??"";
+   $("development-work-status").value=item.status||"प्रस्तावित";
+   $("development-work-published").checked=!!item.published;
+   $("development-work-status-message").textContent="संपादनासाठी नोंद निवडली आहे. नवीन फोटो दिल्यास जुना फोटो बदलला जाईल.";
+   $("development-work-submit").textContent="बदल जतन करा";
+   $("development-work-form").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+  const del=document.createElement("button");del.type="button";del.className="secondary";del.textContent="हटवा";
+  del.addEventListener("click",async()=>{
+   if(!confirm("हे विकासकाम कायमचे हटवायचे आहे का?"))return;
+   const {error:deleteError}=await supabaseClient.from("development_works").delete().eq("id",item.id);
+   if(deleteError){$("development-work-status-message").textContent="हटवता आले नाही: "+deleteError.message;return;}
+   loadAdminDevelopmentWorks();loadPublishedWorks();renderHomeWorks();
+  });
+  actions.append(edit,del);card.append(title,meta,desc,actions);list.append(card);
+ });
+}
+$("development-work-form")?.addEventListener("submit",async event=>{
+ event.preventDefault();if(!isAdmin)return;
+ const message=$("development-work-status-message");message.textContent="जतन होत आहे...";
+ const payload={
+  title:$("development-work-title").value.trim(),
+  description:$("development-work-description").value.trim(),
+  amount:$("development-work-amount").value?Number($("development-work-amount").value):null,
+  status:$("development-work-status").value,
+  published:$("development-work-published").checked
+ };
+ if(!payload.title){message.textContent="कामाचे नाव भरा.";return;}
+ const imageFile=$("development-work-image").files[0];
+ if(imageFile){
+  const imageUrl=await uploadImage(imageFile,"development-works");
+  if(!imageUrl){message.textContent="फोटो अपलोड झाला नाही. Storage bucket व Policies तपासा.";return;}
+  payload.image_path=imageUrl;
+ }
+ const id=editingDevelopmentWorkId;
+ const query=id
+  ?supabaseClient.from("development_works").update(payload).eq("id",id)
+  :supabaseClient.from("development_works").insert(payload);
+ const {error}=await query;
+ if(error){message.textContent="विकासकाम जतन झाले नाही: "+error.message;return;}
+ resetDevelopmentWorkForm();message.textContent="विकासकाम यशस्वीरीत्या जतन झाले.";
+ loadAdminDevelopmentWorks();loadPublishedWorks();renderHomeWorks();
+});
+$("development-work-cancel")?.addEventListener("click",resetDevelopmentWorkForm);
+async function loadAdminComplaints(){
+ const list=$("admin-complaints-list");if(!list||!isAdmin)return;
+ const {data,error}=await supabaseClient.from("complaints")
+  .select("id,complainant_name,complainant_mobile,title,category,description,location,status,admin_reply,created_at")
+  .order("created_at",{ascending:false}).limit(100);
+ list.replaceChildren();
+ if(error){list.textContent="तक्रारी लोड झाल्या नाहीत: "+error.message;return;}
+ if(!data?.length){list.textContent="अद्याप कोणतीही तक्रार प्राप्त झालेली नाही.";return;}
+ data.forEach(item=>{
+  const card=document.createElement("article");card.className="admin-record-card";
+  const title=document.createElement("h4");title.textContent=item.title||"तक्रार";
+  const details=document.createElement("p");details.textContent=[item.complainant_name,item.complainant_mobile,item.category,item.location].filter(Boolean).join(" • ");
+  const desc=document.createElement("p");desc.textContent=item.description||"";
+  const date=document.createElement("small");date.className="muted";date.textContent=item.created_at?new Date(item.created_at).toLocaleString("mr-IN"):"";
+  const statusLabel=document.createElement("label");statusLabel.textContent="तक्रारीची स्थिती";
+  const status=document.createElement("select");
+  ["प्राप्त झाली","प्रक्रियेत","पूर्ण झाली","नामंजूर"].forEach(value=>{const option=document.createElement("option");option.value=value;option.textContent=value;status.append(option);});
+  status.value=item.status||"प्राप्त झाली";
+  const replyLabel=document.createElement("label");replyLabel.textContent="प्रशासनाचे उत्तर";
+  const reply=document.createElement("textarea");reply.rows=3;reply.maxLength=3000;reply.value=item.admin_reply||"";
+  const save=document.createElement("button");save.type="button";save.textContent="उत्तर व स्थिती जतन करा";
+  save.addEventListener("click",async()=>{
+   save.disabled=true;const {error:updateError}=await supabaseClient.from("complaints")
+    .update({status:status.value,admin_reply:reply.value.trim()}).eq("id",item.id);
+   save.disabled=false;save.textContent=updateError?"पुन्हा प्रयत्न करा":"जतन झाले";
+   if(updateError)console.error("Complaint update:",updateError.message);
+  });
+  card.append(title,details,desc,date,statusLabel,status,replyLabel,reply,save);list.append(card);
+ });
+}
+$("complaint-form")?.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const status=$("complaint-status");const button=event.submitter;
+ if(!supabaseClient){status.textContent="तक्रार सेवा सध्या उपलब्ध नाही.";return;}
+ button.disabled=true;status.textContent="तक्रार नोंदवत आहोत...";
+ let {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
+ if(!session){
+  const anon=await supabaseClient.auth.signInAnonymously();
+  if(anon.error){
+   button.disabled=false;
+   status.textContent="तक्रार नोंदणी सुरू करण्यासाठी Supabase मध्ये Anonymous Sign-Ins सुरू करणे आवश्यक आहे. प्रशासनाशी संपर्क साधा.";
+   console.error("Anonymous sign-in:",anon.error.message);return;
+  }
+  session=anon.data.session;
+ }
+ const payload={
+  user_id:session.user.id,
+  complainant_name:$("complainant-name").value.trim(),
+  complainant_mobile:$("complainant-mobile").value.trim(),
+  category:$("complaint-category").value,
+  title:$("complaint-title").value.trim(),
+  description:$("complaint-description").value.trim(),
+  location:$("complaint-location").value.trim()||null
+ };
+ const {data,error}=await supabaseClient.from("complaints").insert(payload).select("id").single();
+ button.disabled=false;
+ if(error){status.textContent="तक्रार नोंदवता आली नाही. कृपया पुन्हा प्रयत्न करा.";console.error("Complaint submit:",error.message);return;}
+ $("complaint-form").reset();
+ status.textContent="तुमची तक्रार नोंदवली आहे. संदर्भ क्रमांक: "+data.id.slice(0,8).toUpperCase();
+});
 async function renderHomeWorks(){
  const list=$("home-works-list");if(!list||!supabaseClient)return;
  const {data,error}=await supabaseClient.from("development_works").select("title,description,status,created_at").eq("published",true).order("created_at",{ascending:false}).limit(30);
@@ -569,7 +702,7 @@ $("login-form").addEventListener("submit",async e=>{
  const {data:profile,error:pe}=await supabaseClient.from("profiles").select("role").eq("id",data.user.id).single();
  if(pe||profile?.role!=="admin"){await supabaseClient.auth.signOut();statusEl.textContent="या खात्याला Admin परवानगी नाही.";return;}
  isAdmin=true;statusEl.textContent="एकमेव Admin लॉगिन यशस्वी.";
- $("admin-tools").hidden=false;fillEditor();loadNotices();
+ $("admin-tools").hidden=false;fillEditor();loadNotices();loadAdminDevelopmentWorks();loadAdminComplaints();
 });
 $("notice-form").addEventListener("submit",async e=>{
  e.preventDefault();if(!isAdmin)return;
