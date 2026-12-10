@@ -440,3 +440,83 @@ body.panel-open .float-actions{display:none}
  .float-actions{right:12px;bottom:12px}
 }
 .home-main .photo-slideshow img[hidden]{display:none}
+
+
+/* ===== Demo 2 प्रमाणे संपूर्ण वेबसाइटची एकसंध डिझाईन ===== */
+:root{--navy:#082b55;--navy2:#0d3f7a;--blue:#145aa3;--orange:#f28c28;--ink:#1c2a3a;--muted:#6a7a90;--line:#e3e9f1;--paper:#fff;--soft:#f4f7fb;--shadow:0 10px 30px rgba(8,43,85,.12)}
+body{background:#fff;color:var(--ink);font-family:'Mukta','Noto Sans Devanagari','Hind Vadodara',sans-serif}
+@keyframes demo-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+@keyframes demo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes demo-shimmer{0%{background-position:-300px 0}100%{background-position:300px 0}}
+@keyframes demo-grow{from{stroke-dasharray:0 100}}
+.topbar{background:#05203f}
+.site-header{background:#fff;border-bottom:1px solid #e3e9f1;box-shadow:none}
+.main-nav{background:#082b55}
+.panel-backdrop{background:rgba(3,20,42,.58);backdrop-filter:blur(5px)}
+.side-panel{background:#f4f7fb;border:1px solid #e3e9f1;border-radius:22px;box-shadow:0 22px 60px rgba(3,20,42,.32)}
+.panel-top{background:linear-gradient(135deg,#082b55,#0d3f7a);border:0;color:#fff;padding:20px 24px}
+.panel-top .heading-kicker{color:#ffd7a8}
+.panel-top h2{color:#fff;font-size:1.55rem;font-weight:800}
+.close-panel{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.close-panel:hover{background:#f28c28;color:#082b55}
+.panel-content{padding:24px}
+.panel-section{animation:demo-rise .55s ease both}
+.section-heading{padding:0 0 16px;border:0;margin-bottom:22px}
+.section-heading .heading-kicker{display:inline-flex;padding:3px 14px;border:1px solid #f28c28;border-radius:999px;background:#fff1de;color:#c46a0a}
+.section-heading h2{font-size:clamp(1.5rem,3vw,2.15rem);font-weight:800;color:#082b55;margin:8px 0 0}
+.section-heading:after{content:"";display:block;width:58px;height:4px;margin-top:12px;border-radius:4px;background:#f28c28}
+.notice{border:0;border-left:5px solid #f28c28;border-radius:15px;background:#fff;padding:18px 20px;box-shadow:0 8px 22px rgba(8,43,85,.08);animation:demo-rise .55s ease both}
+.notice h3{font-size:1.12rem;color:#082b55}
+.notice p{color:#53677f;line-height:1.75}
+.feature-card,.service-item,.contact-person-card,.village-identity-block,.history-culture-card,.admin-box,.admin-identity-editor,.admin-history-editor,.admin-contact-editor,.village-stat-card{border:0;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(8,43,85,.09);transition:transform .25s ease,box-shadow .25s ease}
+.feature-card:hover,.service-item:hover,.contact-person-card:hover,.history-culture-card:hover,.village-stat-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(8,43,85,.16)}
+.feature-art{border-radius:50%;width:64px;height:64px;flex-basis:64px}
+.service-item{padding:20px 22px;border-top:5px solid #f28c28}
+.contact-person-card{border-top:5px solid #f28c28}
+.contact-person-role{color:#c46a0a}
+.contact-person-card h3,.history-culture-card h3,.village-identity-copy h4{color:#082b55}
+.contact-person-phone{background:#fff1de;color:#a95708}
+.village-identity-block,.admin-identity-editor,.admin-history-editor,.admin-contact-editor{padding:22px;background:#fff;border-top:5px solid #f28c28}
+.village-identity-item{border:1px solid #e3e9f1;border-radius:13px;background:#f8fafc}
+.village-identity-number,.history-culture-number{border-radius:50%;background:#fff1de;color:#c46a0a}
+.history-culture-card{grid-template-columns:48px minmax(0,1fr);padding:22px}
+.history-culture-number{width:44px;height:44px}
+.history-old-photos img{border:0;border-radius:14px;box-shadow:0 8px 20px rgba(8,43,85,.12);transition:transform .25s}
+.history-old-photos img:hover{transform:scale(1.025)}
+.village-stats-grid{gap:18px}
+.village-stat-card{padding:22px;border-top:5px solid #f28c28;animation:demo-rise .6s ease both}
+.village-stat-card-header{display:flex;align-items:center;gap:13px;margin-bottom:16px}
+.village-stat-icon{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff1de;color:#c46a0a;font-size:1.45rem}
+.village-stat-card-header h3{margin:0;color:#082b55;font-size:1.16rem;font-weight:800}
+.village-stat-card-header p{margin:3px 0 0;color:#6a7a90;font-size:.85rem}
+.village-stat-item{border-radius:10px;background:#f4f7fb;padding:10px 12px}
+.village-stat-item strong{color:#082b55}
+.admin-box{padding:24px;border-top:5px solid #f28c28}
+#admin-tools{margin-top:22px}
+#admin-tools hr{border-top:1px solid #e3e9f1}
+#admin-tools h3{color:#082b55;font-weight:800}
+label{color:#082b55}
+input,textarea{border:1px solid #d5dfeb;border-radius:11px;background:#fff}
+input:focus,textarea:focus{outline:3px solid #f9d6ad;border-color:#f28c28}
+button{border-radius:11px;background:#f28c28;color:#082b55;transition:transform .2s,background .2s,box-shadow .2s}
+button:hover{background:#ffb15c;transform:translateY(-2px);box-shadow:0 7px 16px rgba(8,43,85,.12)}
+button.secondary{background:#e8eef6;color:#082b55}
+#site-content-form{gap:14px}
+#site-content-form label{color:#082b55}
+#site-content-form input,#site-content-form textarea{border-radius:10px}
+.upload-grid{background:#f4f7fb;border:1px solid #e3e9f1;border-radius:14px}
+.notice-actions button{background:#082b55;color:#fff}
+.notice-actions button.secondary{background:#e8eef6;color:#082b55}
+.panel-section .muted,.panel-section p{line-height:1.7}
+.float-whatsapp{animation:demo-float 3s ease-in-out infinite}
+@media(max-width:700px){
+ .side-panel{width:calc(100vw - 20px);max-height:88vh;border-radius:18px}
+ .panel-top{padding:16px 18px}
+ .panel-content{padding:17px}
+ .history-culture-card{grid-template-columns:38px minmax(0,1fr);padding:15px}
+ .village-stat-card{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ .panel-section,.notice,.village-stat-card,.float-whatsapp{animation:none!important}
+ .feature-card,.service-item,.contact-person-card,.history-culture-card,.village-stat-card{transition:none!important}
+}
