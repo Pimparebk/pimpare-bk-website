@@ -1024,3 +1024,38 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .main-nav .nav-dropdown-menu{z-index:100;position:absolute}
  .main-nav>a.nav-admin{margin:4px 5px;padding:4px 10px}
 }
+
+
+/* नागरिक तक्रार नोंदणी */
+.citizen-complaint-card{margin-top:26px;padding:clamp(18px,3vw,28px);border:1px solid #dfe8f3;border-radius:20px;background:linear-gradient(145deg,#fff,#f5f9ff);box-shadow:0 12px 30px rgba(8,43,85,.09)}
+.citizen-complaint-card h3{margin:0 0 8px;color:#082b55;font-size:1.4rem}
+.citizen-complaint-card>p{color:#52657a;line-height:1.7}
+.complaint-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.complaint-form-grid label,.admin-data-manager label{display:flex;flex-direction:column;gap:6px;font-weight:600;color:#173b63;min-width:0}
+.complaint-form-grid input,.complaint-form-grid textarea,.complaint-form-grid select,
+.admin-data-manager input,.admin-data-manager textarea,.admin-data-manager select{
+ width:100%;min-width:0;box-sizing:border-box;padding:11px 12px;
+ border:1px solid #cfdae8;border-radius:10px;background:#fff;color:#20364e;font:inherit
+}
+.complaint-wide{grid-column:1/-1}
+.citizen-complaint-card form>button{margin-top:16px;background:#f28c28;color:#082b55;border-color:#f28c28;font-weight:800}
+.complaint-privacy-note{margin:10px 0 0;font-size:.84rem;color:#65778b}
+.admin-data-manager{margin:22px 0;padding:20px;border:1px solid #e1e9f3;border-radius:16px;background:#f8fbff}
+.admin-data-manager h3{margin:0 0 8px;color:#082b55}
+.admin-data-manager form{display:grid;gap:13px}
+.admin-inline-check{display:flex!important;flex-direction:row!important;align-items:center;gap:9px!important}
+.admin-inline-check input{width:18px;height:18px}
+.admin-form-actions,.admin-record-actions{display:flex;flex-wrap:wrap;gap:9px}
+.admin-record-list{display:grid;gap:12px;margin-top:16px}
+.admin-record-card{display:grid;gap:8px;padding:15px;border:1px solid #e1e8f1;border-radius:13px;background:#fff;min-width:0}
+.admin-record-card h4,.admin-record-card p{margin:0;overflow-wrap:anywhere}
+.admin-record-card label{margin-top:5px}
+.admin-record-card textarea,.admin-record-card select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #d2deeb;border-radius:9px;font:inherit}
+.admin-record-card button{justify-self:start}
+@media(max-width:700px){
+ .complaint-form-grid{grid-template-columns:1fr;gap:11px}
+ .complaint-wide{grid-column:auto}
+ .citizen-complaint-card{padding:17px 13px;border-radius:16px}
+ .admin-data-manager{padding:15px 12px}
+ .admin-form-actions button{flex:1 1 100%}
+}
