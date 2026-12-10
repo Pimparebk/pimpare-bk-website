@@ -309,7 +309,7 @@ function renderVillageStatistics(){
   svg.append(make("line",{x1:left,y1:y,x2:780-right,y2:y,stroke:tick===0?"#718096":"#e5ebf2","stroke-width":tick===0?2:1}));
   svg.append(make("text",{x:left-12,y:y+5,"text-anchor":"end",fill:"#526174","font-size":14},(step*tick).toLocaleString("mr-IN")));
  }
- const colors=["#ef4444","#fb923c","#fbbf24","#22c55e","#84cc16","#14b8a6"];
+ const colors=["#082b55","#f28c28","#4f8fd6","#c46a0a","#1559a4","#7fa8d8"];
  const slot=plotWidth/villageStatGroups.length,barWidth=Math.min(58,slot*.54);
  villageStatGroups.forEach((group,index)=>{
   const value=values[index],height=(value/axisMax)*plotHeight;
@@ -537,3 +537,4 @@ $("site-content-form").addEventListener("submit",saveSiteContent);
 $("logout").addEventListener("click",async()=>{
  if(supabaseClient)await supabaseClient.auth.signOut();isAdmin=false;$("admin-tools").hidden=true;statusEl.textContent="लॉगआउट झाले.";loadNotices();
 });
+

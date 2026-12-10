@@ -8,7 +8,7 @@
   <title>ग्रामपंचायत पिंपरे बुद्रुक</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Vadodara:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Hind+Vadodara:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="app.js"></script>
@@ -31,7 +31,8 @@
         <p class="brand-tagline">माझे गाव • माझा अभिमान • माझी जबाबदारी</p>
       </div>
     </div>
-    <nav class="main-nav" aria-label="मुख्य मेनू">
+  </header>
+  <nav class="main-nav" aria-label="मुख्य मेनू">
       <a class="active" href="#home" data-home>⌂ <span>मुख्यपृष्ठ</span></a>
       <div class="nav-dropdown" id="village-info-dropdown">
         <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="village-info-menu">▦ <span>गावाची माहिती</span><span class="dropdown-caret" aria-hidden="true">⌄</span></button>
@@ -51,13 +52,18 @@
           <a href="#contact-staff" data-panel="contact-staff">पदाधिकारी व कर्मचारी</a>
         </div>
       </div>
-      <a href="#admin" data-panel="admin" data-side="left">♙ <span>Admin</span></a>
-    </nav>
-  </header>
+      <a class="nav-admin" href="#admin" data-panel="admin" data-side="left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> <span>Admin</span></a>
+  </nav>
 
   <main class="home-main">
     <section class="photo-slideshow-section" aria-label="गावाची छायाचित्रे">
-          <div class="slideshow-heading"><span class="heading-kicker">आपले गाव • आपली ओळख</span><h2>पिंपरे बुद्रुकची छायाचित्रे</h2></div>
+          <div class="slideshow-heading"><span class="heading-kicker">आपले गाव • आपली ओळख</span><h2>पिंपरे बुद्रुकची छायाचित्रे</h2>
+            <div class="hero-actions">
+              <button class="hero-btn hero-btn-main" type="button" data-open-panel="notices">सूचना पहा</button>
+              <button class="hero-btn" type="button" data-open-panel="services">नागरिक सेवा</button>
+              <button class="hero-btn" type="button" data-open-panel="contact-body">संपर्क करा</button>
+            </div>
+          </div>
           <div class="photo-slideshow" id="photo-slideshow">
             <div class="slideshow-empty">गावाची छायाचित्रे लवकरच येथे पाहायला मिळतील.</div>
             <img id="slideshow-image" alt="पिंपरे बुद्रुक गावाचे छायाचित्र" hidden>
@@ -74,7 +80,7 @@
           <div class="home-notice-window" aria-live="polite"><div id="home-notice-list" class="home-notice-track"><p class="home-notice-empty">सध्या नवीन सूचना नाहीत.</p></div></div>
         </section>
         <section class="fact-card works-home-card" aria-label="विकासकामे"><div class="home-card-heading"><span class="home-card-icon">⚒</span><div><strong>विकासकामे</strong><small>गावाच्या प्रगतीची माहिती</small></div></div><div class="home-feed-window"><div id="home-works-list" class="home-feed-track"><p class="home-feed-empty">विकासकामांची माहिती लवकरच येथे दिसेल.</p></div></div><button class="home-card-link" type="button" data-open-panel="works">सर्व विकासकामे पहा →</button></section>
-        <section class="fact-card contact-home-card" aria-label="संपर्क माहिती"><div class="home-card-heading"><span class="home-card-icon">☎</span><div><strong>संपर्क माहिती</strong><small>ग्रामपंचायत कार्यालयाशी संपर्क</small></div></div><div class="home-feed-window"><div id="home-contact-list" class="home-feed-track contact-feed-track"><p class="home-feed-empty">संपर्क माहिती लोड होत आहे...</p></div></div><button class="home-card-link" type="button" data-open-panel="contact">संपर्क विभाग पहा →</button></section>
+        <section class="fact-card contact-home-card" aria-label="संपर्क माहिती"><div class="home-card-heading"><span class="home-card-icon">☎</span><div><strong>संपर्क माहिती</strong><small>ग्रामपंचायत कार्यालयाशी संपर्क</small></div></div><div class="home-feed-window"><div id="home-contact-list" class="home-feed-track contact-feed-track"><p class="home-feed-empty">संपर्क माहिती लोड होत आहे...</p></div></div><button class="home-card-link" type="button" data-open-panel="contact-body">संपर्क विभाग पहा →</button></section>
       </div>
     </section>
 
@@ -96,7 +102,22 @@
         </div>
       </div>
     </section>
+
+    <section class="facilities-map" id="facilities-map" aria-labelledby="facilities-map-title">
+      <span class="heading-kicker">गावाचा नकाशा</span>
+      <h2 id="facilities-map-title">गावातील तत्काळ सुविधा</h2>
+      <!-- नकाशाचा फोटो लावण्यासाठी: खालील facilities-map-empty ची ओळ काढून तेथे
+           <a href="map.jpg" target="_blank" rel="noopener"><img src="map.jpg" alt="गावातील तत्काळ सुविधांचा नकाशा"></a> लिहा -->
+      <div class="facilities-map-frame">
+        <div class="facilities-map-empty"><strong>गावाच्या नकाशाचा फोटो येथे लावला जाईल</strong><small>सुचवलेला आकार: १६०० × ७०० px (आडवा फोटो)</small></div>
+      </div>
+    </section>
   </main>
+
+  <div class="float-actions">
+    <a class="float-whatsapp" href="https://wa.me/919270143003" target="_blank" rel="noopener" aria-label="WhatsApp वर संपर्क करा"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z"/></svg></a>
+    <button class="float-top" id="float-top" type="button" aria-label="वर जा"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+  </div>
 
   <div class="panel-backdrop" id="panel-backdrop" hidden></div>
   <aside class="side-panel" id="side-panel" aria-hidden="true" aria-labelledby="panel-title">
@@ -260,5 +281,12 @@
   <footer class="site-footer">
     <div class="footer-inner"><div><strong>ग्रामपंचायत पिंपरे बुद्रुक</strong><p>ता. खंडाळा, जि. सातारा, महाराष्ट्र</p></div><p>© <span id="year"></span> ग्रामपंचायत पिंपरे बुद्रुक. सर्व हक्क राखीव.</p></div>
   </footer>
+  <script>
+    /* वर जा बटण: थोडे स्क्रोल केल्यावर दिसते */
+    (function(){var t=document.getElementById("float-top");if(!t)return;
+      function f(){t.classList.toggle("show",window.scrollY>400)}
+      window.addEventListener("scroll",f,{passive:true});f();
+      t.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});})();
+  </script>
 </body>
 </html>
