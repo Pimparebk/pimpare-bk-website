@@ -171,6 +171,29 @@
           <article class="service-item"><strong>नमुने व दाखले</strong><p>आवश्यक कागदपत्रे आणि अर्ज प्रक्रियेची माहिती कार्यालयातून मिळवा.</p></article>
           <article class="service-item"><strong>कर व पाणीपट्टी</strong><p>ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.</p></article>
         </div>
+        <section class="citizen-complaint-card" aria-labelledby="complaint-heading">
+          <h3 id="complaint-heading">नागरिक तक्रार नोंदणी</h3>
+          <p>गावातील समस्या किंवा तक्रार ग्रामपंचायतीपर्यंत पोहोचवण्यासाठी खालील माहिती भरा.</p>
+          <form id="complaint-form">
+            <div class="complaint-form-grid">
+              <label>तक्रारदाराचे पूर्ण नाव <input id="complainant-name" maxlength="100" autocomplete="name" required></label>
+              <label>मोबाईल क्रमांक <input id="complainant-mobile" type="tel" inputmode="numeric" pattern="[0-9+() -]{10,16}" maxlength="16" autocomplete="tel" required></label>
+              <label>तक्रारीचा प्रकार
+                <select id="complaint-category" required>
+                  <option value="">प्रकार निवडा</option>
+                  <option>पाणीपुरवठा</option><option>रस्ते</option><option>स्वच्छता</option>
+                  <option>पथदिवे</option><option>नाली / गटार</option><option>इतर</option>
+                </select>
+              </label>
+              <label>तक्रारीचे शीर्षक <input id="complaint-title" maxlength="160" required></label>
+              <label class="complaint-wide">तक्रारीचा तपशील <textarea id="complaint-description" rows="4" maxlength="3000" required></textarea></label>
+              <label class="complaint-wide">समस्या असलेले ठिकाण / परिसर <input id="complaint-location" maxlength="240"></label>
+            </div>
+            <button type="submit">तक्रार नोंदवा</button>
+            <p id="complaint-status" class="small" aria-live="polite"></p>
+          </form>
+          <p class="complaint-privacy-note">तुमचे नाव व मोबाईल क्रमांक तक्रारीच्या पाठपुराव्यासाठी ग्रामपंचायत प्रशासनाला दिसतील.</p>
+        </section>
       </section>
 
       <section class="panel-section" id="contact-body">
@@ -199,6 +222,38 @@
               <label>माहिती <textarea id="notice-body" rows="4" required></textarea></label>
               <button type="submit">सूचना जतन करा</button>
             </form>
+
+            <section class="admin-data-manager">
+              <h3>विकासकामे व्यवस्थापन</h3>
+              <p class="muted">येथून विकासकामे जोडा, संपादित करा, प्रसिद्ध करा किंवा हटवा.</p>
+              <form id="development-work-form">
+                <input id="development-work-id" type="hidden">
+                <label>कामाचे नाव <input id="development-work-title" maxlength="180" required></label>
+                <label>कामाचे वर्णन <textarea id="development-work-description" rows="3" maxlength="4000"></textarea></label>
+                <div class="complaint-form-grid">
+                  <label>मंजूर / खर्च रक्कम (₹) <input id="development-work-amount" type="number" min="0" step="0.01"></label>
+                  <label>कामाची स्थिती
+                    <select id="development-work-status">
+                      <option>प्रस्तावित</option><option>मंजूर</option><option>काम सुरू</option><option>पूर्ण</option>
+                    </select>
+                  </label>
+                </div>
+                <label>कामाचा फोटो <input id="development-work-image" type="file" accept="image/*"></label>
+                <label class="admin-inline-check"><input id="development-work-published" type="checkbox" checked> नागरिकांना वेबसाइटवर प्रसिद्ध करा</label>
+                <div class="admin-form-actions">
+                  <button type="submit" id="development-work-submit">विकासकाम जतन करा</button>
+                  <button type="button" id="development-work-cancel" class="secondary">नवीन नोंद</button>
+                </div>
+                <p id="development-work-status-message" class="small" aria-live="polite"></p>
+              </form>
+              <div id="admin-development-works-list" class="admin-record-list"></div>
+            </section>
+            <hr>
+            <section class="admin-data-manager">
+              <h3>नागरिकांच्या तक्रारी</h3>
+              <p class="muted">नागरिकांनी नोंदवलेल्या तक्रारी, स्थिती आणि प्रशासनाचे उत्तर येथे व्यवस्थापित करा.</p>
+              <div id="admin-complaints-list" class="admin-record-list"></div>
+            </section>
             <hr>
             <h3>संपूर्ण वेबसाइट संपादित करा</h3>
             <p class="muted">खालील माहिती बदलल्यावर ती नागरिकांना वेबसाइटवर दिसेल.</p>
