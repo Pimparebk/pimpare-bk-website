@@ -110,6 +110,7 @@ function closePanel() {
   if (!panel || !backdrop) return;
   panel.classList.remove("open");
   panel.setAttribute("aria-hidden", "true");
+  $("show-village-details")?.setAttribute("aria-expanded","false");
   backdrop.classList.remove("visible");
   document.body.classList.remove("panel-open");
   document.querySelectorAll(".main-nav a").forEach(link => link.classList.remove("active"));
@@ -163,6 +164,7 @@ document.addEventListener("click", event => {
   }
 });
 closePanelButton?.addEventListener("click", closePanel);
+$("float-top")?.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
 backdrop?.addEventListener("click", closePanel);
 document.addEventListener("keydown", event => {
   if (event.key === "Escape" && panel?.classList.contains("open")) closePanel();
@@ -171,7 +173,7 @@ document.addEventListener("keydown", event => {
 function configured(){return SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("PASTE_")&&!SUPABASE_ANON_KEY.includes("PASTE_")&&window.supabase;}
 if(configured()){
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
- loadSiteContent();loadNotices();renderHomeWorks();
+ loadSiteContent();loadNotices();renderHomeWorks();loadPublishedWorks();
 }else{
  noticeList.innerHTML='<p class="muted">सूचना लवकरच येथे प्रसिद्ध होतील.</p>';
  statusEl.textContent="Supabase Project URL आणि anon key सेट केल्यावर Admin सुविधा सुरू होईल.";
@@ -183,7 +185,7 @@ function applyContent(c){
  const text=(selector,value)=>{const el=document.querySelector(selector);if(el&&value!==undefined)el.textContent=value;};
  text(".brand-copy h1",siteContent.siteTitle);text(".brand-tagline",siteContent.tagline);
  text(".hero-content h2",siteContent.siteTitle.replace("ग्रामपंचायत","").trim());
- text(".hero-content p",siteContent.heroText);text(".about-lead",siteContent.about);
+ text(".hero-description",siteContent.heroText);text(".about-lead",siteContent.about);
  text("#about .location-strip small",siteContent.address);
  renderVillageIdentity();
  renderHistoryCulture();
@@ -349,6 +351,7 @@ function renderVillageStatistics(){
 function showVillageDetails(groupId){
  const grid=$("village-stats-grid");if(!grid)return;
  grid.hidden=false;
+ $("show-village-details")?.setAttribute("aria-expanded","true");
  openPanel("village-statistics-panel","center");
  requestAnimationFrame(()=>{const target=groupId?$("stats-"+groupId):grid;target?.scrollIntoView({behavior:"smooth",block:"start"});});
 }
@@ -466,6 +469,42 @@ function renderHomeContact(){
  entries.forEach(([label,value])=>{const row=document.createElement("div");row.className="home-contact-entry";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;row.append(strong,span);list.append(row);});
  if(entries.length>1){[...list.children].forEach(node=>list.append(node.cloneNode(true)));list.classList.add("is-animated");list.style.setProperty("--feed-duration",Math.max(12,entries.length*3)+"s");}
 }
+
+async function loadPublishedWorks(){
+ const list=$("published-works-list");if(!list||!supabaseClient)return;
+ const {data,error}=await supabaseClient.from("development_works")
+  .select("title,description,amount,status,image_path,created_at")
+  .eq("published",true).order("created_at",{ascending:false}).limit(50);
+ list.replaceChildren();
+ if(error){
+  const p=document.createElement("p");p.className="muted";
+  p.textContent="विकासकामांची माहिती सध्या उपलब्ध नाही.";
+  list.append(p);console.error("Published development works:",error.message);return;
+ }
+ if(!data?.length){
+  const p=document.createElement("p");p.className="muted";
+  p.textContent="सध्या प्रकाशित विकासकामे उपलब्ध नाहीत.";
+  list.append(p);return;
+ }
+ data.forEach(item=>{
+  const card=document.createElement("article");card.className="published-work-card";
+  if(item.image_path){
+   const image=document.createElement("img");image.src=item.image_path;
+   image.alt=item.title||"विकासकामाचे छायाचित्र";image.loading="lazy";card.append(image);
+  }
+  const body=document.createElement("div");body.className="published-work-content";
+  const title=document.createElement("h4");title.textContent=item.title||"विकासकाम";
+  const description=document.createElement("p");description.textContent=item.description||"";
+  const meta=document.createElement("div");meta.className="published-work-meta";
+  const status=document.createElement("span");status.textContent=item.status||"माहिती उपलब्ध";
+  meta.append(status);
+  if(item.amount!==null&&item.amount!==undefined&&String(item.amount).trim()!==""){
+   const amount=document.createElement("strong");amount.textContent="रक्कम: ₹"+Number(item.amount).toLocaleString("en-IN");meta.append(amount);
+  }
+  body.append(title,description,meta);card.append(body);list.append(card);
+ });
+}
+
 async function renderHomeWorks(){
  const list=$("home-works-list");if(!list||!supabaseClient)return;
  const {data,error}=await supabaseClient.from("development_works").select("title,description,status,created_at").eq("published",true).order("created_at",{ascending:false}).limit(30);
