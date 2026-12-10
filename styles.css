@@ -1000,3 +1000,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     gap:5px;
   }
 }
+
+
+/* सर्व विभागांतील अतिरिक्त दुरुस्त्या */
+.hero-description{max-width:580px;margin:14px 0 0;color:#eaf2fc;font-size:clamp(1rem,1.5vw,1.18rem);line-height:1.8}
+.published-works-section{margin-top:28px;padding:22px;border:1px solid #e2eaf4;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(8,43,85,.07)}
+.published-works-title{margin:0 0 16px;color:#082b55;font-size:1.25rem}
+.published-works-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.published-work-card{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;min-width:0;padding:13px;border:1px solid #e7edf5;border-radius:14px;background:#f9fbfe;transition:transform .22s ease,box-shadow .22s ease}
+.published-work-card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(8,43,85,.1)}
+.published-work-card>img{width:120px;height:110px;object-fit:cover;border-radius:10px;background:#e8eef6}
+.published-work-content{min-width:0}
+.published-work-content h4{margin:2px 0 7px;color:#082b55;font-size:1.05rem}
+.published-work-content p{margin:0 0 10px;color:#52657a;overflow-wrap:anywhere}
+.published-work-meta{display:flex;flex-wrap:wrap;gap:8px 14px;color:#9a570f;font-size:.88rem}
+@media(max-width:700px){
+ .published-works-section{padding:16px 12px;margin-top:20px}
+ .published-works-list{grid-template-columns:1fr;gap:11px}
+ .published-work-card{grid-template-columns:92px minmax(0,1fr);gap:11px;padding:10px}
+ .published-work-card>img{width:92px;height:96px}
+ .hero-description{font-size:.98rem;line-height:1.65}
+ .main-nav{height:auto;min-height:58px;flex-wrap:wrap;justify-content:center;overflow:visible;padding:5px 8px;row-gap:2px}
+ .main-nav .nav-dropdown-menu{z-index:100;position:absolute}
+ .main-nav>a.nav-admin{margin:4px 5px;padding:4px 10px}
+}
