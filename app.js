@@ -372,7 +372,7 @@ function renderSlideshow(urls){
  if(!slides.length){img.hidden=true;if(empty)empty.hidden=false;return;}
  if(empty)empty.hidden=true;
  slideshowIndex=Math.min(slideshowIndex,slides.length-1);
- const show=(index)=>{slideshowIndex=(index+slides.length)%slides.length;img.src=slides[slideshowIndex];img.hidden=false;[...dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===slideshowIndex));};
+ const show=(index)=>{slideshowIndex=(index+slides.length)%slides.length;img.classList.remove("slide-enter");img.src=slides[slideshowIndex];img.hidden=false;void img.offsetWidth;img.classList.add("slide-enter");[...dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===slideshowIndex));};
  slides.forEach((_,i)=>{const dot=document.createElement("button");dot.type="button";dot.className="slide-dot";dot.setAttribute("aria-label","फोटो "+(i+1));dot.addEventListener("click",()=>show(i));dots.append(dot);});
  $("slide-prev").onclick=()=>show(slideshowIndex-1);$("slide-next").onclick=()=>show(slideshowIndex+1);show(slideshowIndex);
  if(slides.length>1)slideshowTimer=setInterval(()=>show(slideshowIndex+1),5000);
