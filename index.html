@@ -220,6 +220,7 @@
               <button type="button" role="tab" class="admin-tab" data-admin-tab="content">वेबसाईट मजकूर</button>
               <button type="button" role="tab" class="admin-tab" data-admin-tab="stats">आकडेवारी</button>
               <button type="button" role="tab" class="admin-tab" data-admin-tab="photos">फोटो</button>
+              <button type="button" role="tab" class="admin-tab" data-admin-tab="menu">मेनू व्यवस्थापन</button>
               <button id="logout" class="admin-logout" type="button">लॉगआउट</button>
             </div>
             <p id="content-status" class="small admin-save-status" aria-live="polite"></p>
@@ -288,11 +289,6 @@
                 </div>
               </section>
               <label>पत्ता <input id="edit-address"></label>
-              <label>सूचना टॅबचे नाव <input id="edit-tab-notices"></label>
-              <label>गाव माहिती टॅबचे नाव <input id="edit-tab-about"></label>
-              <label>विकासकामे टॅबचे नाव <input id="edit-tab-works"></label>
-              <label>नागरिक सेवा टॅबचे नाव <input id="edit-tab-services"></label>
-              <label>संपर्क टॅबचे नाव <input id="edit-tab-contact"></label>
               <label>विकासकामे – पाणीपुरवठा शीर्षक <input id="edit-work-water-title"></label>
               <label>विकासकामे – पाणीपुरवठा माहिती <textarea id="edit-work-water-text" rows="2"></textarea></label>
               <label>विकासकामे – रस्ते शीर्षक <input id="edit-work-road-title"></label>
@@ -346,10 +342,32 @@
               <div id="history-photos-manager" class="photo-manager"></div></section>
             <div class="admin-form-actions"><button type="submit">फोटो जतन करा</button></div>
             </div>
-            </form>
-          </div>
-        </div>
-      </section>
+            
+            <section class="admin-pane admin-menu-pane" data-admin-pane="menu" hidden>
+              <div class="admin-data-manager">
+                <h3>मुख्य मेनू व्यवस्थापन</h3>
+                <p class="muted">येथील बदल फक्त वेबसाइटच्या वरच्या मुख्य मेनूवर लागू होतील. गावाची माहिती, सूचना, फोटो, विकासकामे किंवा Supabase मधील नोंदी हटवल्या जाणार नाहीत. उपमेनू एका मुख्य मेनूखाली ठेवता येतील.</p>
+                <div id="menu-editor-list" class="menu-editor-list"></div>
+                <div class="menu-add-box">
+                  <h4>नवीन मेनू / उपमेनू जोडा</h4>
+                  <label>मेनूचे नाव <input id="menu-new-label" maxlength="60" placeholder="उदा. ग्रामसभा माहिती"></label>
+                  <label>कोणता विभाग उघडायचा?
+                    <select id="menu-new-panel"></select>
+                  </label>
+                  <label>कोणत्या मुख्य मेनूखाली?
+                    <select id="menu-new-parent"><option value="">मुख्य मेनू म्हणून जोडा</option></select>
+                  </label>
+                  <p class="muted">विभाग निवडल्यास मेनू दाबल्यावर तो विद्यमान वेबसाइट विभाग उघडेल. विभाग न निवडता मुख्य मेनू तयार केल्यास त्याखाली उपमेनू जोडता येतील.</p>
+                  <button type="button" id="menu-add-item">＋ मेनू जोडा</button>
+                </div>
+                <div class="admin-form-actions">
+                  <button type="button" id="menu-save-button">मेनू बदल जतन करा</button>
+                  <button type="button" id="menu-reset-button" class="secondary">मूळ मेनू पुन्हा लावा</button>
+                </div>
+                <p id="menu-save-status" class="small" aria-live="polite"></p>
+              </div>
+            </section>
+
     </div>
   </aside>
 
