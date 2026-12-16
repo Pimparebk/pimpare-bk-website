@@ -71,9 +71,11 @@ const defaults = {
   contactDirectory:{body:{},staff:{}},
   villageIdentity:{name:"",location:"",area:"",distances:"",transport:"",neighbors:"",wards:"",hamlets:""},
   historyCulture:{temples:"",fairs:"",places:"",inscriptions:"",oldPhotos:[]},
+  statsChartTitle:"२०११ च्या जनगणनेनुसार",
   villageStats:{}, logoUrl:"", heroUrl:"", aboutUrl:"", worksUrl:"", slideshowUrls:[]
 };
 const fields = {
+ "edit-stats-chart-title":"statsChartTitle",
  "edit-site-title":"siteTitle","edit-tagline":"tagline","edit-hero-text":"heroText",
  "edit-about":"about","edit-address":"address","edit-tab-about":"tabAbout",
  "edit-tab-notices":"tabNotices","edit-tab-works":"tabWorks","edit-tab-services":"tabServices",
@@ -300,7 +302,7 @@ function renderVillageStatistics(){
  const total=toNumber(siteContent.villageStats?.population)??0;
  const card=document.createElement("div");card.className="statistics-donut-card rise";
  const head=document.createElement("div");head.className="statistics-donut-heading";
- const heading=document.createElement("strong");heading.textContent="लोकसंख्या विभागणी";
+ const heading=document.createElement("strong");heading.textContent=siteContent.statsChartTitle||"२०११ च्या जनगणनेनुसार";
  const badge=document.createElement("span");badge.textContent="नमुना चार्ट";
  head.append(heading,badge);
  const body=document.createElement("div");body.className="statistics-donut-body";
