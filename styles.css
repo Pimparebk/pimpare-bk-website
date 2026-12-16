@@ -1088,3 +1088,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   .side-panel input,.side-panel select,.side-panel textarea{font-size:16px}
   .side-panel .complaint-form-grid,.side-panel .village-stats-grid{grid-template-columns:1fr!important}
 }
+
+/* टॅबमध्ये शीर्षक दोनदा दिसत होते; वरच्या पट्टीतील शीर्षक पुरेसे */
+.side-panel .panel-section:not(#admin) .section-heading h2{display:none}
+.side-panel .panel-section:not(#admin) .section-heading{margin-bottom:18px}
+.side-panel .panel-section:not(#admin) .section-heading::after{margin-top:12px}
+/* आकडेवारी: ओळींची अक्षरे मोठी */
+.side-panel .village-stat-card-header h3,.side-panel .village-stat-card-header strong{font-size:1.25rem}
+.side-panel .village-stat-item{min-height:54px;padding:10px 13px}
+.side-panel .village-stat-item span{font-size:1rem;line-height:1.4}
+.side-panel .village-stat-item strong{font-size:1.1rem}
+.side-panel .village-stat-card{padding:22px}
+@media(max-width:1000px){.side-panel .village-stats-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.side-panel .village-stat-list{grid-template-columns:1fr}.side-panel .village-stat-card{padding:16px}}
