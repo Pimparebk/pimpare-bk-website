@@ -1101,3 +1101,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .side-panel .village-stat-card{padding:22px}
 @media(max-width:1000px){.side-panel .village-stats-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.side-panel .village-stat-list{grid-template-columns:1fr}.side-panel .village-stat-card{padding:16px}}
+
+/* Admin: टॅब, जतन बटणे आणि फोटो व्यवस्थापन */
+.admin-tabbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #dbe5f0;position:sticky;top:0;background:#fff;z-index:3}
+.admin-tab{padding:10px 14px;border-radius:999px;border:1.5px solid #cfdae8;background:#fff;color:#173b63;font-weight:700;cursor:pointer}
+.admin-tab.active{background:#082b55;border-color:#082b55;color:#fff}
+.admin-logout{margin-left:auto;padding:10px 14px;border-radius:999px;border:1.5px solid #c0392b;background:#fff;color:#c0392b;font-weight:700;cursor:pointer}
+.admin-save-status{min-height:1.4em;margin:0 0 12px;font-weight:700;color:#0d5c2e;overflow-wrap:anywhere}
+.admin-pane[hidden],#login-box[hidden]{display:none!important}
+.admin-form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.admin-pane>form button[type=submit],.admin-form-actions button[type=submit]{background:#f28c28;border-color:#f28c28;color:#082b55;font-weight:800;padding:12px 22px;border-radius:12px}
+.admin-pane>form button[type=submit]:disabled,.admin-form-actions button[type=submit]:disabled{opacity:.55;cursor:wait}
+.admin-photo-block{margin:20px 0}
+.photo-manager{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;margin-top:10px}
+.photo-tile{position:relative;margin:0;border:1px solid #dbe5f0;border-radius:12px;overflow:hidden;background:#f4f7fb}
+.photo-tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.photo-tile figcaption{padding:4px 6px;font-size:.78rem;color:#173b63;min-height:1.3em}
+.photo-tile.is-new{outline:2px solid #f28c28}
+.photo-tile.is-removed img{opacity:.35}
+.photo-remove{position:absolute;top:6px;right:6px;width:32px;height:32px;padding:0;border-radius:50%;border:0;background:rgba(8,43,85,.85);color:#fff;font-size:1rem;cursor:pointer}
+@media(max-width:560px){.admin-tab{padding:9px 12px;font-size:.95rem}.admin-logout{margin-left:0}.photo-manager{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.admin-tabbar{position:static}}

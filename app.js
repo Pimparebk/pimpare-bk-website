@@ -177,7 +177,7 @@ if(configured()){
  loadSiteContent();loadNotices();renderHomeWorks();loadPublishedWorks();
 }else{
  noticeList.innerHTML='<p class="muted">सूचना लवकरच येथे प्रसिद्ध होतील.</p>';
- statusEl.textContent="Supabase Project URL आणि anon key सेट केल्यावर Admin सुविधा सुरू होईल.";
+ statusEl.textContent="";
  applyContent(defaults);
 }
 function applyContent(c){
@@ -433,25 +433,103 @@ async function saveSiteContent(event){
   next.contactDirectory[group][person.id]={name:name?.value.trim()||"",phone:phone?.value.trim()||""};
  }));
  villageStatGroups.forEach(group=>group.items.forEach(item=>{const input=$("village-stat-"+item.id);if(input)next.villageStats[item.id]=input.value.trim();}));
+ const failed=[];let uploadedCount=0;
+ const submitters=[...$("site-content-form").querySelectorAll('button[type="submit"]')];
+ submitters.forEach(x=>x.disabled=true);
+ try{
  for(const [input,key] of [["upload-logo","logoUrl"],["upload-hero","heroUrl"],["upload-about","aboutUrl"],["upload-works","worksUrl"]]){
-   const file=$(input).files[0];if(file){const url=await uploadImage(file,key);if(url)next[key]=url;else return;}
+   const file=$(input).files[0];if(file){const r=await uploadMany([file],key);if(r.urls[0]){next[key]=r.urls[0];uploadedCount++;}failed.push(...r.failed);}
  }
  const historyPhotoFiles=[...($("history-upload-photos")?.files||[])];
- if(historyPhotoFiles.length){
-  for(const file of historyPhotoFiles){const url=await uploadImage(file,"history-old-photos");if(!url)return;next.historyCulture.oldPhotos.push(url);}
- }
+ next.historyCulture.oldPhotos=next.historyCulture.oldPhotos.filter(u=>!removedPhotos.history.has(u));
+ if(historyPhotoFiles.length){const r=await uploadMany(historyPhotoFiles,"history-old-photos");next.historyCulture.oldPhotos.push(...r.urls);uploadedCount+=r.urls.length;failed.push(...r.failed);}
  const slideFiles=[...($("upload-slideshow")?.files||[])];
- if(slideFiles.length){const uploaded=[];for(const file of slideFiles){const url=await uploadImage(file,"slideshow");if(!url)return;uploaded.push(url);}next.slideshowUrls=[...(next.slideshowUrls||[]),...uploaded];}
+ next.slideshowUrls=(next.slideshowUrls||[]).filter(u=>!removedPhotos.slides.has(u));
+ if(slideFiles.length){const r=await uploadMany(slideFiles,"slideshow");next.slideshowUrls.push(...r.urls);uploadedCount+=r.urls.length;failed.push(...r.failed);}
+ $("content-status").textContent="माहिती जतन होत आहे...";
  const {error}=await supabaseClient.from("website_content").upsert({id:"main",content:next,updated_at:new Date().toISOString()});
  if(error){$("content-status").textContent="बदल जतन झाले नाहीत. SQL सेटअप तपासा: "+error.message;return;}
- siteContent=next;applyContent(next);$("content-status").textContent="वेबसाइटमधील सर्व बदल यशस्वीरीत्या जतन झाले.";
+ siteContent=next;applyContent(next);
+ let msg="बदल यशस्वीरीत्या जतन झाले."+(uploadedCount?" "+uploadedCount+" फोटो अपलोड झाले.":"");
+ if(failed.length)msg+=" हे फोटो अपलोड झाले नाहीत: "+failed.join(", ")+".";
+ $("content-status").textContent=msg;
  $("site-content-form").querySelectorAll('input[type="file"]').forEach(x=>x.value="");
+ removedPhotos.slides.clear();removedPhotos.history.clear();renderPhotoManagers();
+ }finally{submitters.forEach(x=>x.disabled=false);}
 }
+// ---- फोटो: लहान करणे, एकावेळी ३ अपलोड, पूर्वावलोकन व जुने फोटो काढणे ----
+const removedPhotos={slides:new Set(),history:new Set()};
+async function shrinkImage(file){
+ try{
+  if(!/^image\/(jpeg|webp|png)$/.test(file.type)||typeof createImageBitmap!=="function")return file;
+  if(file.type==="image/png"&&file.size<1.5*1024*1024)return file;
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
+  const max=1600,scale=Math.min(1,max/Math.max(bmp.width,bmp.height));
+  if(scale===1&&file.size<800*1024){bmp.close&&bmp.close();return file;}
+  const c=document.createElement("canvas");c.width=Math.round(bmp.width*scale);c.height=Math.round(bmp.height*scale);
+  c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();
+  const png=file.type==="image/png",type=png?"image/png":"image/jpeg";
+  const blob=await new Promise(r=>c.toBlob(r,type,0.85));
+  if(!blob||blob.size>=file.size)return file;
+  return new File([blob],file.name.replace(/\.[^.]+$/,"")+(png?".png":".jpg"),{type});
+ }catch(e){return file;}
+}
+async function uploadMany(files,key){
+ const urls=[],failed=[];let done=0,i=0;const total=files.length;
+ const worker=async()=>{
+  while(i<total){
+   const idx=i++,file=files[idx];
+   const small=await shrinkImage(file);
+   const url=await uploadImage(small,key);
+   if(url)urls[idx]=url;else failed.push(file.name);
+   done++;$("content-status").textContent="फोटो अपलोड होत आहेत: "+done+"/"+total;
+  }
+ };
+ await Promise.all(Array.from({length:Math.min(3,total)},worker));
+ return {urls:urls.filter(Boolean),failed};
+}
+function renderPhotoManager(boxId,inputId,existing,removed){
+ const box=$(boxId);if(!box)return;box.textContent="";
+ existing.forEach(url=>{
+  const f=document.createElement("figure");f.className="photo-tile"+(removed.has(url)?" is-removed":"");
+  const img=document.createElement("img");img.src=url;img.alt="";img.loading="lazy";
+  const b=document.createElement("button");b.type="button";b.className="photo-remove";b.textContent=removed.has(url)?"↺":"✕";
+  b.setAttribute("aria-label",removed.has(url)?"परत ठेवा":"फोटो काढा");
+  b.addEventListener("click",()=>{removed.has(url)?removed.delete(url):removed.add(url);renderPhotoManagers();});
+  const cap=document.createElement("figcaption");cap.textContent=removed.has(url)?"जतन केल्यावर काढला जाईल":"";
+  f.append(img,b,cap);box.append(f);
+ });
+ [...($(inputId)?.files||[])].forEach(file=>{
+  const f=document.createElement("figure");f.className="photo-tile is-new";
+  const img=document.createElement("img");img.src=URL.createObjectURL(file);img.alt="";
+  const cap=document.createElement("figcaption");cap.textContent="नवीन";
+  f.append(img,cap);box.append(f);
+ });
+ if(!box.children.length)box.innerHTML='<p class="muted">अजून फोटो नाहीत.</p>';
+}
+function renderPhotoManagers(){
+ renderPhotoManager("slideshow-manager","upload-slideshow",siteContent.slideshowUrls||[],removedPhotos.slides);
+ renderPhotoManager("history-photos-manager","history-upload-photos",siteContent.historyCulture?.oldPhotos||[],removedPhotos.history);
+}
+["upload-slideshow","history-upload-photos"].forEach(id=>$(id)?.addEventListener("change",renderPhotoManagers));
+// ---- Admin टॅब ----
+function showAdminTab(name){
+ document.querySelectorAll("[data-admin-tab]").forEach(b=>{const on=b.dataset.adminTab===name;b.classList.toggle("active",on);b.setAttribute("aria-selected",on);});
+ document.querySelectorAll("[data-admin-pane]").forEach(p=>{p.hidden=p.dataset.adminPane!==name;});
+ if(name==="photos")renderPhotoManagers();
+ const st=$("content-status");if(st)st.textContent="";
+}
+document.querySelectorAll("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>showAdminTab(b.dataset.adminTab)));
+new MutationObserver(()=>{
+ const logged=!$("admin-tools").hidden;
+ $("login-box").hidden=logged;
+ if(logged)showAdminTab("notices");
+}).observe($("admin-tools"),{attributes:true,attributeFilter:["hidden"]});
 async function uploadImage(file,key){
  if(!file.type.startsWith("image/")){$("content-status").textContent="कृपया image फाईल निवडा.";return null;}
  if(file.size>5*1024*1024){$("content-status").textContent="फोटो ५ MB पेक्षा लहान असावा.";return null;}
  const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
- const path=`${key}/${Date.now()}-${safe}`;
+ const path=`${key}/${Date.now()}-${Math.random().toString(36).slice(2,7)}-${safe}`;
  const {error}=await supabaseClient.storage.from(STORAGE_BUCKET).upload(path,file,{upsert:true,contentType:file.type});
  if(error){$("content-status").textContent="फोटो अपलोड झाला नाही. village photos bucket व Storage Policies तपासा.";console.error(error);return null;}
  return supabaseClient.storage.from(STORAGE_BUCKET).getPublicUrl(path).data.publicUrl;

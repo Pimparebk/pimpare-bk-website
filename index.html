@@ -203,14 +203,27 @@
       <section class="panel-section" id="admin">
         <div class="section-heading"><span class="heading-kicker">व्यवस्थापन विभाग</span><h2>Admin लॉगिन</h2></div>
         <div class="admin-box">
-          <p class="muted">प्रशासकांनी येथे लॉगिन करून सूचना प्रसिद्ध कराव्यात. गुप्त service-role key कधीही येथे टाकू नका.</p>
-          <form id="login-form">
+          <div id="login-box">
+          <p class="muted">फक्त अधिकृत प्रशासकांसाठी.</p>
+<form id="login-form">
             <label>ई-मेल <input id="email" type="email" autocomplete="username" required></label>
             <label>पासवर्ड <input id="password" type="password" autocomplete="current-password" required></label>
             <button type="submit">लॉगिन करा</button>
           </form>
+          </div>
           <p id="admin-status" class="small" aria-live="polite"></p>
           <div id="admin-tools" hidden>
+            <div class="admin-tabbar" role="tablist" aria-label="Admin विभाग">
+              <button type="button" role="tab" class="admin-tab active" data-admin-tab="notices">सूचना</button>
+              <button type="button" role="tab" class="admin-tab" data-admin-tab="works">विकासकामे</button>
+              <button type="button" role="tab" class="admin-tab" data-admin-tab="complaints">तक्रारी</button>
+              <button type="button" role="tab" class="admin-tab" data-admin-tab="content">वेबसाईट मजकूर</button>
+              <button type="button" role="tab" class="admin-tab" data-admin-tab="stats">आकडेवारी</button>
+              <button type="button" role="tab" class="admin-tab" data-admin-tab="photos">फोटो</button>
+              <button id="logout" class="admin-logout" type="button">लॉगआउट</button>
+            </div>
+            <p id="content-status" class="small admin-save-status" aria-live="polite"></p>
+            <div class="admin-pane" data-admin-pane="notices">
             <h3>नवीन सूचना प्रसिद्ध करा</h3>
             <form id="notice-form">
               <label>सूचनेचे शीर्षक <input id="notice-title" maxlength="160" required></label>
@@ -218,6 +231,8 @@
               <button type="submit">सूचना जतन करा</button>
             </form>
 
+            </div>
+            <div class="admin-pane" data-admin-pane="works" hidden>
             <section class="admin-data-manager">
               <h3>विकासकामे व्यवस्थापन</h3>
               <p class="muted">येथून विकासकामे जोडा, संपादित करा, प्रसिद्ध करा किंवा हटवा.</p>
@@ -243,16 +258,18 @@
               </form>
               <div id="admin-development-works-list" class="admin-record-list"></div>
             </section>
-            <hr>
+            </div>
+            <div class="admin-pane" data-admin-pane="complaints" hidden>
             <section class="admin-data-manager">
               <h3>नागरिकांच्या तक्रारी</h3>
               <p class="muted">नागरिकांनी नोंदवलेल्या तक्रारी, स्थिती आणि प्रशासनाचे उत्तर येथे व्यवस्थापित करा.</p>
               <div id="admin-complaints-list" class="admin-record-list"></div>
             </section>
-            <hr>
+            </div>
+<form id="site-content-form">
+            <div class="admin-pane" data-admin-pane="content" hidden>
             <h3>संपूर्ण वेबसाइट संपादित करा</h3>
             <p class="muted">खालील माहिती बदलल्यावर ती नागरिकांना वेबसाइटवर दिसेल.</p>
-            <form id="site-content-form">
               <label>मुख्यपृष्ठाचे शीर्षक <input id="edit-site-title" maxlength="120"></label>
               <label>मुख्यपृष्ठाचा घोषवाक्य <input id="edit-tagline" maxlength="180"></label>
               <label>मुख्य बॅनरचा मजकूर <textarea id="edit-hero-text" rows="2"></textarea></label>
@@ -301,14 +318,20 @@
                 <label>यात्रा / जत्रा <textarea id="history-edit-fairs" rows="3"></textarea></label>
                 <label>प्रेक्षणीय किंवा ऐतिहासिक स्थळे <textarea id="history-edit-places" rows="3"></textarea></label>
                 <label>शिलालेख किंवा ऐतिहासिक वस्तू <textarea id="history-edit-inscriptions" rows="3"></textarea></label>
-                <label>जुने फोटो (एकापेक्षा जास्त फोटो निवडू शकता) <input id="history-upload-photos" type="file" accept="image/*" multiple></label>
-                <p class="muted">जतन केल्यावर निवडलेले जुने फोटो या विभागात दिसतील.</p>
               </section>
+            <div class="admin-form-actions"><button type="submit">मजकूर जतन करा</button></div>
+            </div>
+            <div class="admin-pane" data-admin-pane="stats" hidden>
               <section class="admin-stats-editor">
               <h3>गावाची सांख्यिकी संपादित करा</h3>
               <p class="muted">खालील प्रत्येक मुद्द्यासमोर संख्या भरा. सरपंच, उपसरपंच व ग्रामसेवक यांच्यासाठी नाव लिहा. लोकसंख्या, पुरुष, स्त्रिया व कुटुंबांची संख्या जनगणना २०११ प्रमाणे भरा.</p>
               <div id="village-stats-editor" class="village-stats-editor"></div>
             </section>
+            <div class="admin-form-actions"><button type="submit">आकडेवारी जतन करा</button></div>
+            </div>
+            <div class="admin-pane" data-admin-pane="photos" hidden>
+            <h3>फोटो व्यवस्थापन</h3>
+            <p class="muted">फोटो निवडल्यावर आपोआप लहान (कमी MB) करून अपलोड होतात. जुने फोटो ✕ दाबून काढता येतात; बदल "फोटो जतन करा" दाबल्यावरच लागू होतात.</p>
             <div class="upload-grid">
                 <label>ग्रामपंचायत Logo / फोटो <input id="upload-logo" type="file" accept="image/*"></label>
                 <label>मुख्य बॅनर फोटो <input id="upload-hero" type="file" accept="image/*"></label>
@@ -316,10 +339,13 @@
                 <label>गाव माहिती फोटो <input id="upload-about" type="file" accept="image/*"></label>
                 <label>विकासकामे फोटो <input id="upload-works" type="file" accept="image/*"></label>
               </div>
-              <button type="submit">सर्व बदल जतन करा</button>
+            <section class="admin-photo-block"><h3>स्लाइड शो – सध्याचे फोटो</h3><div id="slideshow-manager" class="photo-manager"></div></section>
+            <section class="admin-photo-block"><h3>इतिहास व संस्कृती – जुने फोटो</h3>
+              <label>जुने फोटो (एकापेक्षा जास्त निवडा) <input id="history-upload-photos" type="file" accept="image/*" multiple></label>
+              <div id="history-photos-manager" class="photo-manager"></div></section>
+            <div class="admin-form-actions"><button type="submit">फोटो जतन करा</button></div>
+            </div>
             </form>
-            <p id="content-status" class="small" aria-live="polite"></p>
-            <button id="logout" class="secondary" type="button">लॉगआउट</button>
           </div>
         </div>
       </section>
