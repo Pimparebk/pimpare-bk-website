@@ -265,6 +265,15 @@ function renderMenuEditor(){
   if(item.panel==="home"||item.panel==="admin"){const o=document.createElement("option");o.value=item.panel;o.textContent=panelName(item.panel);select.append(o);}
   select.value=item.panel;select.addEventListener("change",()=>{item.panel=select.value;});
   destination.append(select);
+  if(item.parentId){
+   const moveLabel=document.createElement("label");moveLabel.textContent="कोणत्या मुख्य मेनूखाली?";
+   const moveSelect=document.createElement("select");
+   const rootOption=document.createElement("option");rootOption.value="";rootOption.textContent="मुख्य मेनू म्हणून वर आणा";moveSelect.append(rootOption);
+   roots.filter(g=>!g.panel&&g.id!==item.id).forEach(g=>{const o=document.createElement("option");o.value=g.id;o.textContent=g.label;moveSelect.append(o);});
+   moveSelect.value=item.parentId;
+   moveSelect.addEventListener("change",()=>{item.parentId=moveSelect.value;item.order=items.filter(x=>x.parentId===item.parentId&&x.id!==item.id).length;menuDraft=items;renderMenuEditor();});
+   moveLabel.append(moveSelect);row.append(moveLabel);
+  }
   const visibleLabel=document.createElement("label");visibleLabel.className="menu-visible-label";
   const visible=document.createElement("input");visible.type="checkbox";visible.checked=item.visible!==false;visible.disabled=item.id==="home"||item.id==="admin";visible.addEventListener("change",()=>{item.visible=visible.checked;});
   visibleLabel.append(visible,document.createTextNode(" वेबसाइटवर दाखवा"));
