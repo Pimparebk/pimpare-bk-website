@@ -1059,3 +1059,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .admin-data-manager{padding:15px 12px}
  .admin-form-actions button{flex:1 1 100%}
 }
+
+/* दुरुस्ती: Admin बटणाची खालची कडा आणि hero मधील placeholder मजकूराचा रंग */
+.main-nav>a.nav-admin{border-bottom-color:#f28c28!important}
+.home-main .photo-slideshow:not(.has-slides) .slideshow-empty{color:#d6e3f5}
