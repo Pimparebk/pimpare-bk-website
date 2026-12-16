@@ -1388,3 +1388,90 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
  .bunny-action,.bunny-head,.bunny-ears,.bunny-eye,.bunny-blink,.bunny-nose,.bunny-front-legs,.bunny-back-legs,.bunny-dig-paw,.bunny-shadow,.bunny-dust,.bunny-trail{animation:none}
  .bunny-blink,.bunny-dust{opacity:0}
 }
+
+
+/* ससा उजवीकडून डावीकडे मोठ्या उड्या मारत जाणे */
+.header-bunny{
+  right:0;
+  bottom:0;
+  width:176px;
+  height:122px;
+  opacity:0;
+  animation:bunny-big-journey 9.5s linear infinite;
+}
+.bunny-art{
+  transform:scaleX(-1);
+  transform-origin:center;
+}
+.bunny-action{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  animation:bunny-big-hop 1.05s cubic-bezier(.35,.05,.55,.95) infinite;
+}
+.bunny-head{animation:none}
+.bunny-ears{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  animation:bunny-big-ears 1.05s ease-in-out infinite;
+}
+.bunny-front-legs{
+  transform-box:fill-box;
+  transform-origin:50% 0;
+  animation:bunny-big-front-legs 1.05s ease-in-out infinite;
+}
+.bunny-back-legs{
+  transform-box:fill-box;
+  transform-origin:75% 30%;
+  animation:bunny-big-back-legs 1.05s ease-in-out infinite;
+}
+.bunny-dig-paw,.bunny-eye,.bunny-blink,.bunny-nose,.bunny-dust,.bunny-trail{
+  animation:none!important;
+}
+.bunny-blink,.bunny-dust,.bunny-trail{opacity:0}
+.bunny-shadow{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:bunny-big-shadow 1.05s ease-in-out infinite;
+}
+@keyframes bunny-big-journey{
+  0%{opacity:0;transform:translateX(190px)}
+  5%{opacity:1}
+  92%{opacity:1;transform:translateX(calc(-100vw - 190px))}
+  100%{opacity:0;transform:translateX(calc(-100vw - 220px))}
+}
+@keyframes bunny-big-hop{
+  0%,100%{transform:translateY(0) scaleX(1) scaleY(.94)}
+  12%{transform:translateY(5px) scaleX(1.12) scaleY(.78)}
+  42%{transform:translateY(-38px) scaleX(.94) scaleY(1.08)}
+  58%{transform:translateY(-34px) scaleX(.96) scaleY(1.04)}
+  82%{transform:translateY(0) scaleX(1.08) scaleY(.84)}
+}
+@keyframes bunny-big-ears{
+  0%,12%,100%{transform:rotate(0)}
+  42%{transform:rotate(-13deg)}
+  58%{transform:rotate(-7deg)}
+  82%{transform:rotate(5deg)}
+}
+@keyframes bunny-big-front-legs{
+  0%,12%,100%{transform:rotate(0)}
+  42%,58%{transform:rotate(-18deg)}
+  82%{transform:rotate(12deg)}
+}
+@keyframes bunny-big-back-legs{
+  0%,12%,100%{transform:rotate(0)}
+  42%,58%{transform:rotate(22deg)}
+  82%{transform:rotate(-12deg)}
+}
+@keyframes bunny-big-shadow{
+  0%,100%{transform:scaleX(1);opacity:.7}
+  12%{transform:scaleX(1.22);opacity:.9}
+  42%,58%{transform:scaleX(.62);opacity:.3}
+  82%{transform:scaleX(1.16);opacity:.85}
+}
+@media(max-width:700px){
+  .header-bunny{width:124px;height:92px;right:0;bottom:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .header-bunny{animation:none;opacity:.85;transform:none}
+  .bunny-action,.bunny-ears,.bunny-front-legs,.bunny-back-legs,.bunny-shadow{animation:none}
+}
