@@ -1,3 +1,4 @@
+var slideshowIndex=0, slideshowTimer=null;
 // सार्वजनिक Supabase URL आणि anon/publishable key येथे भरा. service_role key कधीही वापरू नका.
 const SUPABASE_URL = "https://ypcmnqordusuyaoxwzyr.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_7DnwSOpdU-mf6Ay8Cb0HTg_uB7FkDU5";
@@ -207,7 +208,7 @@ function applyContent(c){
  if(siteContent.aboutUrl){let im=$("about-photo");if(!im){im=document.createElement("img");im.id="about-photo";im.className="content-photo";$("about").append(im);}im.src=siteContent.aboutUrl;im.alt="गावाची माहिती";}
  if(siteContent.worksUrl){let im=$("works-photo");if(!im){im=document.createElement("img");im.id="works-photo";im.className="content-photo";$("works").append(im);}im.src=siteContent.worksUrl;im.alt="विकासकामे";}
 }
-let slideshowIndex=0, slideshowTimer=null;
+/* slideshowIndex व slideshowTimer फाईलच्या सुरुवातीला घोषित केले आहेत */
 function renderSlideshow(urls){
  const wrap=$("photo-slideshow"), img=$("slideshow-image"), empty=wrap?.querySelector(".slideshow-empty"), dots=$("slide-dots");
  if(!wrap||!img||!dots)return;
