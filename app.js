@@ -266,14 +266,14 @@ function renderMenuEditor(){
   select.value=item.panel;select.addEventListener("change",()=>{item.panel=select.value;});
   destination.append(select);
   const visibleLabel=document.createElement("label");visibleLabel.className="menu-visible-label";
-  const visible=document.createElement("input");visible.type="checkbox";visible.checked=item.visible!==false;visible.addEventListener("change",()=>{item.visible=visible.checked;});
+  const visible=document.createElement("input");visible.type="checkbox";visible.checked=item.visible!==false;visible.disabled=item.id==="home"||item.id==="admin";visible.addEventListener("change",()=>{item.visible=visible.checked;});
   visibleLabel.append(visible,document.createTextNode(" वेबसाइटवर दाखवा"));
   const actions=document.createElement("div");actions.className="menu-row-actions";
   const up=document.createElement("button");up.type="button";up.className="secondary";up.textContent="↑ वर";up.disabled=index===0;
   up.addEventListener("click",()=>{const other=siblings[index-1];[item.order,other.order]=[other.order,item.order];menuDraft=items;renderMenuEditor();});
   const down=document.createElement("button");down.type="button";down.className="secondary";down.textContent="↓ खाली";down.disabled=index===siblings.length-1;
   down.addEventListener("click",()=>{const other=siblings[index+1];[item.order,other.order]=[other.order,item.order];menuDraft=items;renderMenuEditor();});
-  const del=document.createElement("button");del.type="button";del.className="secondary danger";del.textContent="हटवा";
+  const del=document.createElement("button");del.type="button";del.className="secondary danger";del.textContent="हटवा";del.disabled=item.id==="home"||item.id==="admin";
   del.addEventListener("click",()=>{
    const children=items.filter(x=>x.parentId===item.id);
    if(!confirm(children.length?"हा मुख्य मेनू आणि त्याखालील उपमेनू हटवायचे? वेबसाइटमधील विभाग/माहिती हटणार नाही.":"हा मेनू हटवायचा? वेबसाइटमधील विभाग/माहिती हटणार नाही."))return;
@@ -306,6 +306,10 @@ $("menu-save-button")?.addEventListener("click",async()=>{
  const ids=new Set(items.map(x=>x.id));
  if(items.some(x=>!x.label.trim())){$("menu-save-status").textContent="प्रत्येक मेनूचे नाव भरा.";return;}
  if(items.some(x=>x.parentId&&!ids.has(x.parentId))){$("menu-save-status").textContent="उपमेनूचा मुख्य मेनू उपलब्ध नाही.";return;}
+ if(items.some(x=>x.parentId&&!x.panel)){$("menu-save-status").textContent="प्रत्येक उपमेनूसाठी वेबसाइट विभाग निवडा.";return;}
+ if(items.some(x=>!x.parentId&&x.panel&&items.some(c=>c.parentId===x.id))){$("menu-save-status").textContent="ज्या मुख्य मेनूखाली उपमेनू आहेत, त्याला स्वतःचा विभाग निवडू नका.";return;}
+ if(!items.some(x=>x.id==="home"&&x.panel==="home"&&x.visible!==false)){$("menu-save-status").textContent="मुख्यपृष्ठ मेनू कायम ठेवणे आवश्यक आहे.";return;}
+ if(!items.some(x=>x.id==="admin"&&x.panel==="admin"&&x.visible!==false)){$("menu-save-status").textContent="Admin मेनू कायम ठेवणे आवश्यक आहे.";return;}
  if(items.some(x=>x.parentId&&items.find(p=>p.id===x.parentId)?.parentId)){$("menu-save-status").textContent="उपमेनू फक्त मुख्य मेनूखाली ठेवता येईल.";return;}
  if(items.some(x=>!x.panel&&!items.some(c=>c.parentId===x.id))){$("menu-save-status").textContent="विभाग न जोडलेला मुख्य मेनू गट रिकामा आहे. त्याखाली उपमेनू जोडा किंवा गट हटवा.";return;}
  $("menu-save-button").disabled=true;$("menu-save-status").textContent="मेनू बदल जतन होत आहेत...";
