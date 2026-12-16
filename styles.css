@@ -1233,3 +1233,58 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   }
 }
 
+
+
+/* मुख्य मेनू उपमेनू: कोणत्याही स्क्रीनवर पूर्ण दिसण्यासाठी clipping थांबवा */
+.main-nav{
+  position:sticky;
+  top:0;
+  z-index:90;
+  overflow:visible!important;
+  overflow-x:visible!important;
+  overflow-y:visible!important;
+  isolation:isolate;
+}
+.main-nav .nav-dropdown{
+  position:relative;
+  z-index:1;
+}
+.main-nav .nav-dropdown.is-open{
+  z-index:200;
+}
+.main-nav .nav-dropdown-menu{
+  position:absolute;
+  z-index:210!important;
+  top:100%;
+  max-height:min(65vh,520px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+@media(max-width:1050px){
+  .main-nav{
+    height:auto;
+    min-height:58px;
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    overflow:visible!important;
+    padding:5px 10px;
+    row-gap:3px;
+  }
+}
+@media(max-width:700px){
+  .main-nav{
+    flex-wrap:wrap!important;
+    justify-content:center!important;
+    overflow:visible!important;
+    padding:5px 8px;
+  }
+  .main-nav .nav-dropdown-menu{
+    left:0;
+    right:auto;
+    width:min(285px,86vw);
+    min-width:0;
+    max-width:86vw;
+    max-height:65vh;
+    overflow-y:auto;
+  }
+}
