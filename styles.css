@@ -1369,3 +1369,14 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     max-height:65vh!important;
   }
 }
+
+
+/* विकासकामे: साधे, स्पष्ट तीन उपटॅब — मोठे कार्ड नाहीत */
+.works-subtabs{display:flex;gap:9px;flex-wrap:wrap;margin:4px 0 15px;padding:0 0 11px;border-bottom:1px solid var(--line)}
+.works-subtab{background:#edf3fa;color:#173b63;border:1px solid #d9e4f0;border-radius:9px;padding:10px 15px;font-weight:700;transition:background .2s,color .2s,border-color .2s}
+.works-subtab:hover{background:#e2edf8;color:var(--navy)}
+.works-subtab.active{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 4px 12px #082b5520}
+.works-subtab-content{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:20px;min-height:112px}
+.works-subpanel h3{margin:0 0 7px;color:var(--navy);font-size:1.15rem}
+.works-subpanel p{margin:0;color:var(--muted);line-height:1.8;white-space:pre-wrap}
+@media(max-width:600px){.works-subtabs{display:grid;grid-template-columns:1fr;gap:7px}.works-subtab{text-align:left;width:100%}.works-subtab-content{padding:15px}}
