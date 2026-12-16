@@ -1067,3 +1067,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* फक्त ओपनिंग टॅब (hero) आणि अक्षरे बदललेली राहतील; बाकी मांडणी पूर्वीसारखी */
 .home-main .home-intro{margin:26px 0 28px!important}
 .main-nav{position:static!important;box-shadow:none!important}
+
+/* पॉप-अप टॅब: संगणक व मोबाईलवर आकार आणि अक्षरे व्यवस्थित वाचता यावीत */
+.side-panel{width:min(940px,calc(100vw - 48px));max-height:90vh;font-size:1.06rem;line-height:1.75}
+.side-panel .panel-top h2{font-size:1.7rem}
+.side-panel .section-heading h2{font-size:clamp(1.6rem,3vw,2.1rem)}
+.side-panel .panel-section p,.side-panel .notice p,.side-panel li,.side-panel label,.side-panel input,.side-panel select,.side-panel textarea,.side-panel td,.side-panel th{font-size:1.05rem}
+.side-panel .notice h3,.side-panel .service-item strong,.side-panel .feature-card strong,.side-panel .contact-person-card strong,.side-panel h3{font-size:1.2rem}
+.side-panel .service-item p,.side-panel .feature-card p{font-size:1.05rem}
+.side-panel input,.side-panel select,.side-panel textarea{max-width:100%;padding:11px 12px}
+.side-panel button{font-size:1rem}
+.side-panel table{display:block;max-width:100%;overflow-x:auto}
+.side-panel img{max-width:100%;height:auto}
+@media(max-width:700px){
+  .side-panel{width:calc(100vw - 12px);max-height:93vh;border-radius:16px;font-size:1.04rem}
+  .side-panel .panel-top{padding:14px 16px}
+  .side-panel .panel-top h2{font-size:1.35rem}
+  .side-panel .panel-content{padding:16px 14px 30px}
+  .side-panel .section-heading h2{font-size:1.5rem}
+  .side-panel input,.side-panel select,.side-panel textarea{font-size:16px}
+  .side-panel .complaint-form-grid,.side-panel .village-stats-grid{grid-template-columns:1fr!important}
+}
