@@ -1209,3 +1209,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     mask-image:linear-gradient(to right,transparent 0%,#000 48%);
   }
 }
+
+/* उजव्या नक्षीत मिसळणारा छोटासा चालता ससा */
+.site-header::before{
+  content:"";
+  position:absolute;
+  z-index:2;
+  top:50%;
+  right:2%;
+  width:88px;
+  height:42px;
+  pointer-events:none;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:contain;
+  opacity:0;
+  transform:translate(90px,-50%);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 52'%3E%3Cg fill='%23082b55'%3E%3Cellipse cx='78' cy='34' rx='16' ry='11'/%3E%3Ccircle cx='94' cy='26' r='9'/%3E%3Cellipse cx='90' cy='12' rx='4' ry='11' transform='rotate(-12 90 12)'/%3E%3Cellipse cx='99' cy='13' rx='4' ry='10' transform='rotate(12 99 13)'/%3E%3Ccircle cx='64' cy='33' r='5'/%3E%3Cellipse cx='76' cy='44' rx='7' ry='3'/%3E%3C/g%3E%3Ccircle cx='97' cy='25' r='1.5' fill='%23f28c28'/%3E%3Cpath d='M8 38q3-5 6 0m8 0q3-5 6 0m8 0q3-5 6 0' fill='none' stroke='%23f28c28' stroke-width='2' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E");
+  animation:rabbit-wander 10s ease-in-out infinite;
+}
+@keyframes rabbit-wander{
+  0%,12%{opacity:0;transform:translate(90px,-50%)}
+  20%{opacity:.88;transform:translate(42px,-50%)}
+  31%{opacity:.95;transform:translate(12px,-50%)}
+  39%{opacity:.9;transform:translate(4px,-54%)}
+  48%{opacity:.82;transform:translate(-24px,-50%)}
+  60%{opacity:.48;transform:translate(-66px,-50%)}
+  70%,100%{opacity:0;transform:translate(-112px,-50%)}
+}
+@media(max-width:700px){
+  .site-header::before{
+    width:62px;
+    height:31px;
+    right:1%;
+    animation-duration:11s;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .site-header::before{animation:none;opacity:.32;transform:translate(-12px,-50%);}
+}
