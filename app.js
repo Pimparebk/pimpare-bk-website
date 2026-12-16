@@ -204,7 +204,7 @@ function defaultMenuItems(){
  ];
 }
 function currentMenuItems(){
- const saved=Array.isArray(siteContent.menuItems)?siteContent.menuItems:[];
+ const saved=siteContent.menuManagerVersion===1&&Array.isArray(siteContent.menuItems)?siteContent.menuItems:[];
  return saved.length?saved.map((x,i)=>({id:String(x.id||("menu-"+i)),label:String(x.label||"नवीन मेनू"),panel:String(x.panel||""),parentId:String(x.parentId||""),order:Number.isFinite(Number(x.order))?Number(x.order):i,visible:x.visible!==false})):defaultMenuItems();
 }
 function renderManagedNavigation(){
@@ -323,7 +323,7 @@ $("menu-save-button")?.addEventListener("click",async()=>{
  if(items.some(x=>!x.panel&&!items.some(c=>c.parentId===x.id))){$("menu-save-status").textContent="विभाग न जोडलेला मुख्य मेनू गट रिकामा आहे. त्याखाली उपमेनू जोडा किंवा गट हटवा.";return;}
  $("menu-save-button").disabled=true;$("menu-save-status").textContent="मेनू बदल जतन होत आहेत...";
  try{
-  const next={...siteContent,menuItems:items.map(x=>({...x}))};
+  const next={...siteContent,menuManagerVersion:1,menuItems:items.map(x=>({...x}))};
   const {error}=await supabaseClient.from("website_content").upsert({id:"main",content:next,updated_at:new Date().toISOString()});
   if(error){$("menu-save-status").textContent="मेनू जतन झाले नाहीत: "+error.message;return;}
   siteContent=next;renderManagedNavigation();dirtyPanes.delete("menu");
