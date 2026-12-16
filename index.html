@@ -32,34 +32,68 @@
       </div>
     </div>
     <div class="header-bunny" aria-hidden="true">
-      <svg class="bunny-art" viewBox="0 0 150 112" xmlns="http://www.w3.org/2000/svg">
-        <ellipse class="bunny-shadow" cx="76" cy="101" rx="42" ry="5"/>
-        <g class="bunny-hop">
-          <g class="bunny-ears">
-            <path d="M91 42 C78 19 80 2 88 3 C99 4 103 25 102 43Z" fill="#fff" stroke="#082b55" stroke-width="3"/>
-            <path d="M94 34 C87 17 88 9 91 9 C97 12 99 25 99 35Z" fill="#f4a0a0"/>
-            <path d="M108 43 C105 19 111 5 119 9 C127 14 120 34 116 46Z" fill="#fff" stroke="#082b55" stroke-width="3"/>
-            <path d="M113 35 C112 18 116 14 119 15 C121 20 117 31 115 37Z" fill="#f4a0a0"/>
+      <svg class="bunny-art" viewBox="0 0 190 132" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="rabbitFur" x1="0" y1="0" x2="0.9" y2="1">
+            <stop offset="0" stop-color="#fff"/>
+            <stop offset="1" stop-color="#e8edf2"/>
+          </linearGradient>
+          <linearGradient id="rabbitEar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f8b9bd"/>
+            <stop offset="1" stop-color="#e98f9a"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="bunny-shadow" cx="94" cy="119" rx="48" ry="5" fill="#082b55" opacity=".15"/>
+        <g class="bunny-action">
+          <g class="bunny-back-legs">
+            <path class="bunny-hind hind-back" d="M56 88 Q39 91 37 106 Q35 114 51 115 L76 113 Q86 109 76 99Z" fill="url(#rabbitFur)" stroke="#53677c" stroke-width="2.2"/>
+            <path class="bunny-hind hind-front" d="M73 91 Q62 101 68 113 Q72 119 91 115 Q101 112 91 103Z" fill="#f7f9fb" stroke="#53677c" stroke-width="2.2"/>
+            <path d="M43 109q8 4 17 1m16 1q8 3 15 0" fill="none" stroke="#d5a0a4" stroke-width="2" stroke-linecap="round"/>
           </g>
-          <g class="bunny-body">
-            <ellipse cx="70" cy="73" rx="39" ry="25" fill="#fff" stroke="#082b55" stroke-width="3"/>
-            <ellipse cx="47" cy="88" rx="13" ry="8" fill="#fff" stroke="#082b55" stroke-width="3"/>
-            <circle cx="112" cy="51" r="22" fill="#fff" stroke="#082b55" stroke-width="3"/>
-            <ellipse cx="127" cy="59" rx="12" ry="8" fill="#fff" stroke="#082b55" stroke-width="2.5"/>
-            <circle cx="121" cy="48" r="2.8" fill="#082b55"/>
-            <circle cx="122" cy="47" r="1" fill="#fff"/>
-            <path d="M136 58 l5 2 -5 3Z" fill="#f28c28"/>
-            <path d="M132 65q-4 4-8 0" fill="none" stroke="#082b55" stroke-width="1.5" stroke-linecap="round"/>
-            <path d="M133 62l10 1m-10 3 9 4" stroke="#8795a6" stroke-width="1" stroke-linecap="round"/>
-            <circle cx="34" cy="65" r="10" fill="#fff" stroke="#082b55" stroke-width="3"/>
-            <path d="M91 62q-7 8-1 16" fill="none" stroke="#f28c28" stroke-width="5" stroke-linecap="round"/>
+          <g class="bunny-torso">
+            <ellipse cx="91" cy="82" rx="43" ry="28" fill="url(#rabbitFur)" stroke="#53677c" stroke-width="2.4"/>
+            <path d="M69 66q17-12 38-3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+            <circle cx="48" cy="76" r="13" fill="#fff" stroke="#53677c" stroke-width="2.4"/>
+            <path d="M41 70q7-7 13 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
           </g>
-          <g class="bunny-paws">
-            <path d="M88 86q10 1 13 9q-8 5-17-1Z" fill="#fff" stroke="#082b55" stroke-width="2.5"/>
-            <path d="M106 83q10 0 13 8q-8 5-17-1Z" fill="#fff" stroke="#082b55" stroke-width="2.5"/>
+          <g class="bunny-front-legs">
+            <path class="bunny-foreleg fore-back" d="M111 91q8 5 5 17l-2 7q-1 4-7 3l-8-2q-5-2-1-7l5-15Z" fill="#f8fafc" stroke="#53677c" stroke-width="2"/>
+            <path class="bunny-foreleg fore-front" d="M125 88q8 7 6 18l-1 8q-1 4-7 4l-8-2q-5-2-1-7l4-17Z" fill="#fff" stroke="#53677c" stroke-width="2"/>
+            <path d="M104 113l8 2m10-1 8 1" stroke="#d99aa2" stroke-width="1.8" stroke-linecap="round"/>
+          </g>
+          <g class="bunny-neck">
+            <path d="M117 73q-2-16 12-22l20 12q-10 18-5 31q-17 7-27-21Z" fill="url(#rabbitFur)" stroke="#53677c" stroke-width="2"/>
+          </g>
+          <g class="bunny-head">
+            <g class="bunny-ears">
+              <path class="ear-back" d="M126 47Q111 20 117 7Q121-1 128 8Q141 27 140 48Z" fill="url(#rabbitFur)" stroke="#53677c" stroke-width="2.2"/>
+              <path d="M124 37Q115 16 120 9Q126 12 134 40Z" fill="url(#rabbitEar)"/>
+              <path class="ear-front" d="M143 47Q143 17 155 10Q165 5 166 17Q166 35 155 53Z" fill="url(#rabbitFur)" stroke="#53677c" stroke-width="2.2"/>
+              <path d="M149 41Q151 20 159 15Q163 18 157 42Z" fill="url(#rabbitEar)"/>
+            </g>
+            <path d="M119 47Q128 31 149 39Q169 44 170 63Q170 82 151 88Q132 91 120 77Q111 64 119 47Z" fill="url(#rabbitFur)" stroke="#53677c" stroke-width="2.4"/>
+            <path d="M151 72q10 2 18-5q-3 13-16 14" fill="#f3dfe0" opacity=".85"/>
+            <g class="bunny-eye">
+              <ellipse cx="151" cy="57" rx="3.8" ry="5" fill="#25384b"/>
+              <circle cx="152" cy="55" r="1.25" fill="#fff"/>
+            </g>
+            <path class="bunny-blink" d="M147 58q4 4 8 0" fill="none" stroke="#53677c" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse class="bunny-nose" cx="170" cy="68" rx="3.4" ry="2.6" fill="#e98e9a"/>
+            <path d="M168 72q-5 7-11 2m11-2q2 6 7 3" fill="none" stroke="#64758a" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M166 68l-10-2m10 5-10 2" stroke="#a6b0bb" stroke-width="1" stroke-linecap="round"/>
+            <ellipse cx="160" cy="72" rx="5" ry="3" fill="#f2a5aa" opacity=".4"/>
+          </g>
+          <g class="bunny-dig-paw">
+            <path d="M126 98q8 1 12 8l-2 5q-8 2-15-5Z" fill="#fff" stroke="#53677c" stroke-width="2"/>
+            <path d="M128 106l4 2m1-5 4 2" stroke="#d99aa2" stroke-width="1.5" stroke-linecap="round"/>
           </g>
         </g>
-        <g class="bunny-dust" fill="#f28c28"><circle cx="17" cy="91" r="2.5"/><circle cx="27" cy="98" r="1.8"/><path d="M8 83q5-5 9 0" fill="none" stroke="#f28c28" stroke-width="2" stroke-linecap="round"/></g>
+        <g class="bunny-ground">
+          <path d="M22 119q8-5 15 0m7 2q6-4 11 0" fill="none" stroke="#f28c28" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>
+          <circle cx="29" cy="108" r="2" fill="#f28c28"/>
+          <circle cx="20" cy="113" r="1.4" fill="#082b55" opacity=".55"/>
+        </g>
+        <g class="bunny-dust" fill="#f28c28"><circle cx="31" cy="97" r="2.4"/><circle cx="21" cy="91" r="1.6"/><circle cx="40" cy="91" r="1.5"/></g>
       </svg>
       <span class="bunny-trail"></span>
     </div>
