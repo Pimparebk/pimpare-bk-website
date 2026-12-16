@@ -240,7 +240,7 @@ function renderManagedNavigation(){
 function renderMenuEditor(){
  const list=$("menu-editor-list"),panelSelect=$("menu-new-panel"),parentSelect=$("menu-new-parent");
  if(!list||!panelSelect||!parentSelect)return;
- const items=currentMenuItems();
+ const items=menuDraft||currentMenuItems();
  const roots=items.filter(x=>!x.parentId).sort((a,b)=>a.order-b.order);
  const groups=roots.filter(x=>!x.panel);
  panelSelect.replaceChildren();
@@ -293,6 +293,7 @@ let menuDraft=null;
 $("menu-add-item")?.addEventListener("click",()=>{
  const label=$("menu-new-label")?.value.trim(),panel=$("menu-new-panel")?.value||"",parentId=$("menu-new-parent")?.value||"";
  if(!label){$("menu-save-status").textContent="कृपया मेनूचे नाव लिहा.";return;}
+ if(parentId&&!panel){$("menu-save-status").textContent="उपमेनूसाठी कोणता विभाग उघडायचा ते निवडा.";return;}
  if(!panel&&!parentId&&menuDraft?.some(x=>!x.parentId&&!x.panel&&x.label.toLowerCase()===label.toLowerCase())){$("menu-save-status").textContent="या नावाचा मुख्य मेनू गट आधीच आहे.";return;}
  const siblings=(menuDraft||currentMenuItems()).filter(x=>x.parentId===parentId);
  const item={id:"menu-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7),label,panel,parentId,order:siblings.length,visible:true};
