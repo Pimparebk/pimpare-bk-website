@@ -77,9 +77,8 @@ const defaults = {
 const fields = {
  "edit-stats-chart-title":"statsChartTitle",
  "edit-site-title":"siteTitle","edit-tagline":"tagline","edit-hero-text":"heroText",
- "edit-about":"about","edit-address":"address","edit-tab-about":"tabAbout",
- "edit-tab-notices":"tabNotices","edit-tab-works":"tabWorks","edit-tab-services":"tabServices",
- "edit-tab-contact":"tabContact","edit-work-water-title":"waterTitle",
+ "edit-about":"about","edit-address":"address",
+ "edit-work-water-title":"waterTitle",
  "edit-work-water-text":"waterText","edit-work-road-title":"roadTitle",
  "edit-work-road-text":"roadText","edit-work-village-title":"villageTitle",
  "edit-work-village-text":"villageText","edit-service-birth":"birthText",
@@ -182,6 +181,146 @@ if(configured()){
  statusEl.textContent="";
  applyContent(defaults);
 }
+
+const menuPanelOptions=[
+ ["about","गावाची ओळख"],["village-statistics-panel","गावाची सांख्यिकी व मूलभूत माहिती"],
+ ["history-culture","इतिहास व संस्कृती"],["notices","सूचना"],["works","विकासकामे"],
+ ["services","नागरिक सेवा"],["contact-body","ग्रामपंचायत बॉडी"],["contact-staff","पदाधिकारी व कर्मचारी"]
+];
+function defaultMenuItems(){
+ return [
+  {id:"home",label:"मुख्यपृष्ठ",panel:"home",parentId:"",order:0,visible:true},
+  {id:"village-info",label:siteContent.tabAbout||"गावाची माहिती",panel:"",parentId:"",order:1,visible:true},
+  {id:"about",label:"गावाची ओळख",panel:"about",parentId:"village-info",order:0,visible:true},
+  {id:"village-statistics-panel",label:"गावाची सांख्यिकी व मूलभूत माहिती",panel:"village-statistics-panel",parentId:"village-info",order:1,visible:true},
+  {id:"history-culture",label:"इतिहास व संस्कृती",panel:"history-culture",parentId:"village-info",order:2,visible:true},
+  {id:"notices",label:siteContent.tabNotices||"सूचना",panel:"notices",parentId:"",order:2,visible:true},
+  {id:"works",label:siteContent.tabWorks||"विकासकामे",panel:"works",parentId:"",order:3,visible:true},
+  {id:"services",label:siteContent.tabServices||"नागरिक सेवा",panel:"services",parentId:"",order:4,visible:true},
+  {id:"contact",label:siteContent.tabContact||"संपर्क",panel:"",parentId:"",order:5,visible:true},
+  {id:"contact-body",label:"ग्रामपंचायत बॉडी",panel:"contact-body",parentId:"contact",order:0,visible:true},
+  {id:"contact-staff",label:"पदाधिकारी व कर्मचारी",panel:"contact-staff",parentId:"contact",order:1,visible:true},
+  {id:"admin",label:"Admin",panel:"admin",parentId:"",order:6,visible:true}
+ ];
+}
+function currentMenuItems(){
+ const saved=Array.isArray(siteContent.menuItems)?siteContent.menuItems:[];
+ return saved.length?saved.map((x,i)=>({id:String(x.id||("menu-"+i)),label:String(x.label||"नवीन मेनू"),panel:String(x.panel||""),parentId:String(x.parentId||""),order:Number.isFinite(Number(x.order))?Number(x.order):i,visible:x.visible!==false})):defaultMenuItems();
+}
+function renderManagedNavigation(){
+ const nav=document.querySelector(".main-nav");if(!nav)return;
+ const items=currentMenuItems(),roots=items.filter(x=>!x.parentId&&x.visible).sort((a,b)=>a.order-b.order);
+ nav.replaceChildren();
+ const iconFor=item=>item.panel==="home"?"⌂":item.panel==="admin"?"▣":item.panel==="works"?"⚒":item.panel==="notices"?"▤":item.panel==="services"?"▣":item.panel.startsWith("contact")?"☎":item.panel==="about"||item.id==="village-info"?"▦":"▤";
+ const addLink=(item,parent)=>{
+  const a=document.createElement("a");a.href=item.panel==="home"?"#home":"#"+item.panel;
+  if(item.panel==="home")a.dataset.home="";
+  else a.dataset.panel=item.panel;
+  if(item.panel==="admin")a.className="nav-admin";
+  const icon=document.createElement("span");icon.textContent=iconFor(item);
+  const label=document.createElement("span");label.textContent=item.label;
+  a.append(icon,label);parent.append(a);
+ };
+ roots.forEach(item=>{
+  const children=items.filter(x=>x.parentId===item.id&&x.visible).sort((a,b)=>a.order-b.order);
+  if(children.length||!item.panel){
+   if(!children.length)return;
+   const wrap=document.createElement("div");wrap.className="nav-dropdown";wrap.id="nav-group-"+item.id;
+   const toggle=document.createElement("button");toggle.type="button";toggle.className="nav-dropdown-toggle";toggle.setAttribute("aria-expanded","false");toggle.setAttribute("aria-controls","nav-menu-"+item.id);
+   const icon=document.createElement("span");icon.textContent=iconFor(item);
+   const label=document.createElement("span");label.textContent=item.label;
+   const caret=document.createElement("span");caret.className="dropdown-caret";caret.setAttribute("aria-hidden","true");caret.textContent="⌄";
+   toggle.append(icon,label,caret);
+   const menu=document.createElement("div");menu.className="nav-dropdown-menu";menu.id="nav-menu-"+item.id;menu.hidden=true;
+   children.forEach(child=>addLink(child,menu));
+   wrap.append(toggle,menu);nav.append(wrap);
+  }else addLink(item,nav);
+ });
+}
+function renderMenuEditor(){
+ const list=$("menu-editor-list"),panelSelect=$("menu-new-panel"),parentSelect=$("menu-new-parent");
+ if(!list||!panelSelect||!parentSelect)return;
+ const items=currentMenuItems();
+ const roots=items.filter(x=>!x.parentId).sort((a,b)=>a.order-b.order);
+ const groups=roots.filter(x=>!x.panel);
+ panelSelect.replaceChildren();
+ const none=document.createElement("option");none.value="";none.textContent="मुख्य मेनू गट (विभाग निवडू नका)";panelSelect.append(none);
+ menuPanelOptions.forEach(([value,label])=>{const o=document.createElement("option");o.value=value;o.textContent=label;panelSelect.append(o);});
+ parentSelect.replaceChildren();
+ const root=document.createElement("option");root.value="";root.textContent="मुख्य मेनू म्हणून जोडा";parentSelect.append(root);
+ groups.forEach(g=>{const o=document.createElement("option");o.value=g.id;o.textContent=g.label;parentSelect.append(o);});
+ list.replaceChildren();
+ const panelName=value=>menuPanelOptions.find(x=>x[0]===value)?.[1]||(value==="home"?"मुख्यपृष्ठ":value==="admin"?"Admin":"विभाग निवडा");
+ const makeRow=(item,index,siblings)=>{
+  const row=document.createElement("article");row.className="menu-editor-row"+(item.parentId?" is-child":"");
+  const heading=document.createElement("div");heading.className="menu-editor-row-heading";
+  const name=document.createElement("strong");name.textContent=item.parentId?"↳ उपमेनू":"मुख्य मेनू";
+  const id=document.createElement("small");id.textContent=item.id;heading.append(name,id);
+  const label=document.createElement("label");label.textContent="मेनूचे नाव";
+  const input=document.createElement("input");input.maxLength=60;input.value=item.label;input.addEventListener("input",()=>{item.label=input.value;});label.append(input);
+  const destination=document.createElement("label");destination.textContent="उघडणारा विभाग";
+  const select=document.createElement("select");
+  const empty=document.createElement("option");empty.value="";empty.textContent="फक्त उपमेनू गट";select.append(empty);
+  menuPanelOptions.forEach(([value,text])=>{const o=document.createElement("option");o.value=value;o.textContent=text;select.append(o);});
+  if(item.panel==="home"||item.panel==="admin"){const o=document.createElement("option");o.value=item.panel;o.textContent=panelName(item.panel);select.append(o);}
+  select.value=item.panel;select.addEventListener("change",()=>{item.panel=select.value;});
+  destination.append(select);
+  const visibleLabel=document.createElement("label");visibleLabel.className="menu-visible-label";
+  const visible=document.createElement("input");visible.type="checkbox";visible.checked=item.visible!==false;visible.addEventListener("change",()=>{item.visible=visible.checked;});
+  visibleLabel.append(visible,document.createTextNode(" वेबसाइटवर दाखवा"));
+  const actions=document.createElement("div");actions.className="menu-row-actions";
+  const up=document.createElement("button");up.type="button";up.className="secondary";up.textContent="↑ वर";up.disabled=index===0;
+  up.addEventListener("click",()=>{const other=siblings[index-1];[item.order,other.order]=[other.order,item.order];menuDraft=items;renderMenuEditor();});
+  const down=document.createElement("button");down.type="button";down.className="secondary";down.textContent="↓ खाली";down.disabled=index===siblings.length-1;
+  down.addEventListener("click",()=>{const other=siblings[index+1];[item.order,other.order]=[other.order,item.order];menuDraft=items;renderMenuEditor();});
+  const del=document.createElement("button");del.type="button";del.className="secondary danger";del.textContent="हटवा";
+  del.addEventListener("click",()=>{
+   const children=items.filter(x=>x.parentId===item.id);
+   if(!confirm(children.length?"हा मुख्य मेनू आणि त्याखालील उपमेनू हटवायचे? वेबसाइटमधील विभाग/माहिती हटणार नाही.":"हा मेनू हटवायचा? वेबसाइटमधील विभाग/माहिती हटणार नाही."))return;
+   menuDraft=items.filter(x=>x.id!==item.id&&x.parentId!==item.id);renderMenuEditor();
+  });
+  actions.append(up,down,del);
+  row.append(heading,label,destination,visibleLabel,actions);return row;
+ };
+ roots.forEach((item)=>{
+  const siblings=roots;
+  list.append(makeRow(item,roots.indexOf(item),siblings));
+  items.filter(x=>x.parentId===item.id).sort((a,b)=>a.order-b.order).forEach((child,idx,arr)=>list.append(makeRow(child,idx,arr)));
+ });
+ menuDraft=items;
+}
+let menuDraft=null;
+$("menu-add-item")?.addEventListener("click",()=>{
+ const label=$("menu-new-label")?.value.trim(),panel=$("menu-new-panel")?.value||"",parentId=$("menu-new-parent")?.value||"";
+ if(!label){$("menu-save-status").textContent="कृपया मेनूचे नाव लिहा.";return;}
+ if(!panel&&!parentId&&menuDraft?.some(x=>!x.parentId&&!x.panel&&x.label.toLowerCase()===label.toLowerCase())){$("menu-save-status").textContent="या नावाचा मुख्य मेनू गट आधीच आहे.";return;}
+ const siblings=(menuDraft||currentMenuItems()).filter(x=>x.parentId===parentId);
+ const item={id:"menu-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7),label,panel,parentId,order:siblings.length,visible:true};
+ menuDraft=[...(menuDraft||currentMenuItems()),item];
+ $("menu-new-label").value="";$("menu-new-panel").value="";renderMenuEditor();$("menu-save-status").textContent="नवीन मेनू जोडला आहे. कायम करण्यासाठी बदल जतन करा.";
+});
+$("menu-save-button")?.addEventListener("click",async()=>{
+ if(!isAdmin||!supabaseClient)return;
+ const items=menuDraft||currentMenuItems();
+ const ids=new Set(items.map(x=>x.id));
+ if(items.some(x=>!x.label.trim())){$("menu-save-status").textContent="प्रत्येक मेनूचे नाव भरा.";return;}
+ if(items.some(x=>x.parentId&&!ids.has(x.parentId))){$("menu-save-status").textContent="उपमेनूचा मुख्य मेनू उपलब्ध नाही.";return;}
+ if(items.some(x=>x.parentId&&items.find(p=>p.id===x.parentId)?.parentId)){$("menu-save-status").textContent="उपमेनू फक्त मुख्य मेनूखाली ठेवता येईल.";return;}
+ if(items.some(x=>!x.panel&&!items.some(c=>c.parentId===x.id))){$("menu-save-status").textContent="विभाग न जोडलेला मुख्य मेनू गट रिकामा आहे. त्याखाली उपमेनू जोडा किंवा गट हटवा.";return;}
+ $("menu-save-button").disabled=true;$("menu-save-status").textContent="मेनू बदल जतन होत आहेत...";
+ try{
+  const next={...siteContent,menuItems:items.map(x=>({...x}))};
+  const {error}=await supabaseClient.from("website_content").upsert({id:"main",content:next,updated_at:new Date().toISOString()});
+  if(error){$("menu-save-status").textContent="मेनू जतन झाले नाहीत: "+error.message;return;}
+  siteContent=next;renderManagedNavigation();dirtyPanes.delete("menu");
+  $("menu-save-status").textContent="मेनू बदल यशस्वीरीत्या जतन झाले.";
+ }finally{$("menu-save-button").disabled=false;}
+});
+$("menu-reset-button")?.addEventListener("click",()=>{
+ if(!confirm("मुख्य मेनू मूळ स्वरूपात परत आणायचा? वेबसाइटमधील माहिती किंवा फोटो हटणार नाहीत."))return;
+ menuDraft=defaultMenuItems();renderMenuEditor();$("menu-save-status").textContent="मूळ मेनू तयार केला आहे. कायम करण्यासाठी बदल जतन करा.";
+});
+
 function applyContent(c){
  siteContent={...defaults,...(c||{})};
  renderVillageStatistics();
@@ -203,8 +342,7 @@ function applyContent(c){
  const phone=document.querySelector(".phone-link");if(phone){const firstPhone=String(siteContent.contactPhone||"").split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean)[0]||"";phone.textContent="☎ "+firstPhone;phone.href="tel:"+firstPhone.replace(/\\D/g,"");}
  renderHomeContact();
  renderHomeWorks();
- const nav={"about":siteContent.tabAbout,"notices":siteContent.tabNotices,"works":siteContent.tabWorks,"services":siteContent.tabServices,"contact":siteContent.tabContact};
- Object.entries(nav).forEach(([k,v])=>{const span=document.querySelector(`[data-panel="${k}"] span`);if(span)span.textContent=v;});
+ renderManagedNavigation();
  if(siteContent.logoUrl){$("logo-slot").innerHTML=`<img src="${siteContent.logoUrl}" alt="ग्रामपंचायत लोगो">`;}
  renderSlideshow(siteContent.slideshowUrls||[]);
  if(siteContent.aboutUrl){let im=$("about-photo");if(!im){im=document.createElement("img");im.id="about-photo";im.className="content-photo";$("about").append(im);}im.src=siteContent.aboutUrl;im.alt="गावाची माहिती";}
@@ -531,10 +669,12 @@ function showAdminTab(name,force){
   dirtyPanes.delete(current);
   if(current==="photos"){document.querySelectorAll('#site-content-form input[type="file"]').forEach(x=>x.value="");removedPhotos.slides.clear();removedPhotos.history.clear();}
   else if(current==="content"||current==="stats")fillEditor();
+  else if(current==="menu"){menuDraft=currentMenuItems();renderMenuEditor();}
  }
  document.querySelectorAll("[data-admin-tab]").forEach(b=>{const on=b.dataset.adminTab===name;b.classList.toggle("active",on);b.setAttribute("aria-selected",on);});
  document.querySelectorAll("[data-admin-pane]").forEach(p=>{p.hidden=p.dataset.adminPane!==name;});
  if(name==="photos")renderPhotoManagers();
+ if(name==="menu")renderMenuEditor();
  const st=$("content-status");if(st)st.textContent="";
 }
 document.querySelectorAll("[data-admin-tab]").forEach(b=>b.addEventListener("click",()=>showAdminTab(b.dataset.adminTab)));
