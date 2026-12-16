@@ -228,9 +228,14 @@ function renderManagedNavigation(){
   if(item.panel==="home")a.dataset.home="";
   else a.dataset.panel=item.panel;
   if(item.panel==="admin")a.className="nav-admin";
-  const icon=document.createElement("span");icon.textContent=iconFor(item);
   const label=document.createElement("span");label.textContent=item.label;
-  a.append(icon,label);parent.append(a);
+  if(!parent.classList.contains("nav-dropdown-menu")){
+   const icon=document.createElement("span");icon.textContent=iconFor(item);
+   a.append(icon,label);
+  }else{
+   a.append(label);
+  }
+  parent.append(a);
  };
  roots.forEach(item=>{
   const children=items.filter(x=>x.parentId===item.id&&x.visible).sort((a,b)=>a.order-b.order);
