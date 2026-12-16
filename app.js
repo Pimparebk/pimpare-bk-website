@@ -345,9 +345,9 @@ function applyContent(c){
  text("#about .location-strip small",siteContent.address);
  renderVillageIdentity();
  renderHistoryCulture();
- text("#works .feature-card:nth-child(1) h3",siteContent.waterTitle);text("#works .feature-card:nth-child(1) p",siteContent.waterText);
- text("#works .feature-card:nth-child(2) h3",siteContent.roadTitle);text("#works .feature-card:nth-child(2) p",siteContent.roadText);
- text("#works .feature-card:nth-child(3) h3",siteContent.villageTitle);text("#works .feature-card:nth-child(3) p",siteContent.villageText);
+ text("#work-water-heading",siteContent.waterTitle);text("#work-water-description",siteContent.waterText);
+ text("#work-roads-heading",siteContent.roadTitle);text("#work-roads-description",siteContent.roadText);
+ text("#work-growth-heading",siteContent.villageTitle);text("#work-growth-description",siteContent.villageText);
  text("#services .service-item:nth-child(1) p",siteContent.birthText);text("#services .service-item:nth-child(2) p",siteContent.certText);
  text("#services .service-item:nth-child(3) p",siteContent.taxText);
  text(".contact-name",siteContent.contactName);text(".contact-role",siteContent.contactRole);
@@ -749,6 +749,26 @@ function renderHomeContact(){
  entries.forEach(([label,value])=>{const row=document.createElement("div");row.className="home-contact-entry";const strong=document.createElement("strong");strong.textContent=label;const span=document.createElement("span");span.textContent=value;row.append(strong,span);list.append(row);});
  if(entries.length>1){[...list.children].forEach(node=>list.append(node.cloneNode(true)));list.classList.add("is-animated");list.style.setProperty("--feed-duration",Math.max(12,entries.length*3)+"s");}
 }
+
+/* विकासकामे विभागातील तीन उपटॅब */
+document.addEventListener("click",event=>{
+ const tab=event.target.closest("[data-work-tab]");
+ if(!tab)return;
+ const section=tab.closest("#works");
+ if(!section)return;
+ const selected=tab.dataset.workTab;
+ section.querySelectorAll("[data-work-tab]").forEach(button=>{
+  const active=button===tab;
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-selected",String(active));
+  button.tabIndex=active?0:-1;
+ });
+ section.querySelectorAll(".works-subpanel").forEach(panel=>{
+  const active=panel.id==="work-panel-"+selected;
+  panel.classList.toggle("active",active);
+  panel.hidden=!active;
+ });
+});
 
 async function loadPublishedWorks(){
  const list=$("published-works-list");if(!list||!supabaseClient)return;
