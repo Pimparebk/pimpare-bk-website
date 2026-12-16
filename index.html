@@ -106,11 +106,6 @@
     <section class="facilities-map" id="facilities-map" aria-hidden="true"></section>
   </main>
 
-  <div class="float-actions">
-    <a class="float-whatsapp" href="https://wa.me/919270143003" target="_blank" rel="noopener" aria-label="WhatsApp वर संपर्क करा"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1112 20a8 8 0 01-4-1z"/></svg></a>
-    <button class="float-top" id="float-top" type="button" aria-label="वर जा"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
-  </div>
-
   <div class="panel-backdrop" id="panel-backdrop" hidden></div>
   <aside class="side-panel" id="side-panel" aria-hidden="true" aria-labelledby="panel-title">
     <div class="panel-top">
@@ -334,12 +329,5 @@
   <footer class="site-footer">
     <div class="footer-inner"><div><strong>ग्रामपंचायत पिंपरे बुद्रुक</strong><p>ता. खंडाळा, जि. सातारा, महाराष्ट्र</p></div><p>© <span id="year"></span> ग्रामपंचायत पिंपरे बुद्रुक. सर्व हक्क राखीव.</p></div>
   </footer>
-  <script>
-    /* वर जा बटण: थोडे स्क्रोल केल्यावर दिसते */
-    (function(){var t=document.getElementById("float-top");if(!t)return;
-      function f(){t.classList.toggle("show",window.scrollY>400)}
-      window.addEventListener("scroll",f,{passive:true});f();
-      t.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})});})();
-  </script>
 </body>
 </html>

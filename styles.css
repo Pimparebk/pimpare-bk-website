@@ -1063,3 +1063,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 /* दुरुस्ती: Admin बटणाची खालची कडा आणि hero मधील placeholder मजकूराचा रंग */
 .main-nav>a.nav-admin{border-bottom-color:#f28c28!important}
 .home-main .photo-slideshow:not(.has-slides) .slideshow-empty{color:#d6e3f5}
+
+/* फक्त ओपनिंग टॅब (hero) आणि अक्षरे बदललेली राहतील; बाकी मांडणी पूर्वीसारखी */
+.home-main .home-intro{margin:26px 0 28px!important}
+.main-nav{position:static!important;box-shadow:none!important}
