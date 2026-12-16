@@ -1380,3 +1380,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .works-subpanel h3{margin:0 0 7px;color:var(--navy);font-size:1.15rem}
 .works-subpanel p{margin:0;color:var(--muted);line-height:1.8;white-space:pre-wrap}
 @media(max-width:600px){.works-subtabs{display:grid;grid-template-columns:1fr;gap:7px}.works-subtab{text-align:left;width:100%}.works-subtab-content{padding:15px}}
+
+
+/* नागरिक सेवा पॅनेल: मुख्य नेव्हिगेशनपासून थोडे खाली उघडावे */
+.side-panel.services-panel-open{
+  top:calc(50% + 48px);
+  max-height:min(82vh,calc(100vh - 112px));
+}
+@media(max-width:700px){
+  .side-panel.services-panel-open{
+    top:calc(50% + 34px);
+    max-height:calc(86vh - 34px);
+  }
+}
