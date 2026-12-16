@@ -419,44 +419,47 @@ function renderContactDirectoryEditor(){
 }
 async function saveSiteContent(event){
  event.preventDefault();if(!isAdmin)return;
+ const scope=event.submitter?.closest("[data-admin-pane]")?.dataset.adminPane||"content";
  const next={...siteContent,villageStats:{...(siteContent.villageStats||{})}};
  next.villageIdentity={...(siteContent.villageIdentity||{})};
  next.historyCulture={...(siteContent.historyCulture||{}),oldPhotos:[...(siteContent.historyCulture?.oldPhotos||[])]};
- for(const [input,key] of [["history-edit-temples","temples"],["history-edit-fairs","fairs"],["history-edit-places","places"],["history-edit-inscriptions","inscriptions"]]){
+ if(scope==="content")for(const [input,key] of [["history-edit-temples","temples"],["history-edit-fairs","fairs"],["history-edit-places","places"],["history-edit-inscriptions","inscriptions"]]){
   next.historyCulture[key]=$(input)?.value.trim()||"";
  }
- for(const [input,key] of [["identity-name","name"],["identity-location","location"],["identity-area","area"],["identity-distances","distances"],["identity-transport","transport"],["identity-neighbors","neighbors"],["identity-wards","wards"],["identity-hamlets","hamlets"]]){
+ if(scope==="content")for(const [input,key] of [["identity-name","name"],["identity-location","location"],["identity-area","area"],["identity-distances","distances"],["identity-transport","transport"],["identity-neighbors","neighbors"],["identity-wards","wards"],["identity-hamlets","hamlets"]]){
   next.villageIdentity[key]=$(input)?.value.trim()||"";
  }
- Object.entries(fields).forEach(([id,key])=>{next[key]=$(id).value.trim();});
+ Object.entries(fields).forEach(([id,key])=>{const isStats=id==="edit-stats-chart-title";if((scope==="stats")===isStats&&(scope==="stats"||scope==="content"))next[key]=$(id).value.trim();});
  next.contactDirectory={body:{...(siteContent.contactDirectory?.body||{})},staff:{...(siteContent.contactDirectory?.staff||{})}};
- Object.entries(contactRoster).forEach(([group,people])=>people.forEach(person=>{
+ if(scope==="content")Object.entries(contactRoster).forEach(([group,people])=>people.forEach(person=>{
   const name=$("contact-"+group+"-"+person.id+"-name"),phone=$("contact-"+group+"-"+person.id+"-phone");
   next.contactDirectory[group][person.id]={name:name?.value.trim()||"",phone:phone?.value.trim()||""};
  }));
- villageStatGroups.forEach(group=>group.items.forEach(item=>{const input=$("village-stat-"+item.id);if(input)next.villageStats[item.id]=input.value.trim();}));
+ if(scope==="stats")villageStatGroups.forEach(group=>group.items.forEach(item=>{const input=$("village-stat-"+item.id);if(input)next.villageStats[item.id]=input.value.trim();}));
+ const photoScope=scope==="photos";
  const failed=[];let uploadedCount=0;
  const submitters=[...$("site-content-form").querySelectorAll('button[type="submit"]')];
  submitters.forEach(x=>x.disabled=true);
  try{
  for(const [input,key] of [["upload-logo","logoUrl"],["upload-hero","heroUrl"],["upload-about","aboutUrl"],["upload-works","worksUrl"]]){
-   const file=$(input).files[0];if(file){const r=await uploadMany([file],key);if(r.urls[0]){next[key]=r.urls[0];uploadedCount++;}failed.push(...r.failed);}
+   const file=photoScope?$(input).files[0]:null;if(file){const r=await uploadMany([file],key);if(r.urls[0]){next[key]=r.urls[0];uploadedCount++;}failed.push(...r.failed);}
  }
- const historyPhotoFiles=[...($("history-upload-photos")?.files||[])];
- next.historyCulture.oldPhotos=next.historyCulture.oldPhotos.filter(u=>!removedPhotos.history.has(u));
+ const historyPhotoFiles=photoScope?[...($("history-upload-photos")?.files||[])]:[];
+ if(photoScope)next.historyCulture.oldPhotos=next.historyCulture.oldPhotos.filter(u=>!removedPhotos.history.has(u));
  if(historyPhotoFiles.length){const r=await uploadMany(historyPhotoFiles,"history-old-photos");next.historyCulture.oldPhotos.push(...r.urls);uploadedCount+=r.urls.length;failed.push(...r.failed);}
- const slideFiles=[...($("upload-slideshow")?.files||[])];
- next.slideshowUrls=(next.slideshowUrls||[]).filter(u=>!removedPhotos.slides.has(u));
+ const slideFiles=photoScope?[...($("upload-slideshow")?.files||[])]:[];
+ if(photoScope)next.slideshowUrls=(next.slideshowUrls||[]).filter(u=>!removedPhotos.slides.has(u));
  if(slideFiles.length){const r=await uploadMany(slideFiles,"slideshow");next.slideshowUrls.push(...r.urls);uploadedCount+=r.urls.length;failed.push(...r.failed);}
  $("content-status").textContent="माहिती जतन होत आहे...";
  const {error}=await supabaseClient.from("website_content").upsert({id:"main",content:next,updated_at:new Date().toISOString()});
  if(error){$("content-status").textContent="बदल जतन झाले नाहीत. SQL सेटअप तपासा: "+error.message;return;}
  siteContent=next;applyContent(next);
- let msg="बदल यशस्वीरीत्या जतन झाले."+(uploadedCount?" "+uploadedCount+" फोटो अपलोड झाले.":"");
+ const scopeName={content:"वेबसाईट मजकूर",stats:"आकडेवारी",photos:"फोटो"}[scope]||"";
+ let msg="["+scopeName+"] बदल यशस्वीरीत्या जतन झाले."+(uploadedCount?" "+uploadedCount+" फोटो अपलोड झाले.":"");
  if(failed.length)msg+=" हे फोटो अपलोड झाले नाहीत: "+failed.join(", ")+".";
  $("content-status").textContent=msg;
- $("site-content-form").querySelectorAll('input[type="file"]').forEach(x=>x.value="");
- removedPhotos.slides.clear();removedPhotos.history.clear();renderPhotoManagers();
+ if(photoScope){$("site-content-form").querySelectorAll('input[type="file"]').forEach(x=>x.value="");removedPhotos.slides.clear();removedPhotos.history.clear();renderPhotoManagers();}
+ dirtyPanes.delete(scope);
  }finally{submitters.forEach(x=>x.disabled=false);}
 }
 // ---- फोटो: लहान करणे, एकावेळी ३ अपलोड, पूर्वावलोकन व जुने फोटो काढणे ----
@@ -515,7 +518,20 @@ function renderPhotoManagers(){
 }
 ["upload-slideshow","history-upload-photos"].forEach(id=>$(id)?.addEventListener("change",renderPhotoManagers));
 // ---- Admin टॅब ----
-function showAdminTab(name){
+const dirtyPanes=new Set();
+document.querySelectorAll("[data-admin-pane]").forEach(p=>{
+ const mark=()=>dirtyPanes.add(p.dataset.adminPane);
+ p.addEventListener("input",mark);p.addEventListener("change",mark);
+ p.addEventListener("click",e=>{if(e.target.closest(".photo-remove"))mark();});
+});
+function showAdminTab(name,force){
+ const current=document.querySelector("[data-admin-pane]:not([hidden])")?.dataset.adminPane;
+ if(!force&&current&&current!==name&&dirtyPanes.has(current)){
+  if(!confirm("या विभागातील बदल अजून जतन केलेले नाहीत. तरीही दुसऱ्या विभागात जायचे?"))return;
+  dirtyPanes.delete(current);
+  if(current==="photos"){document.querySelectorAll('#site-content-form input[type="file"]').forEach(x=>x.value="");removedPhotos.slides.clear();removedPhotos.history.clear();}
+  else if(current==="content"||current==="stats")fillEditor();
+ }
  document.querySelectorAll("[data-admin-tab]").forEach(b=>{const on=b.dataset.adminTab===name;b.classList.toggle("active",on);b.setAttribute("aria-selected",on);});
  document.querySelectorAll("[data-admin-pane]").forEach(p=>{p.hidden=p.dataset.adminPane!==name;});
  if(name==="photos")renderPhotoManagers();
@@ -525,7 +541,7 @@ document.querySelectorAll("[data-admin-tab]").forEach(b=>b.addEventListener("cli
 new MutationObserver(()=>{
  const logged=!$("admin-tools").hidden;
  $("login-box").hidden=logged;
- if(logged)showAdminTab("notices");
+ if(logged){dirtyPanes.clear();showAdminTab("notices",true);}
 }).observe($("admin-tools"),{attributes:true,attributeFilter:["hidden"]});
 async function uploadImage(file,key){
  if(!file.type.startsWith("image/")){$("content-status").textContent="कृपया image फाईल निवडा.";return null;}
