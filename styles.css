@@ -1408,3 +1408,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   transform:translate(-50%,0) scale(.98);
 }
 .side-panel.services-panel-below-nav.open{transform:translate(-50%,0) scale(1)}
+
+
+/* सर्व मुख्य मेनू ड्रॉपडाउन उपटॅब: चिन्हांशिवाय स्वच्छ, मध्यभागी मजकूर */
+.main-nav .nav-dropdown-menu a{
+  display:flex!important;
+  align-items:center;
+  justify-content:center!important;
+  text-align:center!important;
+  padding:13px 16px!important;
+}
+.main-nav .nav-dropdown-menu a::before,
+.main-nav .nav-dropdown-menu a::after{
+  content:none!important;
+  display:none!important;
+}
