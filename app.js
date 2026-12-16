@@ -91,6 +91,7 @@ function openPanel(id, side="right") {
   const target = $(id);
   if (!target || !target.classList.contains("panel-section") || !panel || !backdrop) return;
   panelSections.forEach(section => section.classList.toggle("active", section.id === id));
+  panel.classList.toggle("services-panel-open", id === "services");
   panelTitle.textContent = titles[id] || "विभाग";
   panel.classList.remove("from-left", "from-right", "open");
   panel.classList.add("from-center");
