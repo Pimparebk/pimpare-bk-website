@@ -1210,7 +1210,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   }
 }
 
-/* लोगोच्या उजवीकडून नक्षीकडे वाढत जाणारी निळी-केशरी वेल आणि फुले */
+/* लोगोच्या उजवीकडून नक्षीकडे जाणारी स्थिर निळी-केशरी वेल आणि फुले */
 .site-header::before{
   content:"";
   position:absolute;
@@ -1222,12 +1222,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   background-position:center;
   background-size:100% 100%;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 150' fill='none'%3E%3Cg stroke='%23082b55' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' opacity='.72'%3E%3Cpath d='M145 112 C235 42 285 125 370 76 S520 36 600 84 S760 123 845 68 S1010 30 1175 78'/%3E%3Cpath d='M270 90 C290 50 318 35 350 28 M465 65 C470 28 500 17 530 12 M675 91 C700 48 735 37 770 30 M900 60 C925 20 960 17 990 12'/%3E%3C/g%3E%3Cg fill='%23082b55' opacity='.22'%3E%3Cellipse cx='250' cy='72' rx='17' ry='7' transform='rotate(-32 250 72)'/%3E%3Cellipse cx='315' cy='105' rx='17' ry='7' transform='rotate(28 315 105)'/%3E%3Cellipse cx='430' cy='52' rx='18' ry='7' transform='rotate(-25 430 52)'/%3E%3Cellipse cx='555' cy='72' rx='17' ry='7' transform='rotate(28 555 72)'/%3E%3Cellipse cx='730' cy='105' rx='18' ry='7' transform='rotate(25 730 105)'/%3E%3Cellipse cx='850' cy='61' rx='17' ry='7' transform='rotate(-28 850 61)'/%3E%3Cellipse cx='1030' cy='54' rx='18' ry='7' transform='rotate(24 1030 54)'/%3E%3C/g%3E%3Cg stroke='%23f28c28' stroke-width='2' fill='%23fff8ee' opacity='.8'%3E%3Cpath d='M350 28c-10-13-25-2-17 9-14 4-9 21 5 19 4 14 21 10 20-4 14-6 6-22-8-18z M530 12c-10-13-25-2-17 9-14 4-9 21 5 19 4 14 21 10 20-4 14-6 6-22-8-18z M770 30c-10-13-25-2-17 9-14 4-9 21 5 19 4 14 21 10 20-4 14-6 6-22-8-18z M990 12c-10-13-25-2-17 9-14 4-9 21 5 19 4 14 21 10 20-4 14-6 6-22-8-18z'/%3E%3C/g%3E%3Cg fill='%23f28c28'%3E%3Ccircle cx='350' cy='39' r='3'/%3E%3Ccircle cx='530' cy='23' r='3'/%3E%3Ccircle cx='770' cy='41' r='3'/%3E%3Ccircle cx='990' cy='23' r='3'/%3E%3C/g%3E%3C/svg%3E");
-  clip-path:inset(0 100% 0 0);
-  animation:header-vine-grow 7s cubic-bezier(.2,.7,.2,1) .35s forwards;
-}
-@keyframes header-vine-grow{
-  from{clip-path:inset(0 100% 0 0)}
-  to{clip-path:inset(0 0 0 0)}
+  -webkit-mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.58) 13%, #000 34%);
+  mask-image:linear-gradient(to right, transparent 0%, rgba(0,0,0,.58) 13%, #000 34%);
 }
 @media(max-width:700px){
   .site-header::before{
@@ -1235,8 +1231,5 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     background-size:auto 100%;
     background-position:38% center;
   }
-}
-@media(prefers-reduced-motion:reduce){
-  .site-header::before{animation:none;clip-path:none}
 }
 
