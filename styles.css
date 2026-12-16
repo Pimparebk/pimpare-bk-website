@@ -1169,3 +1169,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .photo-slideshow .slideshow-track{transition:none!important;}
 }
+
+
+/* लोगो व ग्रामपंचायत नावाच्या पट्टीच्या उजव्या बाजूला सौम्य नक्षीकाम */
+.site-header{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.site-header::after{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:0;
+  right:0;
+  width:min(38%,480px);
+  height:100%;
+  pointer-events:none;
+  opacity:.62;
+  background:
+    radial-gradient(circle at 78% 28%, transparent 0 17px, rgba(242,140,40,.22) 18px 19px, transparent 20px 31px, rgba(8,43,85,.10) 32px 33px, transparent 34px),
+    radial-gradient(circle at 92% 72%, transparent 0 24px, rgba(242,140,40,.18) 25px 26px, transparent 27px 42px, rgba(8,43,85,.09) 43px 44px, transparent 45px),
+    repeating-linear-gradient(135deg, transparent 0 13px, rgba(8,43,85,.045) 13px 14px, transparent 14px 27px);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 42%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 42%);
+}
+.site-header .brand-wrap{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:700px){
+  .site-header::after{
+    width:34%;
+    opacity:.42;
+    background:
+      radial-gradient(circle at 85% 25%, transparent 0 13px, rgba(242,140,40,.2) 14px 15px, transparent 16px 25px, rgba(8,43,85,.09) 26px 27px, transparent 28px),
+      repeating-linear-gradient(135deg, transparent 0 15px, rgba(8,43,85,.04) 15px 16px, transparent 16px 30px);
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 48%);
+    mask-image:linear-gradient(to right,transparent 0%,#000 48%);
+  }
+}
