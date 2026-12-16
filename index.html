@@ -147,10 +147,24 @@
 
       <section class="panel-section" id="works">
         <div class="section-heading"><span class="heading-kicker">गावाच्या प्रगतीसाठी</span><h2>विकासकामे व उपक्रम</h2></div>
-        <div class="feature-grid">
-          <article class="feature-card"><div class="feature-art water">◉</div><div><h3>पाणीपुरवठा व स्वच्छता</h3><p>पाणीपुरवठा, स्वच्छता आणि सार्वजनिक आरोग्याशी संबंधित माहिती.</p></div></article>
-          <article class="feature-card"><div class="feature-art roads">⌁</div><div><h3>रस्ते व मूलभूत सुविधा</h3><p>गावातील रस्ते आणि इतर पायाभूत सुविधांच्या विकासाची माहिती.</p></div></article>
-          <article class="feature-card"><div class="feature-art growth">✳</div><div><h3>ग्रामविकास उपक्रम</h3><p>ग्रामसभा, लोकसहभाग आणि ग्रामविकासाच्या उपक्रमांची माहिती.</p></div></article>
+        <div class="works-subtabs" role="tablist" aria-label="विकासकामांचे विभाग">
+          <button type="button" class="works-subtab active" role="tab" id="work-tab-water" aria-selected="true" aria-controls="work-panel-water" data-work-tab="water">पाणीपुरवठा व स्वच्छता</button>
+          <button type="button" class="works-subtab" role="tab" id="work-tab-roads" aria-selected="false" aria-controls="work-panel-roads" data-work-tab="roads">रस्ते व मूलभूत सुविधा</button>
+          <button type="button" class="works-subtab" role="tab" id="work-tab-growth" aria-selected="false" aria-controls="work-panel-growth" data-work-tab="growth">ग्रामविकास उपक्रम</button>
+        </div>
+        <div class="works-subtab-content">
+          <section class="works-subpanel active" role="tabpanel" id="work-panel-water" aria-labelledby="work-tab-water">
+            <h3 id="work-water-heading">पाणीपुरवठा व स्वच्छता</h3>
+            <p id="work-water-description">पाणीपुरवठा, स्वच्छता आणि सार्वजनिक आरोग्याशी संबंधित माहिती.</p>
+          </section>
+          <section class="works-subpanel" role="tabpanel" id="work-panel-roads" aria-labelledby="work-tab-roads" hidden>
+            <h3 id="work-roads-heading">रस्ते व मूलभूत सुविधा</h3>
+            <p id="work-roads-description">गावातील रस्ते आणि इतर पायाभूत सुविधांच्या विकासाची माहिती.</p>
+          </section>
+          <section class="works-subpanel" role="tabpanel" id="work-panel-growth" aria-labelledby="work-tab-growth" hidden>
+            <h3 id="work-growth-heading">ग्रामविकास उपक्रम</h3>
+            <p id="work-growth-description">ग्रामसभा, लोकसहभाग आणि ग्रामविकासाच्या उपक्रमांची माहिती.</p>
+          </section>
         </div>
         <div class="published-works-section">
           <h3 class="published-works-title">गावातील प्रकाशित विकासकामे</h3>
