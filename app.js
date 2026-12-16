@@ -364,18 +364,42 @@ function applyContent(c){
 }
 /* slideshowIndex व slideshowTimer फाईलच्या सुरुवातीला घोषित केले आहेत */
 function renderSlideshow(urls){
- const wrap=$("photo-slideshow"), img=$("slideshow-image"), empty=wrap?.querySelector(".slideshow-empty"), dots=$("slide-dots");
- if(!wrap||!img||!dots)return;
+ const wrap=$("photo-slideshow"), track=$("slideshow-track"), empty=wrap?.querySelector(".slideshow-empty"), dots=$("slide-dots");
+ if(!wrap||!track||!dots)return;
  const slides=Array.isArray(urls)?urls.filter(Boolean):[];
- wrap.classList.toggle("has-slides",slides.length>0);dots.replaceChildren();
+ wrap.classList.toggle("has-slides",slides.length>0);dots.replaceChildren();track.replaceChildren();
  if(slideshowTimer){clearInterval(slideshowTimer);slideshowTimer=null;}
- if(!slides.length){img.hidden=true;if(empty)empty.hidden=false;return;}
+ if(!slides.length){track.hidden=true;if(empty)empty.hidden=false;return;}
  if(empty)empty.hidden=true;
- slideshowIndex=Math.min(slideshowIndex,slides.length-1);
- const show=(index)=>{slideshowIndex=(index+slides.length)%slides.length;img.classList.remove("slide-enter");img.src=slides[slideshowIndex];img.hidden=false;void img.offsetWidth;img.classList.add("slide-enter");[...dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===slideshowIndex));};
- slides.forEach((_,i)=>{const dot=document.createElement("button");dot.type="button";dot.className="slide-dot";dot.setAttribute("aria-label","फोटो "+(i+1));dot.addEventListener("click",()=>show(i));dots.append(dot);});
- $("slide-prev").onclick=()=>show(slideshowIndex-1);$("slide-next").onclick=()=>show(slideshowIndex+1);show(slideshowIndex);
- if(slides.length>1)slideshowTimer=setInterval(()=>show(slideshowIndex+1),5000);
+ if(slides.length===1){
+  const image=document.createElement("img");image.src=slides[0];image.alt="पिंपरे बुद्रुक गावाचे छायाचित्र";
+  track.append(image);track.style.width="100%";track.style.transform="translateX(0)";track.hidden=false;
+  $("slide-prev").hidden=true;$("slide-next").hidden=true;return;
+ }
+ const sequence=[slides[slides.length-1],...slides,slides[0]];
+ const count=sequence.length;track.style.width=(count*100)+"%";track.style.transition="none";
+ sequence.forEach((url,i)=>{
+  const image=document.createElement("img");image.src=url;image.alt="पिंपरे बुद्रुक गावाचे छायाचित्र";
+  image.style.flex="0 0 "+(100/count)+"%";track.append(image);
+ });
+ track.hidden=false;$("slide-prev").hidden=false;$("slide-next").hidden=false;
+ let position=1;slideshowIndex=0;
+ const paintDots=()=>{const active=(position-1+slides.length)%slides.length;[...dots.children].forEach((dot,i)=>dot.classList.toggle("active",i===active));};
+ const place=(animate=true)=>{
+  track.style.transition=animate?"transform 750ms cubic-bezier(.22,.68,.25,1)":"none";
+  track.style.transform="translateX(-"+(position*100/count)+"%)";paintDots();
+ };
+ const move=(next)=>{position=next;place(true);};
+ track.ontransitionend=(event)=>{
+  if(event.propertyName!=="transform")return;
+  if(position===count-1){position=1;place(false);}
+  else if(position===0){position=slides.length;place(false);}
+  slideshowIndex=(position-1+slides.length)%slides.length;
+ };
+ slides.forEach((_,i)=>{const dot=document.createElement("button");dot.type="button";dot.className="slide-dot";dot.setAttribute("aria-label","फोटो "+(i+1));dot.addEventListener("click",()=>move(i+1));dots.append(dot);});
+ $("slide-prev").onclick=()=>move(position-1);$("slide-next").onclick=()=>move(position+1);
+ place(false);
+ slideshowTimer=setInterval(()=>move(position+1),5000);
 }
 async function loadSiteContent(){
  const {data,error}=await supabaseClient.from("website_content").select("content").eq("id","main").maybeSingle();
