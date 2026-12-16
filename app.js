@@ -92,6 +92,16 @@ function openPanel(id, side="right") {
   if (!target || !target.classList.contains("panel-section") || !panel || !backdrop) return;
   panelSections.forEach(section => section.classList.toggle("active", section.id === id));
   panel.classList.toggle("services-panel-open", id === "services");
+  if (id === "services") {
+    const navRect = document.querySelector(".main-nav")?.getBoundingClientRect();
+    const navVisible = navRect && navRect.bottom > 0 && navRect.bottom < window.innerHeight * 0.55;
+    panel.classList.toggle("services-panel-below-nav", Boolean(navVisible));
+    if (navVisible) panel.style.setProperty("--services-panel-top", `${Math.ceil(navRect.bottom + 12)}px`);
+    else panel.style.removeProperty("--services-panel-top");
+  } else {
+    panel.classList.remove("services-panel-below-nav");
+    panel.style.removeProperty("--services-panel-top");
+  }
   panelTitle.textContent = titles[id] || "विभाग";
   panel.classList.remove("from-left", "from-right", "open");
   panel.classList.add("from-center");
