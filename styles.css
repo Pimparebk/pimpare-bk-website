@@ -1423,3 +1423,22 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   content:none!important;
   display:none!important;
 }
+
+
+/* ड्रॉपडाउन उपटॅबची उंची कमी: मुख्य मेनू किंवा इतर बटणांवर परिणाम नाही */
+.main-nav .nav-dropdown-menu{
+  padding:5px!important;
+}
+.main-nav .nav-dropdown-menu a{
+  min-height:0!important;
+  padding:8px 12px!important;
+  line-height:1.35!important;
+  margin:1px 0!important;
+  border-radius:7px!important;
+  transition:background-color .18s ease,color .18s ease!important;
+}
+.main-nav .nav-dropdown-menu a:hover,
+.main-nav .nav-dropdown-menu a:focus-visible{
+  background:#fff1de!important;
+  color:#8e4b08!important;
+}
