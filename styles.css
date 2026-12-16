@@ -1390,88 +1390,87 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 }
 
 
-/* ससा उजवीकडून डावीकडे मोठ्या उड्या मारत जाणे */
+/* नैसर्गिक सशाची उडी: शरीर, पुढचे व मागचे पाय स्वतंत्रपणे हलतात */
 .header-bunny{
-  right:0;
-  bottom:0;
-  width:176px;
-  height:122px;
-  opacity:0;
-  animation:bunny-big-journey 9.5s linear infinite;
+  position:absolute;z-index:2;right:0;bottom:-1px;
+  width:198px;height:138px;pointer-events:none;opacity:0;
+  animation:bunny-cross-header 10.8s linear infinite;
 }
-.bunny-art{
-  transform:scaleX(-1);
-  transform-origin:center;
+.bunny-art{display:block;width:100%;height:100%;overflow:visible}
+.bunny-sprite{
+  transform-box:fill-box;transform-origin:55% 90%;
+  animation:bunny-leap-cycle 1.12s cubic-bezier(.42,0,.58,1) infinite;
 }
-.bunny-action{
-  transform-box:fill-box;
-  transform-origin:50% 100%;
-  animation:bunny-big-hop 1.05s cubic-bezier(.35,.05,.55,.95) infinite;
+.bunny-body-group{
+  transform-box:fill-box;transform-origin:55% 65%;
+  animation:bunny-body-flight 1.12s ease-in-out infinite;
 }
-.bunny-head{animation:none}
-.bunny-ears{
-  transform-box:fill-box;
-  transform-origin:50% 100%;
-  animation:bunny-big-ears 1.05s ease-in-out infinite;
+.bunny-hind-near,.bunny-hind-far{
+  transform-box:fill-box;transform-origin:22% 28%;
+  animation:bunny-hind-drive 1.12s ease-in-out infinite;
 }
-.bunny-front-legs{
-  transform-box:fill-box;
-  transform-origin:50% 0;
-  animation:bunny-big-front-legs 1.05s ease-in-out infinite;
+.bunny-front-near,.bunny-front-far{
+  transform-box:fill-box;transform-origin:70% 8%;
+  animation:bunny-front-reach 1.12s ease-in-out infinite;
 }
-.bunny-back-legs{
-  transform-box:fill-box;
-  transform-origin:75% 30%;
-  animation:bunny-big-back-legs 1.05s ease-in-out infinite;
+.bunny-neck-head{
+  transform-box:fill-box;transform-origin:78% 72%;
+  animation:bunny-head-bob 1.12s ease-in-out infinite;
 }
-.bunny-dig-paw,.bunny-eye,.bunny-blink,.bunny-nose,.bunny-dust,.bunny-trail{
-  animation:none!important;
-}
-.bunny-blink,.bunny-dust,.bunny-trail{opacity:0}
-.bunny-shadow{
-  transform-box:fill-box;
-  transform-origin:center;
-  animation:bunny-big-shadow 1.05s ease-in-out infinite;
-}
-@keyframes bunny-big-journey{
-  0%{opacity:0;transform:translateX(190px)}
+.bunny-shadow{transform-box:fill-box;transform-origin:center;animation:bunny-ground-shadow 1.12s ease-in-out infinite}
+@keyframes bunny-cross-header{
+  0%{opacity:0;transform:translateX(210px)}
   5%{opacity:1}
-  92%{opacity:1;transform:translateX(calc(-100vw - 190px))}
-  100%{opacity:0;transform:translateX(calc(-100vw - 220px))}
+  91%{opacity:1;transform:translateX(calc(-100vw - 220px))}
+  100%{opacity:0;transform:translateX(calc(-100vw - 240px))}
 }
-@keyframes bunny-big-hop{
+/* crouch -> मागच्या पायांनी जोर -> हवेत ताण -> पुढच्या पायांवर उतरणे */
+@keyframes bunny-leap-cycle{
   0%,100%{transform:translateY(0) scaleX(1) scaleY(.94)}
-  12%{transform:translateY(5px) scaleX(1.12) scaleY(.78)}
-  42%{transform:translateY(-38px) scaleX(.94) scaleY(1.08)}
-  58%{transform:translateY(-34px) scaleX(.96) scaleY(1.04)}
-  82%{transform:translateY(0) scaleX(1.08) scaleY(.84)}
+  12%{transform:translateY(5px) scaleX(1.08) scaleY(.82)}
+  27%{transform:translateY(-29px) scaleX(.96) scaleY(1.05)}
+  48%{transform:translateY(-35px) scaleX(.98) scaleY(1.02)}
+  68%{transform:translateY(-23px) scaleX(1.02) scaleY(.98)}
+  83%{transform:translateY(0) scaleX(1.1) scaleY(.82)}
 }
-@keyframes bunny-big-ears{
+@keyframes bunny-body-flight{
   0%,12%,100%{transform:rotate(0)}
-  42%{transform:rotate(-13deg)}
-  58%{transform:rotate(-7deg)}
-  82%{transform:rotate(5deg)}
+  27%,48%{transform:rotate(-5deg)}
+  68%{transform:rotate(-2deg)}
+  83%{transform:rotate(3deg)}
 }
-@keyframes bunny-big-front-legs{
+@keyframes bunny-hind-drive{
+  0%,100%{transform:rotate(0)}
+  12%{transform:rotate(28deg)}
+  27%,48%{transform:rotate(58deg)}
+  68%{transform:rotate(24deg)}
+  83%{transform:rotate(-12deg)}
+}
+@keyframes bunny-front-reach{
+  0%,12%{transform:rotate(0)}
+  27%,48%{transform:rotate(-48deg)}
+  68%{transform:rotate(-26deg)}
+  83%{transform:rotate(18deg)}
+  100%{transform:rotate(0)}
+}
+@keyframes bunny-head-bob{
   0%,12%,100%{transform:rotate(0)}
-  42%,58%{transform:rotate(-18deg)}
-  82%{transform:rotate(12deg)}
+  27%,48%{transform:rotate(-4deg)}
+  68%{transform:rotate(2deg)}
+  83%{transform:rotate(5deg)}
 }
-@keyframes bunny-big-back-legs{
-  0%,12%,100%{transform:rotate(0)}
-  42%,58%{transform:rotate(22deg)}
-  82%{transform:rotate(-12deg)}
-}
-@keyframes bunny-big-shadow{
-  0%,100%{transform:scaleX(1);opacity:.7}
-  12%{transform:scaleX(1.22);opacity:.9}
-  42%,58%{transform:scaleX(.62);opacity:.3}
-  82%{transform:scaleX(1.16);opacity:.85}
+@keyframes bunny-ground-shadow{
+  0%,100%{transform:scaleX(1);opacity:.72}
+  12%{transform:scaleX(1.18);opacity:.9}
+  27%,48%{transform:scaleX(.58);opacity:.25}
+  68%{transform:scaleX(.72);opacity:.35}
+  83%{transform:scaleX(1.2);opacity:.9}
 }
 @media(max-width:700px){
-  .header-bunny{width:124px;height:92px;right:0;bottom:0}
+  .header-bunny{width:132px;height:96px;right:0;bottom:0}
 }
 @media(prefers-reduced-motion:reduce){
   .header-bunny{animation:none;opacity:.85;transform:none}
-  .bunny-action,.bunny-ears,.bunny-front-legs,.bunny-back-legs,.bunny-shadow{animation:none}
+  .bunny-sprite,.bunny-body-group,.bunny-hind-near,.bunny-hind-far,
+  .bunny-front-near,.bunny-front-far,.bunny-neck-head,.bunny-shadow{animation:none}
 }
