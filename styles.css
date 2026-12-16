@@ -1314,3 +1314,58 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
   position:absolute;
   z-index:1003!important;
 }
+
+
+/* अंतिम दुरुस्ती: ड्रॉपडाउनला स्वतंत्र उच्च-स्तरीय navigation layer द्या.
+   Sticky/overflow आणि mobile मधील position:static मुळे होणारे clipping टाळा. */
+.main-nav{
+  position:relative!important;
+  top:auto!important;
+  z-index:99999!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  overflow-x:visible!important;
+  overflow-y:visible!important;
+  transform:none!important;
+  contain:none!important;
+}
+.main-nav .nav-dropdown,
+.main-nav .nav-dropdown.is-open{
+  position:relative!important;
+  z-index:100000!important;
+  overflow:visible!important;
+}
+.main-nav .nav-dropdown-menu{
+  position:absolute!important;
+  top:calc(100% - 1px)!important;
+  left:0!important;
+  right:auto!important;
+  z-index:100001!important;
+  display:block;
+  visibility:visible;
+  opacity:1;
+  max-height:min(70vh,560px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.main-nav .nav-dropdown-menu[hidden]{
+  display:none!important;
+}
+@media(max-width:700px){
+  .main-nav{
+    flex-wrap:wrap!important;
+    overflow:visible!important;
+  }
+  .main-nav .nav-dropdown,
+  .main-nav .nav-dropdown.is-open{
+    position:relative!important;
+  }
+  .main-nav .nav-dropdown-menu{
+    left:0!important;
+    right:auto!important;
+    width:min(285px,88vw)!important;
+    min-width:0!important;
+    max-width:88vw!important;
+    max-height:65vh!important;
+  }
+}
