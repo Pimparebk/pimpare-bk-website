@@ -1122,3 +1122,28 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .photo-remove{position:absolute;top:6px;right:6px;width:32px;height:32px;padding:0;border-radius:50%;border:0;background:rgba(8,43,85,.85);color:#fff;font-size:1rem;cursor:pointer}
 @media(max-width:560px){.admin-tab{padding:9px 12px;font-size:.95rem}.admin-logout{margin-left:0}.photo-manager{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.admin-tabbar{position:static}}
+
+
+/* स्वतंत्र Admin मेनू व्यवस्थापन */
+.admin-menu-pane .admin-data-manager{background:#f7faff}
+.menu-editor-list{display:grid;gap:11px;margin:16px 0}
+.menu-editor-row{display:grid;grid-template-columns:1fr 1.2fr 1.4fr auto;align-items:end;gap:10px;padding:13px;border:1px solid #dce6f1;border-radius:13px;background:#fff}
+.menu-editor-row.is-child{margin-left:22px;border-left:4px solid #e8a04b;background:#fffdfa}
+.menu-editor-row-heading{grid-column:1/-1;display:flex;justify-content:space-between;gap:10px;color:#173b63}
+.menu-editor-row-heading small{color:#8795a6;font-size:.72rem}
+.menu-editor-row label,.menu-add-box label{display:flex;flex-direction:column;gap:5px;color:#173b63;font-weight:700;min-width:0}
+.menu-editor-row input:not([type=checkbox]),.menu-editor-row select,.menu-add-box input,.menu-add-box select{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1px solid #ccd9e8;border-radius:9px;background:#fff;font:inherit}
+.menu-visible-label{grid-column:1/-1;display:flex!important;flex-direction:row!important;align-items:center;gap:8px!important;font-size:.9rem}
+.menu-visible-label input{width:18px;height:18px}
+.menu-row-actions{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}
+.menu-row-actions button{padding:7px 11px;border-radius:8px}
+.menu-row-actions .danger{color:#a52d26;border-color:#e6b8b5}
+.menu-add-box{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:18px 0;padding:16px;border:1px dashed #b9cadd;border-radius:13px;background:#fff}
+.menu-add-box h4,.menu-add-box p{grid-column:1/-1;margin:0}
+.menu-add-box p{font-size:.88rem}
+#menu-save-status{min-height:1.5em;font-weight:700;color:#17623a}
+@media(max-width:760px){
+ .menu-editor-row{grid-template-columns:1fr}
+ .menu-editor-row.is-child{margin-left:10px}
+ .menu-add-box{grid-template-columns:1fr}
+}
