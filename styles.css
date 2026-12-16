@@ -1288,3 +1288,29 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
     overflow-y:auto;
   }
 }
+
+
+/* उपमेनू पुढील विभागांच्या मागे जाण्याची समस्या: हेडरचा stacking order आणि overflow दुरुस्त */
+.site-header{
+  position:relative;
+  z-index:1000!important;
+  overflow:visible!important;
+  isolation:auto!important;
+}
+.main-nav{
+  position:sticky;
+  top:0;
+  z-index:1001!important;
+  overflow:visible!important;
+  overflow-x:visible!important;
+  overflow-y:visible!important;
+}
+.main-nav .nav-dropdown,
+.main-nav .nav-dropdown.is-open{
+  position:relative;
+  z-index:1002!important;
+}
+.main-nav .nav-dropdown-menu{
+  position:absolute;
+  z-index:1003!important;
+}
