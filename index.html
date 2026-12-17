@@ -52,7 +52,15 @@
           <a href="#work-panel-growth" data-work-category="growth">ग्रामविकास उपक्रम</a>
         </div>
       </div>
-      <a href="#services" data-panel="services" data-side="right">▣ <span>नागरिक सेवा</span></a>
+      <div class="nav-dropdown" id="services-dropdown">
+        <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="services-menu">▣ <span>नागरिक सेवा</span><span class="dropdown-caret" aria-hidden="true">⌄</span></button>
+        <div class="nav-dropdown-menu" id="services-menu" hidden>
+          <a href="#service-birth-death" data-service-category="birth-death">जन्म व मृत्यू नोंदणी</a>
+          <a href="#service-certificates" data-service-category="certificates">नमुने व दाखले</a>
+          <a href="#service-tax-water" data-service-category="tax-water">कर व पाणीपट्टी</a>
+          <a href="#service-complaint" data-service-category="complaint">नागरिक तक्रार नोंदणी</a>
+        </div>
+      </div>
       <div class="nav-dropdown" id="contact-dropdown">
         <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="contact-menu">☎ <span>संपर्क</span><span class="dropdown-caret" aria-hidden="true">⌄</span></button>
         <div class="nav-dropdown-menu" id="contact-menu" hidden>
@@ -179,11 +187,11 @@
       <section class="panel-section" id="services">
         <div class="section-heading"><span class="heading-kicker">नागरिकांसाठी</span><h2>नागरिक सेवा</h2></div>
         <div class="service-list">
-          <article class="service-item"><strong>जन्म व मृत्यू नोंदणी</strong><p>नोंदणीसंबंधी माहितीसाठी ग्रामपंचायत कार्यालयाशी संपर्क साधा.</p></article>
-          <article class="service-item"><strong>नमुने व दाखले</strong><p>आवश्यक कागदपत्रे आणि अर्ज प्रक्रियेची माहिती कार्यालयातून मिळवा.</p></article>
-          <article class="service-item"><strong>कर व पाणीपट्टी</strong><p>ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.</p></article>
+          <article class="service-item" id="service-birth-death"><strong>जन्म व मृत्यू नोंदणी</strong><p>नोंदणीसंबंधी माहितीसाठी ग्रामपंचायत कार्यालयाशी संपर्क साधा.</p></article>
+          <article class="service-item" id="service-certificates"><strong>नमुने व दाखले</strong><p>आवश्यक कागदपत्रे आणि अर्ज प्रक्रियेची माहिती कार्यालयातून मिळवा.</p></article>
+          <article class="service-item" id="service-tax-water"><strong>कर व पाणीपट्टी</strong><p>ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.</p></article>
         </div>
-        <section class="citizen-complaint-card" aria-labelledby="complaint-heading">
+        <section class="citizen-complaint-card" id="service-complaint" aria-labelledby="complaint-heading">
           <h3 id="complaint-heading">नागरिक तक्रार नोंदणी</h3>
           <p>गावातील समस्या किंवा तक्रार ग्रामपंचायतीपर्यंत पोहोचवण्यासाठी खालील माहिती भरा.</p>
           <form id="complaint-form">
