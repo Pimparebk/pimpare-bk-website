@@ -1539,3 +1539,52 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .citizen-auth-back{align-self:flex-start;padding:4px 0!important;border:0!important;background:transparent!important;color:#1763a5!important;font-weight:700;cursor:pointer}
 #citizen-signup-form[hidden],#citizen-login-form[hidden],#citizen-auth-forms[hidden],#citizen-auth-choice[hidden],#complaint-form[hidden]{display:none!important}
 @media(max-width:560px){.citizen-auth-choice-grid{grid-template-columns:1fr}.citizen-auth-choice-card{min-height:116px}}
+
+
+/* Login बटन मुख्य मेनूच्या उजव्या टोकाला नैसर्गिकरीत्या बसवा */
+.main-nav .nav-login-group{
+  position:relative!important;
+  right:auto!important;
+  margin:5px 0 5px auto!important;
+  flex:0 0 auto;
+  align-self:stretch;
+}
+.main-nav .nav-login-toggle{
+  min-height:44px;
+  height:auto;
+  padding:8px 17px;
+  border:1.5px solid #ffc47f;
+  border-radius:999px;
+  background:rgba(255,255,255,.07)!important;
+  color:#fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.12);
+}
+.main-nav .nav-login-toggle:hover,
+.main-nav .nav-login-group.is-open .nav-login-toggle{
+  background:#f28c28!important;
+  border-color:#f28c28;
+  color:#082b55!important;
+}
+.main-nav .nav-login-toggle::after{display:none!important}
+.main-nav #login-menu{
+  left:auto!important;
+  right:0!important;
+  transform:none!important;
+  min-width:190px;
+}
+@media(max-width:800px){
+  .main-nav .nav-login-group{
+    position:relative!important;
+    right:auto!important;
+    margin:5px 0 5px auto!important;
+  }
+  .main-nav .nav-login-toggle{
+    min-height:40px;
+    padding:7px 13px;
+    font-size:.9rem;
+  }
+  .main-nav #login-menu{
+    left:auto!important;
+    right:0!important;
+  }
+}
