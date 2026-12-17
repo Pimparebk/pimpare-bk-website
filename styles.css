@@ -1518,3 +1518,17 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #service-complaint{margin-top:0}
 #service-complaint .service-back-button{margin-bottom:12px}
 @media(max-width:620px){.service-hub-grid{grid-template-columns:1fr;gap:10px}.service-hub-card{min-height:138px;padding:16px}.service-detail-heading h2{font-size:1.22rem}.service-info-card{padding:16px}}
+
+
+/* नागरिक तक्रार: खाते तयार करा / लॉगिन निवड स्क्रीन */
+.citizen-auth-choice{display:grid;gap:14px}
+.citizen-auth-intro{margin:0;color:#53677d;line-height:1.7}
+.citizen-auth-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.citizen-auth-choice-card{display:flex;min-height:145px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:18px 14px;border:1px solid #d7e3f0;border-radius:15px;background:linear-gradient(145deg,#fff,#f3f8ff);color:#082b55;cursor:pointer;text-align:center;transition:transform .18s,border-color .18s,box-shadow .18s}
+.citizen-auth-choice-card:hover,.citizen-auth-choice-card:focus-visible{transform:translateY(-2px);border-color:#e9a34e;box-shadow:0 8px 20px rgba(8,43,85,.09);outline:none}
+.citizen-auth-choice-card strong{font-size:1rem}
+.citizen-auth-choice-card small{color:#65778b;font-size:.84rem}
+.citizen-auth-choice-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#eaf2fb;color:#0d477e;font-size:1.5rem;font-weight:800}
+.citizen-auth-back{align-self:flex-start;padding:4px 0!important;border:0!important;background:transparent!important;color:#1763a5!important;font-weight:700;cursor:pointer}
+#citizen-signup-form[hidden],#citizen-login-form[hidden],#citizen-auth-forms[hidden],#citizen-auth-choice[hidden],#complaint-form[hidden]{display:none!important}
+@media(max-width:560px){.citizen-auth-choice-grid{grid-template-columns:1fr}.citizen-auth-choice-card{min-height:116px}}
