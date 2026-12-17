@@ -200,6 +200,7 @@ function configured(){return SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.
 if(configured()){
  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
  loadSiteContent();loadNotices();renderHomeWorks();loadPublishedWorks();
+ refreshCitizenAccount();
 }else{
  noticeList.innerHTML='<p class="muted">सूचना लवकरच येथे प्रसिद्ध होतील.</p>';
  statusEl.textContent="";
@@ -985,21 +986,94 @@ async function loadAdminComplaints(){
   card.append(title,details,desc,date,statusLabel,status,replyLabel,reply,save);list.append(card);
  });
 }
+function setCitizenAuthMessage(message,isError=false){
+ const el=$("citizen-auth-status");if(!el)return;
+ el.textContent=message;el.classList.toggle("error-text",isError);
+}
+async function loadCitizenComplaints(){
+ const list=$("citizen-my-complaints");if(!list||!supabaseClient)return;
+ const {data:{user}}=await supabaseClient.auth.getUser();
+ if(!user||user.is_anonymous){list.textContent="तक्रारी पाहण्यासाठी नागरिक लॉगिन करा.";return;}
+ list.textContent="तुमच्या तक्रारी लोड होत आहेत...";
+ const {data,error}=await supabaseClient.from("complaints")
+  .select("id,title,category,description,location,status,admin_reply,created_at")
+  .eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);
+ list.replaceChildren();
+ if(error){list.textContent="तक्रारी लोड झाल्या नाहीत. पुन्हा प्रयत्न करा.";console.error("Citizen complaints:",error.message);return;}
+ if(!data?.length){list.textContent="तुम्ही अद्याप कोणतीही तक्रार नोंदवलेली नाही.";return;}
+ data.forEach(item=>{
+  const card=document.createElement("article");card.className="citizen-complaint-entry";
+  const title=document.createElement("h4");title.textContent=item.title||"तक्रार";
+  const ref=document.createElement("small");ref.textContent="संदर्भ क्रमांक: "+item.id.slice(0,8).toUpperCase();
+  const status=document.createElement("strong");status.className="citizen-complaint-status";status.textContent="स्थिती: "+(item.status||"प्राप्त झाली");
+  const date=document.createElement("small");date.textContent=item.created_at?new Date(item.created_at).toLocaleString("mr-IN"):"";
+  const desc=document.createElement("p");desc.textContent=item.description||"";
+  card.append(title,ref,status,date,desc);
+  if(item.admin_reply){const reply=document.createElement("p");reply.className="citizen-admin-reply";reply.textContent="ग्रामपंचायतीचे उत्तर: "+item.admin_reply;card.append(reply);}
+  list.append(card);
+ });
+}
+async function refreshCitizenAccount(){
+ if(!supabaseClient)return;
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(session?.user?.is_anonymous){await supabaseClient.auth.signOut();return;}
+ const active=Boolean(session?.user&&!isAdmin);
+ $("citizen-auth-forms").hidden=active;
+ $("citizen-account-active").hidden=!active;
+ if(active){
+  $("citizen-account-email").textContent="लॉगिन: "+session.user.email;
+  await loadCitizenComplaints();
+ }
+}
+$("citizen-signup-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!supabaseClient){setCitizenAuthMessage("लॉगिन सेवा उपलब्ध नाही.",true);return;}
+ const email=$("citizen-signup-email").value.trim().toLowerCase();
+ const password=$("citizen-signup-password").value;
+ if(password!==$("citizen-signup-confirm").value){setCitizenAuthMessage("दोन्ही पासवर्ड जुळत नाहीत.",true);return;}
+ const button=e.submitter;button.disabled=true;setCitizenAuthMessage("खाते तयार करत आहोत...");
+ const {data,error}=await supabaseClient.auth.signUp({
+  email,password,options:{
+   data:{full_name:$("citizen-signup-name").value.trim()},
+   emailRedirectTo:window.location.origin+window.location.pathname
+  }
+ });
+ button.disabled=false;
+ if(error){setCitizenAuthMessage("खाते तयार झाले नाही. ई-मेल तपासा किंवा पुन्हा प्रयत्न करा.",true);console.error("Citizen signup:",error.message);return;}
+ if(data.session){setCitizenAuthMessage("खाते तयार झाले. तुम्ही लॉगिन झाला आहात.");await refreshCitizenAccount();}
+ else setCitizenAuthMessage("खाते तयार झाले. Gmail उघडून Verification Link वर क्लिक करा. त्यानंतर लॉगिन करा.");
+ $("citizen-signup-form").reset();
+});
+$("citizen-login-form")?.addEventListener("submit",async e=>{
+ e.preventDefault();if(!supabaseClient){setCitizenAuthMessage("लॉगिन सेवा उपलब्ध नाही.",true);return;}
+ const button=e.submitter;button.disabled=true;setCitizenAuthMessage("लॉगिन करत आहोत...");
+ const {data,error}=await supabaseClient.auth.signInWithPassword({
+  email:$("citizen-login-email").value.trim(),password:$("citizen-login-password").value
+ });
+ button.disabled=false;
+ if(error){setCitizenAuthMessage("लॉगिन झाले नाही. ई-मेलची पडताळणी झाली आहे का आणि पासवर्ड बरोबर आहे का तपासा.",true);console.error("Citizen login:",error.message);return;}
+ const {data:profile}=await supabaseClient.from("profiles").select("role").eq("id",data.user.id).maybeSingle();
+ if(profile?.role==="admin"){
+  await supabaseClient.auth.signOut();setCitizenAuthMessage("Admin खात्यासाठी Admin लॉगिन विभाग वापरा.",true);return;
+ }
+ setCitizenAuthMessage("लॉगिन यशस्वी.");await refreshCitizenAccount();
+});
+$("citizen-forgot-password")?.addEventListener("click",async()=>{
+ const email=$("citizen-login-email").value.trim();
+ if(!email){setCitizenAuthMessage("आधी तुमचा ई-मेल आयडी भरा.",true);return;}
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+ setCitizenAuthMessage(error?"पासवर्ड रीसेट ई-मेल पाठवता आला नाही. पुन्हा प्रयत्न करा.":"पासवर्ड रीसेट करण्यासाठी ई-मेल पाठवला आहे.",Boolean(error));
+});
+$("citizen-refresh-complaints")?.addEventListener("click",loadCitizenComplaints);
+$("citizen-logout")?.addEventListener("click",async()=>{
+ await supabaseClient.auth.signOut();$("citizen-my-complaints").replaceChildren();setCitizenAuthMessage("लॉगआउट झाले.");await refreshCitizenAccount();
+});
 $("complaint-form")?.addEventListener("submit",async event=>{
  event.preventDefault();
- const status=$("complaint-status");const button=event.submitter;
+ const status=$("complaint-status"),button=event.submitter;
  if(!supabaseClient){status.textContent="तक्रार सेवा सध्या उपलब्ध नाही.";return;}
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(!session?.user||session.user.is_anonymous){status.textContent="तक्रार नोंदवण्यासाठी आधी नागरिक लॉगिन करा.";return;}
  button.disabled=true;status.textContent="तक्रार नोंदवत आहोत...";
- let {data:{session},error:sessionError}=await supabaseClient.auth.getSession();
- if(!session){
-  const anon=await supabaseClient.auth.signInAnonymously();
-  if(anon.error){
-   button.disabled=false;
-   status.textContent="तक्रार नोंदणी सुरू करण्यासाठी Supabase मध्ये Anonymous Sign-Ins सुरू करणे आवश्यक आहे. प्रशासनाशी संपर्क साधा.";
-   console.error("Anonymous sign-in:",anon.error.message);return;
-  }
-  session=anon.data.session;
- }
  const payload={
   user_id:session.user.id,
   complainant_name:$("complainant-name").value.trim(),
@@ -1014,6 +1088,7 @@ $("complaint-form")?.addEventListener("submit",async event=>{
  if(error){status.textContent="तक्रार नोंदवता आली नाही. कृपया पुन्हा प्रयत्न करा.";console.error("Complaint submit:",error.message);return;}
  $("complaint-form").reset();
  status.textContent="तुमची तक्रार नोंदवली आहे. संदर्भ क्रमांक: "+data.id.slice(0,8).toUpperCase();
+ await loadCitizenComplaints();
 });
 async function renderHomeWorks(){
  const list=$("home-works-list");if(!list||!supabaseClient)return;
