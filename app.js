@@ -553,23 +553,51 @@ function fillHistoryCultureEditor(){
 function renderVillageStatistics(){
  const grid=$("village-stats-grid"),chart=$("statistics-chart");if(!grid||!chart)return;
  grid.replaceChildren();chart.replaceChildren();
- const basicGroup=villageStatGroups.find(group=>group.id==="basic");
- if(basicGroup){
-  const card=document.createElement("div");card.className="statistics-donut-card rise";
-  const head=document.createElement("div");head.className="statistics-donut-heading";
-  const heading=document.createElement("strong");heading.textContent=basicGroup.title;
-  const badge=document.createElement("span");badge.textContent="जनगणना २०११";
-  head.append(heading,badge);
-  const body=document.createElement("div");body.className="statistics-donut-body";
-  const list=document.createElement("div");list.className="statistics-donut-legend";
-  basicGroup.items.forEach(item=>{
-   const row=document.createElement("div");row.className="statistics-donut-legend-row";
-   const label=document.createElement("span");label.className="statistics-donut-label";label.textContent=item.label;
-   const value=document.createElement("strong");value.textContent=String(siteContent.villageStats?.[item.id]||"—");
-   row.append(label,value);list.append(row);
-  });
-  body.append(list);card.append(head,body);chart.append(card);
- }
+ const toNumber=value=>{
+  const digits=String(value??"").trim().replace(/[०-९]/g,d=>String("०१२३४५६७८९".indexOf(d))).replace(/[٬,]/g,"").replace(/\s/g,"");
+  if(!digits||!/^[-+]?\d+(\.\d+)?$/.test(digits))return null;
+  const number=Number(digits);return Number.isFinite(number)?number:null;
+ };
+ /* जनगणना २०११ मधील पुरुष व महिला संख्येवर आधारित विभागणी. */
+ const total=toNumber(siteContent.villageStats?.population)??0;
+ const card=document.createElement("div");card.className="statistics-donut-card rise";
+ const head=document.createElement("div");head.className="statistics-donut-heading";
+ const heading=document.createElement("strong");heading.textContent=siteContent.statsChartTitle||"२०११ च्या जनगणनेनुसार";
+ const badge=document.createElement("span");badge.textContent="लिंगनिहाय विभागणी";
+ head.append(heading,badge);
+ const body=document.createElement("div");body.className="statistics-donut-body";
+ const visual=document.createElement("div");visual.className="statistics-donut-visual";
+ const svgNS="http://www.w3.org/2000/svg";
+ const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 160 160");svg.setAttribute("width","180");svg.setAttribute("height","180");svg.setAttribute("role","img");svg.setAttribute("aria-label","लोकसंख्या विभागणी डोनट चार्ट");
+ const group=document.createElementNS(svgNS,"g");group.setAttribute("transform","rotate(-90 80 80)");group.setAttribute("fill","none");group.setAttribute("stroke-width","22");
+ const makeCircle=(color,dash,offset,delay)=>{
+  const circle=document.createElementNS(svgNS,"circle");
+  circle.setAttribute("class","seg");circle.setAttribute("cx","80");circle.setAttribute("cy","80");circle.setAttribute("r","60");circle.setAttribute("pathLength","100");circle.setAttribute("stroke",color);circle.setAttribute("stroke-dasharray",dash);circle.setAttribute("stroke-dashoffset",offset);
+  if(delay)circle.style.animationDelay=delay;
+  group.append(circle);
+ };
+ const base=document.createElementNS(svgNS,"circle");base.setAttribute("cx","80");base.setAttribute("cy","80");base.setAttribute("r","60");base.setAttribute("pathLength","100");base.setAttribute("stroke","#e3ecf8");group.append(base);
+ const men=toNumber(siteContent.villageStats?.men)??0;
+ const women=toNumber(siteContent.villageStats?.women)??0;
+ const genderTotal=men+women;
+ const menPct=genderTotal?men/genderTotal*100:0;
+ const womenPct=genderTotal?women/genderTotal*100:0;
+ makeCircle("#082b55",menPct+" "+(100-menPct),"0","");
+ makeCircle("#f28c28",womenPct+" "+(100-womenPct),String(-menPct),".3s");
+ svg.append(group);visual.append(svg);
+ const center=document.createElement("div");center.className="statistics-donut-center";
+ const centerLabel=document.createElement("span");centerLabel.textContent="लोकसंख्या";
+ const centerValue=document.createElement("strong");centerValue.textContent=total.toLocaleString("mr-IN");
+ center.append(centerLabel,centerValue);visual.append(center);
+ const legend=document.createElement("div");legend.className="statistics-donut-legend";
+ [["#082b55","पुरुष",men],["#f28c28","महिला",women]].forEach(([color,label,count])=>{
+  const row=document.createElement("div");row.className="statistics-donut-legend-row";
+  const swatch=document.createElement("span");swatch.className="statistics-donut-swatch";swatch.style.background=color;
+  const name=document.createElement("span");name.className="statistics-donut-label";name.textContent=label;
+  const value=document.createElement("strong");value.textContent=count.toLocaleString("mr-IN")+(genderTotal?" ("+(count/genderTotal*100).toFixed(1)+"%)":"");
+  row.append(swatch,name,value);legend.append(row);
+ });
+ body.append(visual,legend);card.append(head,body);chart.append(card);
  villageStatGroups.forEach(group=>{
   const card=document.createElement("section");card.className="village-stat-card";card.id="stats-"+group.id;
   const head=document.createElement("div");head.className="village-stat-card-header";
@@ -585,7 +613,7 @@ function renderVillageStatistics(){
    row.append(label,value);list.append(row);
   });
   card.append(list);grid.append(card);
- }); 
+ });
 }
 function showVillageDetails(groupId){
  const grid=$("village-stats-grid");if(!grid)return;
