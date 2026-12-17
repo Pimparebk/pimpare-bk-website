@@ -16,13 +16,13 @@ $("year").textContent = new Date().getFullYear();
 
 const villageStatGroups = [
   {id:"basic",title:"मूलभूत माहिती",icon:"⌂",note:"लोकसंख्या, स्त्रिया, पुरुष व कुटुंबे – जनगणना २०११",items:[
-    {id:"schoolsColleges",label:"शाळा व महाविद्यालये"},{id:"wards",label:"वार्डांची संख्या"},{id:"population",label:"एकूण लोकसंख्या"},{id:"wells",label:"विहिरी"},{id:"drinkingTanks",label:"पिण्याच्या पाण्याच्या टाक्या"},{id:"families",label:"कुटुंबांची संख्या (घरे)"},{id:"men",label:"पुरुष संख्या"},{id:"women",label:"स्त्रिया संख्या"}
+    {id:"schoolsColleges",label:"शाळा व महाविद्यालये"},{id:"wards",label:"वार्डांची संख्या"},{id:"population",label:"एकूण लोकसंख्या (जनगणना २०११)"},{id:"men",label:"पुरुष संख्या (२०११)"},{id:"women",label:"महिला संख्या (२०११)"},{id:"families",label:"कुटुंबे (२०११)"},{id:"children0to6",label:"० ते ६ वयोगटातील मुले (२०११)"},{id:"wells",label:"विहिरी"},{id:"drinkingTanks",label:"पिण्याच्या पाण्याच्या टाक्या"}
   ]},
   {id:"education",title:"शिक्षण",icon:"▤",items:[
-    {id:"anganwadis",label:"अंगणवाड्या"},{id:"primarySchools",label:"प्राथमिक शाळा"},{id:"secondarySchools",label:"माध्यमिक शाळा"},{id:"higherSecondarySchools",label:"उच्च माध्यमिक शाळा"},{id:"teachers",label:"शिक्षक संख्या"},{id:"students",label:"विद्यार्थी संख्या"},{id:"libraries",label:"ग्रंथालये"}
+    {id:"scheduledCastes",label:"अनुसूचित जाती (२०११)"},{id:"scheduledTribes",label:"अनुसूचित जमाती (२०११)"},{id:"literate",label:"साक्षर (२०११)"},{id:"illiterate",label:"निरक्षर (२०११)"},{id:"anganwadis",label:"अंगणवाड्या"},{id:"primarySchools",label:"प्राथमिक शाळा"},{id:"secondarySchools",label:"माध्यमिक शाळा"},{id:"higherSecondarySchools",label:"उच्च माध्यमिक शाळा"},{id:"teachers",label:"शिक्षक संख्या"},{id:"students",label:"विद्यार्थी संख्या"},{id:"libraries",label:"ग्रंथालये"}
   ]},
   {id:"health",title:"आरोग्य",icon:"✚",items:[
-    {id:"healthCentres",label:"प्राथमिक आरोग्य केंद्र / उपकेंद्र"},{id:"clinics",label:"दवाखाने"},{id:"medicalShops",label:"मेडिकल दुकाने"},{id:"ashaWorkers",label:"आशा वर्कर"},{id:"anganwadiWorkers",label:"अंगणवाडी सेविका"},{id:"veterinaryClinics",label:"पशुवैद्यकीय दवाखाने"}
+    {id:"totalWorkers",label:"एकूण कामगार (२०११)"},{id:"mainWorkers",label:"मुख्य कामगार (२०११)"},{id:"marginalWorkers",label:"सीमांत कामगार (२०११)"},{id:"healthCentres",label:"प्राथमिक आरोग्य केंद्र / उपकेंद्र"},{id:"clinics",label:"दवाखाने"},{id:"medicalShops",label:"मेडिकल दुकाने"},{id:"ashaWorkers",label:"आशा वर्कर"},{id:"anganwadiWorkers",label:"अंगणवाडी सेविका"},{id:"veterinaryClinics",label:"पशुवैद्यकीय दवाखाने"}
   ]},
   {id:"water",title:"पाणी व स्वच्छता",icon:"◉",items:[
     {id:"borewellsPumps",label:"बोअरवेल / हातपंप"},{id:"tapConnections",label:"नळ जोडण्या"},{id:"waterTanks",label:"पाण्याच्या टाक्या"},{id:"waterBodies",label:"तलाव / नद्या / बंधारे"},{id:"publicToilets",label:"सार्वजनिक शौचालये"},{id:"drains",label:"गटारे"}
@@ -558,12 +558,12 @@ function renderVillageStatistics(){
   if(!digits||!/^[-+]?\d+(\.\d+)?$/.test(digits))return null;
   const number=Number(digits);return Number.isFinite(number)?number:null;
  };
- /* Demo 2 चा मूळ नमुना डोनट चार्ट: 45 / 40 / 15 आणि क्रमाक्रमाने वाढणारे segments. */
+ /* जनगणना २०११ मधील पुरुष व महिला संख्येवर आधारित विभागणी. */
  const total=toNumber(siteContent.villageStats?.population)??0;
  const card=document.createElement("div");card.className="statistics-donut-card rise";
  const head=document.createElement("div");head.className="statistics-donut-heading";
  const heading=document.createElement("strong");heading.textContent=siteContent.statsChartTitle||"२०११ च्या जनगणनेनुसार";
- const badge=document.createElement("span");badge.textContent="नमुना चार्ट";
+ const badge=document.createElement("span");badge.textContent="लिंगनिहाय विभागणी";
  head.append(heading,badge);
  const body=document.createElement("div");body.className="statistics-donut-body";
  const visual=document.createElement("div");visual.className="statistics-donut-visual";
@@ -577,20 +577,24 @@ function renderVillageStatistics(){
   group.append(circle);
  };
  const base=document.createElementNS(svgNS,"circle");base.setAttribute("cx","80");base.setAttribute("cy","80");base.setAttribute("r","60");base.setAttribute("pathLength","100");base.setAttribute("stroke","#e3ecf8");group.append(base);
- makeCircle("#082b55","45 55","0","");
- makeCircle("#f28c28","40 60","-45",".3s");
- makeCircle("#4f8fd6","15 85","-85",".6s");
+ const men=toNumber(siteContent.villageStats?.men)??0;
+ const women=toNumber(siteContent.villageStats?.women)??0;
+ const genderTotal=men+women;
+ const menPct=genderTotal?men/genderTotal*100:0;
+ const womenPct=genderTotal?women/genderTotal*100:0;
+ makeCircle("#082b55",menPct+" "+(100-menPct),"0","");
+ makeCircle("#f28c28",womenPct+" "+(100-womenPct),String(-menPct),".3s");
  svg.append(group);visual.append(svg);
  const center=document.createElement("div");center.className="statistics-donut-center";
  const centerLabel=document.createElement("span");centerLabel.textContent="लोकसंख्या";
  const centerValue=document.createElement("strong");centerValue.textContent=total.toLocaleString("mr-IN");
  center.append(centerLabel,centerValue);visual.append(center);
  const legend=document.createElement("div");legend.className="statistics-donut-legend";
- [["#082b55","पुरुष","४५%"],["#f28c28","स्त्रिया","४०%"],["#4f8fd6","मुले","१५%"]].forEach(([color,label,percent])=>{
+ [["#082b55","पुरुष",men],["#f28c28","महिला",women]].forEach(([color,label,count])=>{
   const row=document.createElement("div");row.className="statistics-donut-legend-row";
   const swatch=document.createElement("span");swatch.className="statistics-donut-swatch";swatch.style.background=color;
   const name=document.createElement("span");name.className="statistics-donut-label";name.textContent=label;
-  const value=document.createElement("strong");value.textContent=percent;
+  const value=document.createElement("strong");value.textContent=count.toLocaleString("mr-IN")+(genderTotal?" ("+(count/genderTotal*100).toFixed(1)+"%)":"");
   row.append(swatch,name,value);legend.append(row);
  });
  body.append(visual,legend);card.append(head,body);chart.append(card);
