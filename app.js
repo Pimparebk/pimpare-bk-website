@@ -766,23 +766,13 @@ function renderHomeContact(){
  if(entries.length>1){[...list.children].forEach(node=>list.append(node.cloneNode(true)));list.classList.add("is-animated");list.style.setProperty("--feed-duration",Math.max(12,entries.length*3)+"s");}
 }
 
-/* विकासकामे विभागातील तीन उपटॅब */
-document.addEventListener("click",event=>{
- const tab=event.target.closest("[data-work-tab]");
- if(!tab)return;
- const section=tab.closest("#works");
- if(!section)return;
- const selected=tab.dataset.workTab;
- section.querySelectorAll("[data-work-tab]").forEach(button=>{
-  const active=button===tab;
-  button.classList.toggle("active",active);
-  button.setAttribute("aria-selected",String(active));
-  button.tabIndex=active?0:-1;
- });
- section.querySelectorAll(".works-subpanel").forEach(panel=>{
-  const active=panel.id==="work-panel-"+selected;
-  panel.classList.toggle("active",active);
-  panel.hidden=!active;
+/* विकासकामे विभागातील ड्रॉपडाउन उपविभाग — एकावेळी एकच उघडा */
+document.querySelectorAll("#works .works-category-dropdown").forEach(dropdown=>{
+ dropdown.addEventListener("toggle",()=>{
+  if(!dropdown.open)return;
+  document.querySelectorAll("#works .works-category-dropdown").forEach(other=>{
+   if(other!==dropdown)other.open=false;
+  });
  });
 });
 
