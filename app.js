@@ -86,7 +86,7 @@ const fields = {
  "edit-contact-name":"contactName","edit-contact-role":"contactRole",
  "edit-contact-phone":"contactPhone","edit-contact-note":"contactNote"
 };
-const titles = {about:"गावाची ओळख", "village-statistics-panel":"गावाची सांख्यिकी व मूलभूत माहिती","history-culture":"इतिहास व संस्कृती",notices:"महत्त्वाच्या सूचना",works:"विकासकामे व उपक्रम",services:"नागरिक सेवा","contact-body":"ग्रामपंचायत बॉडी","contact-staff":"पदाधिकारी व कर्मचारी",admin:"Admin लॉगिन"};
+const titles = {about:"गावाची ओळख", "village-statistics-panel":"गावाची सांख्यिकी व मूलभूत माहिती","history-culture":"इतिहास व संस्कृती",notices:"महत्त्वाच्या सूचना",works:"विकासकामे व उपक्रम",services:"नागरिक सेवा","service-birth-death":"जन्म-मृत्यू नोंदणी","service-certificates":"नमुने व दाखले","service-tax-water":"कर व पाणीपट्टी","service-complaint":"नागरिक तक्रार नोंदणी","contact-body":"ग्रामपंचायत बॉडी","contact-staff":"पदाधिकारी व कर्मचारी",admin:"Admin लॉगिन"};
 function openPanel(id, side="right") {
   const target = $(id);
   if (!target || !target.classList.contains("panel-section") || !panel || !backdrop) return;
@@ -833,7 +833,7 @@ document.addEventListener("click",event=>{
  if(section)openPanel("works","center");
 });
 
-/* नागरिक सेवा ड्रॉपडाउनमधून संबंधित सेवा थेट उघडा */
+/* नागरिक सेवा ड्रॉपडाउनमधून स्वतंत्र सेवा पॅनेल उघडा */
 document.addEventListener("click",event=>{
  const serviceLink=event.target.closest(".main-nav [data-service-category]");
  if(!serviceLink)return;
@@ -842,10 +842,7 @@ document.addEventListener("click",event=>{
  document.querySelectorAll(".main-nav .nav-dropdown-menu").forEach(m=>m.hidden=true);
  document.querySelectorAll(".main-nav .nav-dropdown-toggle").forEach(t=>t.setAttribute("aria-expanded","false"));
  document.querySelectorAll(".main-nav .nav-dropdown").forEach(d=>d.classList.remove("is-open"));
- openPanel("services","center");
- requestAnimationFrame(()=>{
-  document.getElementById("service-"+selected)?.scrollIntoView({behavior:"smooth",block:"center"});
- });
+ openPanel("service-"+selected,"center");
 });
 
 async function loadPublishedWorks(){
