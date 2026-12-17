@@ -210,7 +210,11 @@ function defaultMenuItems(){
   {id:"work-water",label:"पाणीपुरवठा व स्वच्छता",panel:"works",parentId:"works",order:0,visible:true},
   {id:"work-roads",label:"रस्ते व मूलभूत सुविधा",panel:"works",parentId:"works",order:1,visible:true},
   {id:"work-growth",label:"ग्रामविकास उपक्रम",panel:"works",parentId:"works",order:2,visible:true},
-  {id:"services",label:siteContent.tabServices||"नागरिक सेवा",panel:"services",parentId:"",order:4,visible:true},
+  {id:"services",label:siteContent.tabServices||"नागरिक सेवा",panel:"",parentId:"",order:4,visible:true},
+  {id:"service-birth-death",label:"जन्म व मृत्यू नोंदणी",panel:"services",parentId:"services",order:0,visible:true},
+  {id:"service-certificates",label:"नमुने व दाखले",panel:"services",parentId:"services",order:1,visible:true},
+  {id:"service-tax-water",label:"कर व पाणीपट्टी",panel:"services",parentId:"services",order:2,visible:true},
+  {id:"service-complaint",label:"नागरिक तक्रार नोंदणी",panel:"services",parentId:"services",order:3,visible:true},
   {id:"contact",label:siteContent.tabContact||"संपर्क",panel:"",parentId:"",order:5,visible:true},
   {id:"contact-body",label:"ग्रामपंचायत बॉडी",panel:"contact-body",parentId:"contact",order:0,visible:true},
   {id:"contact-staff",label:"पदाधिकारी व कर्मचारी",panel:"contact-staff",parentId:"contact",order:1,visible:true},
@@ -233,6 +237,16 @@ function renderManagedNavigation(){
    {id:"work-growth",label:"ग्रामविकास उपक्रम",panel:"works",parentId:"works",order:2,visible:true}
   );
  }
+ const servicesRoot=items.find(x=>x.id==="services");
+ if(servicesRoot&&!items.some(x=>x.parentId==="services")){
+  servicesRoot.panel="";
+  items.push(
+   {id:"service-birth-death",label:"जन्म व मृत्यू नोंदणी",panel:"services",parentId:"services",order:0,visible:true},
+   {id:"service-certificates",label:"नमुने व दाखले",panel:"services",parentId:"services",order:1,visible:true},
+   {id:"service-tax-water",label:"कर व पाणीपट्टी",panel:"services",parentId:"services",order:2,visible:true},
+   {id:"service-complaint",label:"नागरिक तक्रार नोंदणी",panel:"services",parentId:"services",order:3,visible:true}
+  );
+ }
  const roots=items.filter(x=>!x.parentId&&x.visible).sort((a,b)=>a.order-b.order);
  nav.replaceChildren();
  const iconFor=item=>item.panel==="home"?"⌂":item.panel==="admin"?"▣":item.panel==="works"?"⚒":item.panel==="notices"?"▤":item.panel==="services"?"▣":item.panel.startsWith("contact")?"☎":item.panel==="about"||item.id==="village-info"?"▦":"▤";
@@ -240,6 +254,11 @@ function renderManagedNavigation(){
   if(["work-water","work-roads","work-growth"].includes(item.id)){
    const a=document.createElement("a");a.href="#works";
    a.dataset.workCategory=item.id==="work-water"?"water":item.id==="work-roads"?"roads":"growth";
+   a.textContent=item.label;parent.append(a);return;
+  }
+  if(["service-birth-death","service-certificates","service-tax-water","service-complaint"].includes(item.id)){
+   const a=document.createElement("a");a.href="#services";
+   a.dataset.serviceCategory=item.id.replace("service-","");
    a.textContent=item.label;parent.append(a);return;
   }
   const a=document.createElement("a");a.href=item.panel==="home"?"#home":"#"+item.panel;
@@ -798,6 +817,21 @@ document.addEventListener("click",event=>{
  document.querySelectorAll(".main-nav .nav-dropdown-toggle").forEach(t=>t.setAttribute("aria-expanded","false"));
  document.querySelectorAll(".main-nav .nav-dropdown").forEach(d=>d.classList.remove("is-open"));
  if(section)openPanel("works","center");
+});
+
+/* नागरिक सेवा ड्रॉपडाउनमधून संबंधित सेवा थेट उघडा */
+document.addEventListener("click",event=>{
+ const serviceLink=event.target.closest(".main-nav [data-service-category]");
+ if(!serviceLink)return;
+ event.preventDefault();event.stopPropagation();
+ const selected=serviceLink.dataset.serviceCategory;
+ document.querySelectorAll(".main-nav .nav-dropdown-menu").forEach(m=>m.hidden=true);
+ document.querySelectorAll(".main-nav .nav-dropdown-toggle").forEach(t=>t.setAttribute("aria-expanded","false"));
+ document.querySelectorAll(".main-nav .nav-dropdown").forEach(d=>d.classList.remove("is-open"));
+ openPanel("services","center");
+ requestAnimationFrame(()=>{
+  document.getElementById("service-"+selected)?.scrollIntoView({behavior:"smooth",block:"center"});
+ });
 });
 
 async function loadPublishedWorks(){
