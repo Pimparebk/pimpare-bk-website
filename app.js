@@ -766,14 +766,23 @@ function renderHomeContact(){
  if(entries.length>1){[...list.children].forEach(node=>list.append(node.cloneNode(true)));list.classList.add("is-animated");list.style.setProperty("--feed-duration",Math.max(12,entries.length*3)+"s");}
 }
 
-/* विकासकामे विभागातील ड्रॉपडाउन उपविभाग — एकावेळी एकच उघडा */
-document.querySelectorAll("#works .works-category-dropdown").forEach(dropdown=>{
- dropdown.addEventListener("toggle",()=>{
-  if(!dropdown.open)return;
-  document.querySelectorAll("#works .works-category-dropdown").forEach(other=>{
-   if(other!==dropdown)other.open=false;
-  });
+/* विकासकामे विभागातील मुख्य मेनूसारखी ड्रॉपडाउन यादी */
+document.addEventListener("click",event=>{
+ const categoryLink=event.target.closest("#works [data-work-category]");
+ if(!categoryLink)return;
+ event.preventDefault();
+ const section=document.querySelector("#works");
+ const selected=categoryLink.dataset.workCategory;
+ section.querySelectorAll(".works-category-panel").forEach(panel=>{
+  const active=panel.id==="work-panel-"+selected;
+  panel.hidden=!active;
+  panel.classList.toggle("active",active);
  });
+ const menu=section.querySelector("#works-category-menu");
+ const toggle=section.querySelector("#works-category-dropdown .nav-dropdown-toggle");
+ if(menu)menu.hidden=true;
+ if(toggle)toggle.setAttribute("aria-expanded","false");
+ section.querySelector("#works-category-dropdown")?.classList.remove("is-open");
 });
 
 async function loadPublishedWorks(){
