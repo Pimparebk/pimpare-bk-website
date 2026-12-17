@@ -1494,3 +1494,27 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 .citizen-admin-reply{padding:10px;border-radius:8px;background:#eef7f0;color:#24563a}
 .error-text{color:#b42318}
 @media(max-width:650px){.citizen-auth-grid{grid-template-columns:1fr}}
+
+
+/* नागरिक सेवा: स्वतंत्र, आकर्षक सेवा कार्ड आणि स्वतंत्र तपशील पॅनेल */
+.service-hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0 8px}
+.service-hub-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;min-height:168px;padding:19px;text-align:left;border:1px solid #dce6f1;border-radius:16px;background:linear-gradient(145deg,#fff,#f7faff);color:#173b63;box-shadow:0 7px 20px rgba(8,43,85,.055);transition:transform .2s,box-shadow .2s,border-color .2s}
+.service-hub-card:hover,.service-hub-card:focus-visible{transform:translateY(-3px);border-color:#e9a34e;box-shadow:0 12px 26px rgba(8,43,85,.11);outline:none}
+.service-hub-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#eaf2fb;color:#0d477e;font-size:1.35rem;font-weight:800}
+.service-hub-title{font-size:1.08rem;font-weight:800;color:#082b55;line-height:1.35}
+.service-hub-desc{font-size:.9rem;line-height:1.5;color:#607287}
+.service-hub-arrow{margin-top:auto;padding-top:5px;color:#a65d12;font-size:.88rem;font-weight:800}
+.service-detail-panel{padding:2px 0 18px}
+.service-back-button{display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;padding:9px 13px;border:1px solid #d7e2ee;border-radius:9px;background:#f4f8fc;color:#17466f;font-size:.92rem;font-weight:700}
+.service-back-button:hover{background:#e8f1fa}
+.service-detail-heading{display:flex;align-items:center;gap:14px;margin:3px 0 20px}
+.service-detail-heading h2{margin:3px 0 0;color:#082b55;font-size:1.45rem}
+.service-detail-icon{display:grid;place-items:center;flex:0 0 54px;width:54px;height:54px;border-radius:15px;background:#edf4fb;color:#0d477e;font-size:1.6rem;font-weight:800}
+.service-info-card{padding:20px;border:1px solid #dce6f1;border-radius:15px;background:linear-gradient(145deg,#fff,#f8fbff);box-shadow:0 8px 22px rgba(8,43,85,.055)}
+.service-info-card h3{margin:0 0 10px;color:#123e68}
+.service-info-card p{line-height:1.8;color:#53677d}
+.service-help-note{padding:11px 13px;border-left:3px solid #e9a34e;background:#fff8ef;border-radius:7px;font-size:.9rem}
+.service-contact-link{display:inline-flex;margin-top:7px;padding:10px 14px;border-radius:9px;background:#edf5ff;color:#0c4c89;text-decoration:none;font-weight:800}
+#service-complaint{margin-top:0}
+#service-complaint .service-back-button{margin-bottom:12px}
+@media(max-width:620px){.service-hub-grid{grid-template-columns:1fr;gap:10px}.service-hub-card{min-height:138px;padding:16px}.service-detail-heading h2{font-size:1.22rem}.service-info-card{padding:16px}}
