@@ -1472,3 +1472,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 #works .works-category-content h3{margin:0 0 7px;color:var(--navy);font-size:1.08rem}
 #works .works-category-content p{margin:0;color:var(--muted);line-height:1.8;white-space:pre-wrap}
 #works .works-category-panel[hidden]{display:none!important}
+
+
+/* नागरिक खाते व तक्रार पाठपुरावा */
+.citizen-account-box{margin:18px 0;padding:16px;border:1px solid #d9e4f0;border-radius:14px;background:#f8fbff}
+.citizen-auth-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.citizen-auth-form{padding:14px;border:1px solid #e0e8f1;border-radius:12px;background:#fff;display:flex;flex-direction:column;gap:10px}
+.citizen-auth-form h4{margin:0 0 4px;color:#082b55}
+.citizen-auth-form label{display:flex;flex-direction:column;gap:5px;font-weight:600;color:#173b63}
+.citizen-auth-form input{width:100%;box-sizing:border-box;padding:10px 11px;border:1px solid #cfdae8;border-radius:9px;font:inherit}
+.citizen-auth-form button,.citizen-account-actions button{padding:9px 13px;border:1px solid #f28c28;border-radius:9px;background:#f28c28;color:#082b55;font-weight:700}
+.citizen-auth-form .citizen-link-button{padding:3px 0;border:0;background:transparent;color:#1763a5;text-align:left;font-weight:600}
+.citizen-account-email{font-weight:700;color:#173b63;overflow-wrap:anywhere}
+.citizen-account-actions{display:flex;gap:9px;flex-wrap:wrap}
+.citizen-account-actions .citizen-secondary-button{background:#fff;border-color:#cbd7e5;color:#29435e}
+.citizen-my-complaints{display:grid;gap:10px;margin-top:14px}
+.citizen-complaint-entry{padding:13px;border:1px solid #dce6f0;border-radius:11px;background:#fff;display:grid;gap:6px}
+.citizen-complaint-entry h4{margin:0;color:#082b55}
+.citizen-complaint-entry small{color:#62758a}
+.citizen-complaint-status{color:#17633b}
+.citizen-admin-reply{padding:10px;border-radius:8px;background:#eef7f0;color:#24563a}
+.error-text{color:#b42318}
+@media(max-width:650px){.citizen-auth-grid{grid-template-columns:1fr}}
