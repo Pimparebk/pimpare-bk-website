@@ -206,7 +206,10 @@ function defaultMenuItems(){
   {id:"village-statistics-panel",label:"गावाची सांख्यिकी व मूलभूत माहिती",panel:"village-statistics-panel",parentId:"village-info",order:1,visible:true},
   {id:"history-culture",label:"इतिहास व संस्कृती",panel:"history-culture",parentId:"village-info",order:2,visible:true},
   {id:"notices",label:siteContent.tabNotices||"सूचना",panel:"notices",parentId:"",order:2,visible:true},
-  {id:"works",label:siteContent.tabWorks||"विकासकामे",panel:"works",parentId:"",order:3,visible:true},
+  {id:"works",label:siteContent.tabWorks||"विकासकामे",panel:"",parentId:"",order:3,visible:true},
+  {id:"work-water",label:"पाणीपुरवठा व स्वच्छता",panel:"works",parentId:"works",order:0,visible:true},
+  {id:"work-roads",label:"रस्ते व मूलभूत सुविधा",panel:"works",parentId:"works",order:1,visible:true},
+  {id:"work-growth",label:"ग्रामविकास उपक्रम",panel:"works",parentId:"works",order:2,visible:true},
   {id:"services",label:siteContent.tabServices||"नागरिक सेवा",panel:"services",parentId:"",order:4,visible:true},
   {id:"contact",label:siteContent.tabContact||"संपर्क",panel:"",parentId:"",order:5,visible:true},
   {id:"contact-body",label:"ग्रामपंचायत बॉडी",panel:"contact-body",parentId:"contact",order:0,visible:true},
@@ -220,10 +223,25 @@ function currentMenuItems(){
 }
 function renderManagedNavigation(){
  const nav=document.querySelector(".main-nav");if(!nav)return;
- const items=currentMenuItems(),roots=items.filter(x=>!x.parentId&&x.visible).sort((a,b)=>a.order-b.order);
+ const items=currentMenuItems();
+ const workRoot=items.find(x=>x.id==="works");
+ if(workRoot&&!items.some(x=>x.parentId==="works")){
+  workRoot.panel="";
+  items.push(
+   {id:"work-water",label:"पाणीपुरवठा व स्वच्छता",panel:"works",parentId:"works",order:0,visible:true},
+   {id:"work-roads",label:"रस्ते व मूलभूत सुविधा",panel:"works",parentId:"works",order:1,visible:true},
+   {id:"work-growth",label:"ग्रामविकास उपक्रम",panel:"works",parentId:"works",order:2,visible:true}
+  );
+ }
+ const roots=items.filter(x=>!x.parentId&&x.visible).sort((a,b)=>a.order-b.order);
  nav.replaceChildren();
  const iconFor=item=>item.panel==="home"?"⌂":item.panel==="admin"?"▣":item.panel==="works"?"⚒":item.panel==="notices"?"▤":item.panel==="services"?"▣":item.panel.startsWith("contact")?"☎":item.panel==="about"||item.id==="village-info"?"▦":"▤";
  const addLink=(item,parent)=>{
+  if(["work-water","work-roads","work-growth"].includes(item.id)){
+   const a=document.createElement("a");a.href="#works";
+   a.dataset.workCategory=item.id==="work-water"?"water":item.id==="work-roads"?"roads":"growth";
+   a.textContent=item.label;parent.append(a);return;
+  }
   const a=document.createElement("a");a.href=item.panel==="home"?"#home":"#"+item.panel;
   if(item.panel==="home")a.dataset.home="";
   else a.dataset.panel=item.panel;
@@ -766,23 +784,20 @@ function renderHomeContact(){
  if(entries.length>1){[...list.children].forEach(node=>list.append(node.cloneNode(true)));list.classList.add("is-animated");list.style.setProperty("--feed-duration",Math.max(12,entries.length*3)+"s");}
 }
 
-/* विकासकामे विभागातील मुख्य मेनूसारखी ड्रॉपडाउन यादी */
+/* मुख्य मेनूमधील विकासकामे ड्रॉपडाउनमधून संबंधित उपविभाग उघडा */
 document.addEventListener("click",event=>{
- const categoryLink=event.target.closest("#works [data-work-category]");
+ const categoryLink=event.target.closest(".main-nav [data-work-category]");
  if(!categoryLink)return;
- event.preventDefault();
- const section=document.querySelector("#works");
+ event.preventDefault();event.stopPropagation();
  const selected=categoryLink.dataset.workCategory;
- section.querySelectorAll(".works-category-panel").forEach(panel=>{
-  const active=panel.id==="work-panel-"+selected;
-  panel.hidden=!active;
-  panel.classList.toggle("active",active);
+ const section=document.querySelector("#works");
+ section?.querySelectorAll(".works-category-panel").forEach(p=>{
+  const active=p.id==="work-panel-"+selected;p.hidden=!active;p.classList.toggle("active",active);
  });
- const menu=section.querySelector("#works-category-menu");
- const toggle=section.querySelector("#works-category-dropdown .nav-dropdown-toggle");
- if(menu)menu.hidden=true;
- if(toggle)toggle.setAttribute("aria-expanded","false");
- section.querySelector("#works-category-dropdown")?.classList.remove("is-open");
+ document.querySelectorAll(".main-nav .nav-dropdown-menu").forEach(m=>m.hidden=true);
+ document.querySelectorAll(".main-nav .nav-dropdown-toggle").forEach(t=>t.setAttribute("aria-expanded","false"));
+ document.querySelectorAll(".main-nav .nav-dropdown").forEach(d=>d.classList.remove("is-open"));
+ if(section)openPanel("works","center");
 });
 
 async function loadPublishedWorks(){
