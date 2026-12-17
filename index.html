@@ -44,7 +44,14 @@
         </div>
       </div>
       <a href="#notices" data-panel="notices" data-side="right">▤ <span>सूचना</span></a>
-      <a href="#works" data-panel="works" data-side="left">⚒ <span>विकासकामे</span></a>
+      <div class="nav-dropdown" id="works-dropdown">
+        <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="works-menu">⚒ <span>विकासकामे</span><span class="dropdown-caret" aria-hidden="true">⌄</span></button>
+        <div class="nav-dropdown-menu" id="works-menu" hidden>
+          <a href="#work-panel-water" data-work-category="water">पाणीपुरवठा व स्वच्छता</a>
+          <a href="#work-panel-roads" data-work-category="roads">रस्ते व मूलभूत सुविधा</a>
+          <a href="#work-panel-growth" data-work-category="growth">ग्रामविकास उपक्रम</a>
+        </div>
+      </div>
       <a href="#services" data-panel="services" data-side="right">▣ <span>नागरिक सेवा</span></a>
       <div class="nav-dropdown" id="contact-dropdown">
         <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="contact-menu">☎ <span>संपर्क</span><span class="dropdown-caret" aria-hidden="true">⌄</span></button>
@@ -147,16 +154,6 @@
 
       <section class="panel-section" id="works">
         <div class="section-heading"><span class="heading-kicker">गावाच्या प्रगतीसाठी</span><h2>विकासकामे व उपक्रम</h2></div>
-        <div class="nav-dropdown works-nav-dropdown" id="works-category-dropdown">
-          <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="works-category-menu">
-            <span>विकासकामांचे विभाग</span><span class="dropdown-caret" aria-hidden="true">⌄</span>
-          </button>
-          <div class="nav-dropdown-menu" id="works-category-menu" hidden>
-            <a href="#work-panel-water" data-work-category="water">पाणीपुरवठा व स्वच्छता</a>
-            <a href="#work-panel-roads" data-work-category="roads">रस्ते व मूलभूत सुविधा</a>
-            <a href="#work-panel-growth" data-work-category="growth">ग्रामविकास उपक्रम</a>
-          </div>
-        </div>
         <div class="works-category-content" id="works-category-content" aria-live="polite">
           <section class="works-category-panel active" id="work-panel-water">
             <h3 id="work-water-heading">पाणीपुरवठा व स्वच्छता</h3>
