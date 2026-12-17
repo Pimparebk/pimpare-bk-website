@@ -68,7 +68,13 @@
           <a href="#contact-staff" data-panel="contact-staff">पदाधिकारी व कर्मचारी</a>
         </div>
       </div>
-      <a class="nav-admin" href="#admin" data-panel="admin" data-side="left"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg> <span>Admin</span></a>
+      <div class="nav-dropdown nav-login-group" id="login-dropdown">
+        <button class="nav-dropdown-toggle nav-login-toggle" type="button" aria-expanded="false" aria-controls="login-menu"><span aria-hidden="true">↪</span><span>Login</span><span class="dropdown-caret" aria-hidden="true">⌄</span></button>
+        <div class="nav-dropdown-menu" id="login-menu" hidden>
+          <a href="#admin" data-panel="admin">Admin Login</a>
+          <a href="#service-complaint" data-login-target="citizen">नागरिक Login</a>
+        </div>
+      </div>
   </nav>
 
   <main class="home-main">
