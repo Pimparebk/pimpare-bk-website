@@ -140,6 +140,19 @@ document.addEventListener("click", event => {
     const dropdown = dropdownToggle.closest(".nav-dropdown");
     const menu = dropdown?.querySelector(".nav-dropdown-menu");
     const willOpen = dropdownToggle.getAttribute("aria-expanded") !== "true";
+    /* एकावेळी फक्त एकच उपमेनू उघडा ठेवा */
+    document.querySelectorAll(".main-nav .nav-dropdown").forEach(other => {
+      if (other === dropdown) return;
+      other.classList.remove("is-open");
+      other.querySelector(".nav-dropdown-menu")?.setAttribute("hidden", "");
+      other.querySelector(".nav-dropdown-toggle")?.setAttribute("aria-expanded", "false");
+    });
+    document.querySelectorAll(".main-nav .nav-dropdown-menu").forEach(otherMenu => {
+      if (otherMenu !== menu) otherMenu.hidden = true;
+    });
+    document.querySelectorAll(".main-nav .nav-dropdown-toggle").forEach(otherToggle => {
+      if (otherToggle !== dropdownToggle) otherToggle.setAttribute("aria-expanded", "false");
+    });
     dropdownToggle.setAttribute("aria-expanded", String(willOpen));
     if (menu) menu.hidden = !willOpen;
     dropdown?.classList.toggle("is-open", willOpen);
