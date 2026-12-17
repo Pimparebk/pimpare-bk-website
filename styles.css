@@ -246,13 +246,15 @@ button.secondary{background:#e9eff7;color:var(--navy);margin-top:12px}
 .statistics-details-button span{font-size:.88rem;font-weight:800}
 .statistics-details-button small{font-size:.68rem;color:#718198}
 .statistics-chart-wrap{min-width:0;width:100%;padding:14px 12px 4px;border:1px solid #e3eaf2;border-radius:16px;background:#fff;box-shadow:0 10px 28px rgba(16,45,82,.09);overflow:hidden}
-.statistics-chart{width:100%;min-width:0}
-.statistics-chart svg{display:block;width:100%;height:auto;overflow:visible;font-family:"Noto Sans Devanagari","Hind Vadodara",sans-serif}
+.statistics-chart{width:100%;min-width:0;overflow:visible}
+.home-basic-stat-card{width:100%;min-width:0}
+.home-basic-stat-card .village-stat-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:420px){.home-basic-stat-card .village-stat-list{grid-template-columns:1fr}}
 .village-stats-grid[hidden]{display:none!important}
 .village-stats-grid[hidden]{display:none!important}
 .village-stats-grid:not([hidden]){margin-top:25px;animation:fade-up .35s ease both}
 .village-stat-card{scroll-margin-top:18px}
-@media(max-width:760px){.statistics-overview{grid-template-columns:1fr;gap:22px;min-height:0}.statistics-copy .statistics-heading{text-align:center;margin-bottom:14px}.statistics-copy{text-align:center}.statistics-details-button{align-items:center}.statistics-chart-wrap{padding:10px 6px 2px}.statistics-chart svg{min-width:660px}.statistics-chart{overflow-x:auto;overflow-y:hidden}}
+@media(max-width:760px){.statistics-overview{grid-template-columns:1fr;gap:22px;min-height:0}.statistics-copy .statistics-heading{text-align:center;margin-bottom:14px}.statistics-copy{text-align:center}.statistics-details-button{align-items:center}.statistics-chart-wrap{padding:10px 6px 2px}.statistics-chart{overflow-x:auto;overflow-y:hidden}}
 
 
 
