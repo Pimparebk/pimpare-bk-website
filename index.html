@@ -185,13 +185,34 @@
       </section>
 
       <section class="panel-section" id="services">
-        <div class="section-heading"><span class="heading-kicker">नागरिकांसाठी</span><h2>नागरिक सेवा</h2></div>
-        <div class="service-list">
-          <article class="service-item" id="service-birth-death"><strong>जन्म व मृत्यू नोंदणी</strong><p>नोंदणीसंबंधी माहितीसाठी ग्रामपंचायत कार्यालयाशी संपर्क साधा.</p></article>
-          <article class="service-item" id="service-certificates"><strong>नमुने व दाखले</strong><p>आवश्यक कागदपत्रे आणि अर्ज प्रक्रियेची माहिती कार्यालयातून मिळवा.</p></article>
-          <article class="service-item" id="service-tax-water"><strong>कर व पाणीपट्टी</strong><p>ग्रामपंचायत कर आणि पाणीपट्टीबाबत कार्यालयाशी संपर्क साधा.</p></article>
+        <div class="section-heading"><span class="heading-kicker">नागरिकांसाठी</span><h2>नागरिक सेवा</h2><p>आपल्याला हवी असलेली सेवा निवडा. प्रत्येक सेवा स्वतंत्रपणे उघडेल.</p></div>
+        <div class="service-hub-grid">
+          <button class="service-hub-card service-birth" type="button" data-open-panel="service-birth-death"><span class="service-hub-icon" aria-hidden="true">✦</span><span class="service-hub-title">जन्म-मृत्यू नोंदणी</span><span class="service-hub-desc">जन्म व मृत्यू नोंदणीसंबंधी माहिती</span><span class="service-hub-arrow">सेवा पहा →</span></button>
+          <button class="service-hub-card service-certificate" type="button" data-open-panel="service-certificates"><span class="service-hub-icon" aria-hidden="true">▤</span><span class="service-hub-title">नमुने व दाखले</span><span class="service-hub-desc">अर्जाचे नमुने आणि आवश्यक दाखले</span><span class="service-hub-arrow">सेवा पहा →</span></button>
+          <button class="service-hub-card service-tax" type="button" data-open-panel="service-tax-water"><span class="service-hub-icon" aria-hidden="true">₹</span><span class="service-hub-title">कर व पाणीपट्टी</span><span class="service-hub-desc">घरपट्टी, कर आणि पाणीपट्टी माहिती</span><span class="service-hub-arrow">सेवा पहा →</span></button>
+          <button class="service-hub-card service-complaint" type="button" data-open-panel="service-complaint"><span class="service-hub-icon" aria-hidden="true">✉</span><span class="service-hub-title">नागरिक तक्रार नोंदणी</span><span class="service-hub-desc">नवीन तक्रार नोंदवा आणि पाठपुरावा पाहा</span><span class="service-hub-arrow">तक्रार विभाग उघडा →</span></button>
         </div>
-        <section class="citizen-complaint-card" id="service-complaint" aria-labelledby="complaint-heading">
+      </section>
+
+      <section class="panel-section service-detail-panel" id="service-birth-death">
+        <button class="service-back-button" type="button" data-open-panel="services">← सर्व नागरिक सेवा</button>
+        <div class="service-detail-heading"><span class="service-detail-icon">✦</span><div><span class="heading-kicker">नागरिक सेवा</span><h2>जन्म-मृत्यू नोंदणी</h2></div></div>
+        <div class="service-info-card"><h3>नोंदणीसंबंधी माहिती</h3><p>जन्म किंवा मृत्यू नोंदणीसाठी आवश्यक कागदपत्रे, अर्जाची प्रक्रिया आणि उपलब्ध नोंदींबाबत ग्रामपंचायत कार्यालयाशी संपर्क साधा.</p><p class="service-help-note">अचूक कागदपत्रे व नोंदणीची सद्यस्थिती जाणून घेण्यासाठी कार्यालयाशी संपर्क साधावा.</p><a class="service-contact-link" href="tel:9270143003">☎ ग्रामसेवक संपर्क: ९२७०१४३००३</a></div>
+      </section>
+
+      <section class="panel-section service-detail-panel" id="service-certificates">
+        <button class="service-back-button" type="button" data-open-panel="services">← सर्व नागरिक सेवा</button>
+        <div class="service-detail-heading"><span class="service-detail-icon">▤</span><div><span class="heading-kicker">नागरिक सेवा</span><h2>नमुने व दाखले</h2></div></div>
+        <div class="service-info-card"><h3>अर्ज व दाखल्यांची माहिती</h3><p>ग्रामपंचायतीमार्फत उपलब्ध असलेले अर्जाचे नमुने, दाखले, आवश्यक कागदपत्रे आणि अर्ज सादर करण्याची प्रक्रिया कार्यालयातून मिळवा.</p><p class="service-help-note">दाखल्याचा प्रकार आणि आवश्यक कागदपत्रे याबाबत आधी कार्यालयाशी खात्री करा.</p><a class="service-contact-link" href="tel:9270143003">☎ ग्रामसेवक संपर्क: ९२७०१४३००३</a></div>
+      </section>
+
+      <section class="panel-section service-detail-panel" id="service-tax-water">
+        <button class="service-back-button" type="button" data-open-panel="services">← सर्व नागरिक सेवा</button>
+        <div class="service-detail-heading"><span class="service-detail-icon">₹</span><div><span class="heading-kicker">नागरिक सेवा</span><h2>कर व पाणीपट्टी</h2></div></div>
+        <div class="service-info-card"><h3>कर भरणा व चौकशी</h3><p>घरपट्टी, इतर ग्रामपंचायत कर आणि पाणीपट्टीची थकबाकी, भरणा पद्धत व पावती याबाबत ग्रामपंचायत कार्यालयाशी संपर्क साधा.</p><p class="service-help-note">ऑनलाइन भरणा सुविधा उपलब्ध असल्याची खात्री झालेली नाही; भरण्यापूर्वी कार्यालयाशी संपर्क साधा.</p><a class="service-contact-link" href="tel:9270143003">☎ ग्रामसेवक संपर्क: ९२७०१४३००३</a></div>
+      </section>
+
+      <section class="panel-section service-detail-panel citizen-complaint-card" id="service-complaint" aria-labelledby="complaint-heading">
           <h3 id="complaint-heading">नागरिक तक्रार नोंदणी</h3>
           <p>गावातील समस्या किंवा तक्रार ग्रामपंचायतीपर्यंत पोहोचवण्यासाठी खालील माहिती भरा.</p>
           <div class="citizen-account-box" id="citizen-account-box">
@@ -245,7 +266,7 @@
           </form>
           <p class="complaint-privacy-note">तुमचे नाव व मोबाईल क्रमांक तक्रारीच्या पाठपुराव्यासाठी ग्रामपंचायत प्रशासनाला दिसतील.</p>
         </section>
-      </section>
+
 
       <section class="panel-section" id="contact-body">
         <div class="section-heading"><span class="heading-kicker">संपर्क</span><h2>ग्रामपंचायत बॉडी</h2></div>
