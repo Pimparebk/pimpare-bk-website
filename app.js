@@ -1015,13 +1015,31 @@ async function refreshCitizenAccount(){
  const {data:{session}}=await supabaseClient.auth.getSession();
  if(session?.user?.is_anonymous){await supabaseClient.auth.signOut();return;}
  const active=Boolean(session?.user&&!isAdmin);
- $("citizen-auth-forms").hidden=active;
+ $("citizen-auth-choice").hidden=active;
+ $("citizen-auth-forms").hidden=true;
+ $("citizen-signup-form").hidden=true;
+ $("citizen-login-form").hidden=true;
  $("citizen-account-active").hidden=!active;
+ $("complaint-form").hidden=!active;
  if(active){
   $("citizen-account-email").textContent="लॉगिन: "+session.user.email;
   await loadCitizenComplaints();
  }
 }
+$("citizen-show-signup")?.addEventListener("click",()=>{
+ $("citizen-auth-choice").hidden=true;$("citizen-auth-forms").hidden=false;
+ $("citizen-signup-form").hidden=false;$("citizen-login-form").hidden=true;
+ setCitizenAuthMessage("");
+});
+$("citizen-show-login")?.addEventListener("click",()=>{
+ $("citizen-auth-choice").hidden=true;$("citizen-auth-forms").hidden=false;
+ $("citizen-signup-form").hidden=true;$("citizen-login-form").hidden=false;
+ setCitizenAuthMessage("");
+});
+document.querySelectorAll("[data-citizen-auth-back]").forEach(button=>button.addEventListener("click",()=>{
+ $("citizen-auth-forms").hidden=true;$("citizen-signup-form").hidden=true;$("citizen-login-form").hidden=true;
+ $("citizen-auth-choice").hidden=false;setCitizenAuthMessage("");
+}));
 $("citizen-signup-form")?.addEventListener("submit",async e=>{
  e.preventDefault();if(!supabaseClient){setCitizenAuthMessage("लॉगिन सेवा उपलब्ध नाही.",true);return;}
  const email=$("citizen-signup-email").value.trim().toLowerCase();
