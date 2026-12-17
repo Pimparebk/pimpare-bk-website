@@ -194,6 +194,37 @@
         <section class="citizen-complaint-card" id="service-complaint" aria-labelledby="complaint-heading">
           <h3 id="complaint-heading">नागरिक तक्रार नोंदणी</h3>
           <p>गावातील समस्या किंवा तक्रार ग्रामपंचायतीपर्यंत पोहोचवण्यासाठी खालील माहिती भरा.</p>
+          <div class="citizen-account-box" id="citizen-account-box">
+            <div id="citizen-auth-forms">
+              <div class="citizen-auth-grid">
+                <form id="citizen-signup-form" class="citizen-auth-form">
+                  <h4>नवीन नागरिक खाते तयार करा</h4>
+                  <label>पूर्ण नाव <input id="citizen-signup-name" maxlength="100" autocomplete="name" required></label>
+                  <label>Gmail / ई-मेल आयडी <input id="citizen-signup-email" type="email" autocomplete="email" required></label>
+                  <label>पासवर्ड <input id="citizen-signup-password" type="password" minlength="8" autocomplete="new-password" required></label>
+                  <label>पासवर्ड पुन्हा टाका <input id="citizen-signup-confirm" type="password" minlength="8" autocomplete="new-password" required></label>
+                  <button type="submit">खाते तयार करा</button>
+                </form>
+                <form id="citizen-login-form" class="citizen-auth-form">
+                  <h4>नागरिक लॉगिन</h4>
+                  <label>ई-मेल आयडी <input id="citizen-login-email" type="email" autocomplete="username" required></label>
+                  <label>पासवर्ड <input id="citizen-login-password" type="password" autocomplete="current-password" required></label>
+                  <button type="submit">लॉगिन करा</button>
+                  <button type="button" class="citizen-link-button" id="citizen-forgot-password">पासवर्ड विसरलात?</button>
+                </form>
+              </div>
+              <p class="small muted">खाते तयार केल्यानंतर तुमच्या ई-मेलवर आलेली Verification Link उघडा. पडताळणी पूर्ण झाल्यावर लॉगिन करा.</p>
+            </div>
+            <div id="citizen-account-active" hidden>
+              <p id="citizen-account-email" class="citizen-account-email"></p>
+              <div class="citizen-account-actions">
+                <button type="button" id="citizen-refresh-complaints">माझ्या तक्रारी पाहा</button>
+                <button type="button" class="citizen-secondary-button" id="citizen-logout">लॉगआउट</button>
+              </div>
+              <div id="citizen-my-complaints" class="citizen-my-complaints" aria-live="polite"></div>
+            </div>
+            <p id="citizen-auth-status" class="small" aria-live="polite"></p>
+          </div>
           <form id="complaint-form">
             <div class="complaint-form-grid">
               <label>तक्रारदाराचे पूर्ण नाव <input id="complainant-name" maxlength="100" autocomplete="name" required></label>
