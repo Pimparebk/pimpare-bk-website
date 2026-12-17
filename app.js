@@ -262,6 +262,7 @@ function renderManagedNavigation(){
   );
  }
  const roots=items.filter(x=>!x.parentId&&x.visible).sort((a,b)=>a.order-b.order);
+ const navRoots=roots.filter(x=>x.id!=="admin");
  nav.replaceChildren();
  const iconFor=item=>item.panel==="home"?"⌂":item.panel==="admin"?"▣":item.panel==="works"?"⚒":item.panel==="notices"?"▤":item.panel==="services"?"▣":item.panel.startsWith("contact")?"☎":item.panel==="about"||item.id==="village-info"?"▦":"▤";
  const addLink=(item,parent)=>{
@@ -288,7 +289,7 @@ function renderManagedNavigation(){
   }
   parent.append(a);
  };
- roots.forEach(item=>{
+ navRoots.forEach(item=>{
   const children=items.filter(x=>x.parentId===item.id&&x.visible).sort((a,b)=>a.order-b.order);
   if(children.length||!item.panel){
    if(!children.length)return;
@@ -303,6 +304,17 @@ function renderManagedNavigation(){
    wrap.append(toggle,menu);nav.append(wrap);
   }else addLink(item,nav);
  });
+ /* Login ड्रॉपडाउन: Admin आणि नागरिक लॉगिन स्वतंत्र पर्याय */
+ const loginWrap=document.createElement("div");loginWrap.className="nav-dropdown nav-login-group";loginWrap.id="login-dropdown";
+ const loginToggle=document.createElement("button");loginToggle.type="button";loginToggle.className="nav-dropdown-toggle nav-login-toggle";loginToggle.setAttribute("aria-expanded","false");loginToggle.setAttribute("aria-controls","login-menu");
+ const loginIcon=document.createElement("span");loginIcon.textContent="↪";
+ const loginLabel=document.createElement("span");loginLabel.textContent="Login";
+ const loginCaret=document.createElement("span");loginCaret.className="dropdown-caret";loginCaret.setAttribute("aria-hidden","true");loginCaret.textContent="⌄";
+ loginToggle.append(loginIcon,loginLabel,loginCaret);
+ const loginMenu=document.createElement("div");loginMenu.className="nav-dropdown-menu";loginMenu.id="login-menu";loginMenu.hidden=true;
+ const adminLink=document.createElement("a");adminLink.href="#admin";adminLink.dataset.panel="admin";adminLink.textContent="Admin Login";
+ const citizenLink=document.createElement("a");citizenLink.href="#service-complaint";citizenLink.dataset.loginTarget="citizen";citizenLink.textContent="नागरिक Login";
+ loginMenu.append(adminLink,citizenLink);loginWrap.append(loginToggle,loginMenu);nav.append(loginWrap);
 }
 function renderMenuEditor(){
  const list=$("menu-editor-list"),panelSelect=$("menu-new-panel"),parentSelect=$("menu-new-parent");
@@ -843,6 +855,18 @@ document.addEventListener("click",event=>{
  document.querySelectorAll(".main-nav .nav-dropdown-toggle").forEach(t=>t.setAttribute("aria-expanded","false"));
  document.querySelectorAll(".main-nav .nav-dropdown").forEach(d=>d.classList.remove("is-open"));
  openPanel("service-"+selected,"center");
+});
+
+/* Login मेनूमधील नागरिक Login निवडल्यास तक्रार पॅनेलमधील लॉगिन फॉर्म उघडा */
+document.addEventListener("click",event=>{
+ const citizenLogin=event.target.closest(".main-nav [data-login-target='citizen']");
+ if(!citizenLogin)return;
+ event.preventDefault();event.stopPropagation();
+ document.querySelectorAll(".main-nav .nav-dropdown-menu").forEach(m=>m.hidden=true);
+ document.querySelectorAll(".main-nav .nav-dropdown-toggle").forEach(t=>t.setAttribute("aria-expanded","false"));
+ document.querySelectorAll(".main-nav .nav-dropdown").forEach(d=>d.classList.remove("is-open"));
+ openPanel("service-complaint","center");
+ $("citizen-show-login")?.click();
 });
 
 async function loadPublishedWorks(){
