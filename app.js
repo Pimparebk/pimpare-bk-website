@@ -551,31 +551,25 @@ function fillHistoryCultureEditor(){
  }
 }
 function renderVillageStatistics(){
- const grid=$("village-stats-grid"),homeStats=$("home-basic-stats");if(!grid||!homeStats)return;
- grid.replaceChildren();homeStats.replaceChildren();
+ const grid=$("village-stats-grid"),chart=$("statistics-chart");if(!grid||!chart)return;
+ grid.replaceChildren();chart.replaceChildren();
  const basicGroup=villageStatGroups.find(group=>group.id==="basic");
  if(basicGroup){
-  const card=document.createElement("section");card.className="village-stat-card home-basic-stat-card rise";
-  const head=document.createElement("div");head.className="village-stat-card-header";
-  const icon=document.createElement("span");icon.className="village-stat-icon";icon.textContent=basicGroup.icon;
-  const heading=document.createElement("div");const title=document.createElement("h3");title.textContent=basicGroup.title;heading.append(title);
-  if(basicGroup.note){const note=document.createElement("p");note.textContent=basicGroup.note;heading.append(note);}
-  head.append(icon,heading);card.append(head);
-  const list=document.createElement("div");list.className="village-stat-list";
+  const card=document.createElement("div");card.className="statistics-donut-card rise";
+  const head=document.createElement("div");head.className="statistics-donut-heading";
+  const heading=document.createElement("strong");heading.textContent=basicGroup.title;
+  const badge=document.createElement("span");badge.textContent="जनगणना २०११";
+  head.append(heading,badge);
+  const body=document.createElement("div");body.className="statistics-donut-body";
+  const list=document.createElement("div");list.className="statistics-donut-legend";
   basicGroup.items.forEach(item=>{
-   const row=document.createElement("div");row.className="village-stat-item";
-   const label=document.createElement("span");label.textContent=item.label;
+   const row=document.createElement("div");row.className="statistics-donut-legend-row";
+   const label=document.createElement("span");label.className="statistics-donut-label";label.textContent=item.label;
    const value=document.createElement("strong");value.textContent=String(siteContent.villageStats?.[item.id]||"—");
    row.append(label,value);list.append(row);
   });
-  card.append(list);homeStats.append(card);
+  body.append(list);card.append(head,body);chart.append(card);
  }
- const toNumber=value=>{
-  const digits=String(value??"").trim().replace(/[०-९]/g,d=>String("०१२३४५६७८९".indexOf(d))).replace(/[٬,]/g,"").replace(/\s/g,"");
-  if(!digits||!/^[-+]?\d+(\.\d+)?$/.test(digits))return null;
-  const number=Number(digits);return Number.isFinite(number)?number:null;
- };
-
  villageStatGroups.forEach(group=>{
   const card=document.createElement("section");card.className="village-stat-card";card.id="stats-"+group.id;
   const head=document.createElement("div");head.className="village-stat-card-header";
@@ -591,7 +585,7 @@ function renderVillageStatistics(){
    row.append(label,value);list.append(row);
   });
   card.append(list);grid.append(card);
- });
+ }); 
 }
 function showVillageDetails(groupId){
  const grid=$("village-stats-grid");if(!grid)return;
