@@ -1049,7 +1049,7 @@ $("citizen-signup-form")?.addEventListener("submit",async e=>{
  const {data,error}=await supabaseClient.auth.signUp({
   email,password,options:{
    data:{full_name:$("citizen-signup-name").value.trim()},
-   emailRedirectTo:window.location.origin+window.location.pathname
+   emailRedirectTo:"https://pimpare-bk-website.pimparebk.workers.dev/"
   }
  });
  button.disabled=false;
@@ -1065,7 +1065,14 @@ $("citizen-login-form")?.addEventListener("submit",async e=>{
   email:$("citizen-login-email").value.trim(),password:$("citizen-login-password").value
  });
  button.disabled=false;
- if(error){setCitizenAuthMessage("लॉगिन झाले नाही. ई-मेलची पडताळणी झाली आहे का आणि पासवर्ड बरोबर आहे का तपासा.",true);console.error("Citizen login:",error.message);return;}
+ if(error){
+  if(error.code==="email_not_confirmed"){
+   const {error:resendError}=await supabaseClient.auth.resend({type:"signup",email:$("citizen-login-email").value.trim().toLowerCase(),options:{emailRedirectTo:"https://pimpare-bk-website.pimparebk.workers.dev/"}});
+   setCitizenAuthMessage(resendError?"पडताळणी ई-मेल पुन्हा पाठवता आला नाही. थोड्या वेळाने प्रयत्न करा.":"तुमचे खाते अजून पडताळलेले नाही. नवीन Gmail Verification Link पाठवली आहे. जुनी लिंक वापरू नका.",Boolean(resendError));
+   button.disabled=false;return;
+  }
+  setCitizenAuthMessage("लॉगिन झाले नाही. ई-मेल आणि पासवर्ड तपासा.",true);console.error("Citizen login:",error.message);return;
+ }
  const {data:profile}=await supabaseClient.from("profiles").select("role").eq("id",data.user.id).maybeSingle();
  if(profile?.role==="admin"){
   await supabaseClient.auth.signOut();setCitizenAuthMessage("Admin खात्यासाठी Admin लॉगिन विभाग वापरा.",true);return;
@@ -1075,7 +1082,7 @@ $("citizen-login-form")?.addEventListener("submit",async e=>{
 $("citizen-forgot-password")?.addEventListener("click",async()=>{
  const email=$("citizen-login-email").value.trim();
  if(!email){setCitizenAuthMessage("आधी तुमचा ई-मेल आयडी भरा.",true);return;}
- const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+ const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:"https://pimpare-bk-website.pimparebk.workers.dev/"});
  setCitizenAuthMessage(error?"पासवर्ड रीसेट ई-मेल पाठवता आला नाही. पुन्हा प्रयत्न करा.":"पासवर्ड रीसेट करण्यासाठी ई-मेल पाठवला आहे.",Boolean(error));
 });
 $("citizen-refresh-complaints")?.addEventListener("click",loadCitizenComplaints);
